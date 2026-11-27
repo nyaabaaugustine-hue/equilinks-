@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 import { BookingForm } from "@/components/BookingForm";
 import { ContactForm } from "@/components/ContactForm";
+import { useScrollLock } from "@/hooks/useScrollLock";
 
 export type ConversationMode = "appointment" | "enquiry";
 
@@ -39,9 +40,13 @@ export function useConversation() {
 
 export function ConversationDialogProvider({ children }: { children: React.ReactNode }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const pointerStartedOutside = useRef(false);
   const triggerRef = useRef<HTMLElement | null>(null);
   const pathname = usePathname();
   const [state, setState] = useState<ConversationState | null>(null);
+
+  useScrollLock(state !== null);
 
   const closeForm = useCallback(() => {
     setState(null);
@@ -72,20 +77,11 @@ export function ConversationDialogProvider({ children }: { children: React.React
 
   useEffect(() => {
     if (!state) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [state]);
-
-  useEffect(() => {
-    if (!state) return;
     const dialog = dialogRef.current;
     if (!dialog?.open) return;
 
-    const firstField = dialog.querySelector<HTMLElement>("input:not([tabindex='-1']), select, textarea");
-    (firstField ?? dialog.querySelector<HTMLElement>("button"))?.focus();
+    // Focus the heading so the dialog announces its purpose before the first field.
+    headingRef.current?.focus();
   }, [state]);
 
   useEffect(() => {
@@ -95,7 +91,7 @@ export function ConversationDialogProvider({ children }: { children: React.React
   function handleClose() {
     const trigger = triggerRef.current;
     setState(null);
-    if (trigger) {
+    if (trigger?.isConnected) {
       requestAnimationFrame(() => trigger.focus());
     }
   }
@@ -117,8 +113,16 @@ export function ConversationDialogProvider({ children }: { children: React.React
         aria-labelledby="conversation-dialog-title"
         aria-describedby="conversation-dialog-description"
         onClose={handleClose}
+        onCancel={(event) => {
+          // Escape closes the native dialog; reset React state here so the scroll lock releases.
+          event.preventDefault();
+          closeForm();
+        }}
+        onPointerDown={(event) => {
+          pointerStartedOutside.current = event.target === dialogRef.current;
+        }}
         onClick={(event) => {
-          if (event.target === dialogRef.current) closeForm();
+          if (event.target === dialogRef.current && pointerStartedOutside.current) closeForm();
         }}
       >
         {state && (
@@ -129,7 +133,7 @@ export function ConversationDialogProvider({ children }: { children: React.React
 
             <div className="dialog-header">
               <span className="eyebrow">{isEnquiry ? "General enquiry" : "Appointments"}</span>
-              <h2 id="conversation-dialog-title">{title}</h2>
+              <h2 id="conversation-dialog-title" ref={headingRef} tabIndex={-1}>{title}</h2>
               <p id="conversation-dialog-description">{description}</p>
             </div>
 

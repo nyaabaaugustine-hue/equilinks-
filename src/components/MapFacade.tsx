@@ -21,16 +21,16 @@ export function MapFacade() {
   return (
     <div className="map-facade">
       <p>
-        The interactive map is provided by Google and loads only when you ask for it, so nothing is sent to Google
-        before then.
+        Directions open in Google Maps. The embedded map below is optional: it loads from Google only if you ask for
+        it here, so nothing is sent to Google before then.
       </p>
       <div className="map-facade-actions">
-        <button type="button" className="button button-primary" onClick={() => setLoaded(true)}>
-          Load interactive map
-        </button>
-        <a className="button button-outline" href={directionsUrl} target="_blank" rel="noreferrer">
+        <a className="button button-primary" href={directionsUrl} target="_blank" rel="noreferrer">
           Open in Google Maps
         </a>
+        <button type="button" className="button button-outline" onClick={() => setLoaded(true)}>
+          Load embed on this page
+        </button>
       </div>
     </div>
   );

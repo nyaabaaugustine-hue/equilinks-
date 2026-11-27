@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { SectionTitle } from "@/components/SectionTitle";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ConversationButton } from "@/components/ConversationButton";
 import { services, concerns } from "@/content/services";
@@ -22,22 +21,20 @@ export default function ServicesPage() {
       <section className="page-hero">
         <span className="eyebrow">Our services</span>
         <h1>Support for the <em>whole person.</em></h1>
-        <p>Different people need different kinds of support. Explore our services and contact us to discuss the most appropriate next step.</p>
+        <p>Different people need different kinds of support. Every pathway begins with listening: explore the six areas below, or get in touch and we will help you find the right starting point.</p>
+        <ul className="jump-list" aria-label="Jump to a service">
+          {services.map((service) => (
+            <li key={service.id}>
+              <a href={`#${service.id}`}>{service.cardTitle}</a>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="service-stories section-pad">
-        <SectionTitle
-          eyebrow="Areas of support"
-          title={<>A considered approach to <em>care.</em></>}
-          text="Every pathway begins with listening. Explore the areas below, or simply get in touch and we will help you find the right starting point."
-        />
         <div className="stories-list">
           {services.map((service) => (
             <article className="service-story" id={service.id} key={service.id}>
-              <div className="story-media">
-                <Image src={service.image} alt={service.alt} fill sizes="(max-width: 760px) 100vw, 50vw" />
-                <span className="story-number" aria-hidden="true">{service.n}</span>
-              </div>
               <div className="story-body">
                 <span className="eyebrow">Support pathway {service.n}</span>
                 <h2>
@@ -46,6 +43,15 @@ export default function ServicesPage() {
                 <p>{service.desc}</p>
                 <p className="story-who"><strong>Who it may support:</strong> {service.who}</p>
                 <Link href={`/services/${service.id}`} className="text-link">Explore this service <ArrowRight size={15} aria-hidden="true"/></Link>
+              </div>
+              <div className="story-media">
+                <Image
+                  src={service.image}
+                  alt={service.alt}
+                  fill
+                  sizes="(max-width: 860px) 100vw, 46vw"
+                />
+                <span className="story-number" aria-hidden="true">{service.n}</span>
               </div>
             </article>
           ))}
@@ -61,14 +67,15 @@ export default function ServicesPage() {
         </div>
         <ul className="topic-list">
           {concerns.map((concern) => (
-            <li className="topic-pill" key={concern}>{concern}</li>
+            <li className="topic-item" key={concern}>{concern}</li>
           ))}
         </ul>
       </section>
 
       <section className="closing-cta">
-        <h2>Not sure where to begin?</h2>
-        <p>Tell us what kind of support you are looking for and our team can guide your enquiry.</p>
+        <span className="eyebrow">Not sure where to begin?</span>
+        <h2>Tell us what kind of support you are looking for.</h2>
+        <p>The team can guide your enquiry and explain what happens next, without any obligation to book.</p>
         <ConversationButton mode="enquiry" ariaLabel="Start a conversation with Equilinks" />
       </section>
     </>

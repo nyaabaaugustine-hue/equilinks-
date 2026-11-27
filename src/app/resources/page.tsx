@@ -32,16 +32,16 @@ export default function ResourcesPage() {
 
       <section className="resources-page section-pad">
         <div>
-          <span className="eyebrow">Browse topics</span>
+          <span className="eyebrow">Topics planned</span>
           <ul className="topic-list">
             {topics.map((topic) => (
-              <li className="topic-pill" key={topic}>{topic}</li>
+              <li className="topic-item" key={topic}>{topic}</li>
             ))}
           </ul>
         </div>
         <div className="resource-placeholder">
-          <span className="eyebrow">Editorial in preparation</span>
-          <h2>Useful perspectives, shared with care.</h2>
+          <span className="resource-status">Editorial in preparation</span>
+          <h2>Nothing is published here yet.</h2>
           <p>
             Articles and practical guides are being prepared by the Equilinks editorial team. Every piece is reviewed
             by an appropriately qualified professional before it is published here. In the meantime, you are welcome

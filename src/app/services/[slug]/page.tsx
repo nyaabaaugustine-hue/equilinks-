@@ -18,6 +18,16 @@ export function generateStaticParams(): Params[] {
   return services.map((service) => ({ slug: service.id }));
 }
 
+function accentTitle(title: string) {
+  const split = title.lastIndexOf(" ");
+  if (split < 0) return title;
+  return (
+    <>
+      {title.slice(0, split)} <em>{title.slice(split + 1)}</em>
+    </>
+  );
+}
+
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
   const service = getService(slug);
@@ -54,17 +64,34 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
     url: `${site.url}/services/${service.id}`,
     provider: { "@id": `${site.url}#practice` },
     areaServed: { "@type": "AdministrativeArea", name: "Greater Accra, Ghana" },
-    audience: { "@type": "Audience", audienceType: service.who }
+    audience: { "@type": "Audience", audienceType: service.who },
+    availableChannel: service.formats.map((format) => ({
+      "@type": "ServiceChannel",
+      name: format
+    }))
   };
 
   return (
     <>
       <Breadcrumbs items={[{ label: "Services", href: "/services" }, { label: service.title }]} />
 
+      <nav className="sibling-switcher" aria-label="All services">
+        <span className="eyebrow">All support pathways</span>
+        <ul>
+          {services.map((item) => (
+            <li key={item.id}>
+              <Link href={`/services/${item.id}`} aria-current={item.id === service.id ? "page" : undefined}>
+                {item.cardTitle}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
       <section className="service-detail-hero">
         <div className="service-detail-copy">
           <span className="eyebrow">Support pathway {service.n}</span>
-          <h1>{service.title}</h1>
+          <h1>{accentTitle(service.title)}</h1>
           <p className="service-detail-lede">{service.intro}</p>
           <div className="hero-actions">
             <ConversationButton
@@ -72,7 +99,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
               ariaLabel={`Start a conversation about ${service.title}`}
             />
             <a href={telHref(site.phones[0])} className="button button-outline">
-              <Phone size={15} aria-hidden="true" /> {site.phones[0]}
+              <Phone size={15} aria-hidden="true" /> Call {site.phones[0]}
             </a>
           </div>
           <p className="service-detail-note">
@@ -80,7 +107,12 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
           </p>
         </div>
         <div className="service-detail-media">
-          <Image src={service.image} alt={service.alt} fill priority sizes="(max-width: 760px) 100vw, 46vw" />
+          <Image
+            src={service.image}
+            alt={service.alt}
+            fill
+            sizes="(max-width: 860px) 100vw, 44vw"
+          />
         </div>
       </section>
 
@@ -96,32 +128,36 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
         </div>
 
         <aside className="detail-facts" aria-label="Service details">
-          <div>
-            <span className="eyebrow">Who it may support</span>
-            <p>{service.who}</p>
-          </div>
-          <div>
-            <span className="eyebrow">Format</span>
-            <ul>
-              {service.formats.map((format) => (
-                <li key={format}>{format}</li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <span className="eyebrow">Fees</span>
-            <p>
-              Fees are confirmed by the practice before an appointment is booked.{" "}
-              <ConversationButton
-                className="inline-button"
-                mode="enquiry"
-                ariaLabel="Ask the team about fees and payment options"
-              >
-                Ask the team
-              </ConversationButton>{" "}
-              for current fees and payment options.
-            </p>
-          </div>
+          <span className="eyebrow">At a glance</span>
+          <dl>
+            <div className="fact-row">
+              <dt>Format</dt>
+              <dd>{service.formats.join(" · ")}</dd>
+            </div>
+            <div className="fact-row">
+              <dt>Who it may support</dt>
+              <dd>{service.who}</dd>
+            </div>
+            <div className="fact-row">
+              <dt>Session length</dt>
+              <dd>Confirmed with the practice before booking</dd>
+            </div>
+            <div className="fact-row">
+              <dt>Fees</dt>
+              <dd>
+                Confirmed by the practice before an appointment is booked.{" "}
+                <ConversationButton
+                  className="inline-button"
+                  mode="enquiry"
+                  ariaLabel="Ask the team about fees and payment options"
+                >
+                  Ask the team
+                </ConversationButton>{" "}
+                for current fees and payment options.
+              </dd>
+            </div>
+          </dl>
+
           {service.secondaryLink && (
             <Link href={service.secondaryLink.href} className="text-link">
               {service.secondaryLink.label} <ArrowRight size={15} aria-hidden="true" />
@@ -139,8 +175,9 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
             {related.map((item) => (
               <Link key={item.id} href={`/services/${item.id}`} className="related-card">
                 <span aria-hidden="true">{item.n}</span>
-                <h3>{item.title}</h3>
+                <h3>{item.cardTitle}</h3>
                 <p>{item.cardDescription}</p>
+                <p className="related-who"><strong>Who it may support:</strong> {item.who}</p>
                 <span className="text-link">
                   Read more <ArrowRight size={14} aria-hidden="true" />
                 </span>
@@ -151,8 +188,9 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
       )}
 
       <section className="closing-cta">
-        <h2>Not sure which service fits?</h2>
-        <p>Tell us what kind of support you are looking for and the team can guide your enquiry.</p>
+        <span className="eyebrow">Not sure which service fits?</span>
+        <h2>Tell us what is happening, in your own words.</h2>
+        <p>The team can guide your enquiry and suggest a starting point, with no obligation to book.</p>
         <ConversationButton mode="enquiry" ariaLabel="Start a conversation with Equilinks" />
       </section>
 
