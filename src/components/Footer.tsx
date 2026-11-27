@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import { ConversationButton } from "@/components/ConversationButton";
+import { CrisisNotice } from "@/components/CrisisNotice";
 import { fullAddress, site, telHref } from "@/content/site";
 import { legalLinks } from "@/content/navigation";
 
@@ -13,7 +14,6 @@ export function Footer() {
             <span className="brand-mark" aria-hidden="true">e</span>
             <span className="brand-copy">
               <strong>equilinks</strong>
-              <small>COUNSELLING &amp; PSYCHOLOGICAL SERVICES</small>
             </span>
           </Link>
           <p className="footer-note">Thoughtful psychological care. A more supported way forward.</p>
@@ -25,8 +25,8 @@ export function Footer() {
             <li><Link href="/about">About Equilinks</Link></li>
             <li><Link href="/services">Our Services</Link></li>
             <li><Link href="/corporate-eap">Corporate EAP</Link></li>
-            <li><Link href="/resources">Resources</Link></li>
             <li><Link href="/faq">Questions &amp; answers</Link></li>
+            <li><Link href="/resources">Resources</Link></li>
           </ul>
         </nav>
 
@@ -54,17 +54,11 @@ export function Footer() {
           </ul>
         </div>
 
-        <div>
+        <div className="footer-cta">
           <h4>Begin a conversation</h4>
           <p>Taking the first step can feel difficult. We are here to help you understand the next one.</p>
           <ConversationButton className="text-link" />
-          <div className="footer-crisis">
-            <strong>{site.crisis.heading}</strong>
-            {site.crisis.line}{" "}
-            <a href="tel:112">Call 112</a>
-            <br />
-            {site.crisis.note}
-          </div>
+          <CrisisNotice className="is-dark" />
         </div>
       </div>
 

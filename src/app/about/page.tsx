@@ -23,13 +23,13 @@ export default function AboutPage() {
       </section>
 
       <section className="about-split section-pad">
-        <div className="about-image" role="img" aria-label="Welcoming counselling practice interior" />
+        <div className="about-image" role="img" aria-label="A quiet, light-filled counselling room" />
         <div>
           <span className="eyebrow">Our purpose</span>
           <h2>Care that begins with <em>listening.</em></h2>
           <p>We provide accessible, confidential and culturally responsive care in the Ghanaian context.</p>
           <p>We support people through life crises including bereavement, divorce, separation, childhood sexual abuse, relationship issues, anger management, domestic violence and major trauma such as armed robbery or motor accident.</p>
-          <Link href="/services" className="text-link">Explore our services <ArrowRight size={16} /></Link>
+          <Link href="/services" className="text-link">Explore our services <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
       </section>
 
@@ -39,23 +39,42 @@ export default function AboutPage() {
           <h2>Professional in practice. <em>Human at heart.</em></h2>
         </div>
         <div className="values-grid">
-          <article><HeartHandshake /><h3>Empathy</h3><p>Meeting people with care, dignity and an open mind.</p></article>
-          <article><Stethoscope /><h3>Professionalism</h3><p>Clear information, responsible practice and respect for boundaries.</p></article>
-          <article><ShieldCheck /><h3>Confidentiality</h3><p>Taking privacy seriously and explaining how personal information is handled.</p></article>
+          <article>
+            <HeartHandshake aria-hidden="true" />
+            <h3>Empathy</h3>
+            <p>Meeting people with care, dignity and an open mind.</p>
+          </article>
+          <article>
+            <Stethoscope aria-hidden="true" />
+            <h3>Professionalism</h3>
+            <p>Clear information, responsible practice and respect for boundaries.</p>
+          </article>
+          <article>
+            <ShieldCheck aria-hidden="true" />
+            <h3>Confidentiality</h3>
+            <p>Taking privacy seriously and explaining how personal information is handled.</p>
+          </article>
         </div>
       </section>
 
       <section className="expert-section section-pad" id="team">
-        <div className="expert-portrait" role="img" aria-label="Portrait placeholder for Equilinks lead expert" />
+        <div className="expert-portrait" aria-hidden="true">
+          <span className="monogram">DM</span>
+        </div>
         <div className="expert-content">
           <span className="eyebrow">Meet the expert</span>
           <h2>Guidance grounded in <em>care and understanding.</em></h2>
           <p className="expert-intro">Dr. May is a Doctor of Psychology with a PhD in Clinical Psychology and the Founder and CEO of EQUILINKS Counselling and Psychological Services.</p>
-          <div className="expert-detail">
-            <strong>Dr. May</strong>
-            <p>A registered member of the Ghana Psychological Association (GPA) and licensed to practise by the Ghana Psychology Council (GPC), Dr. May has worked in private practice for over a decade with clinical, organisational, teaching and consulting experience. Dr. May is a board member of the Review Tribunal of the Ghana Mental Health Authority (MHA), the Greater Accra regional representative of the GPA, and an EAP provider since 2011 across corporate, banking, academic and institutional sectors.</p>
-          </div>
-          <p className="expert-note">Dr. May’s EAP work includes employee wellbeing, organisational effectiveness, counselling, psychometric assessment and workplace interventions, delivered on-site and at the clinic.</p>
+
+          <dl className="credential-list">
+            <div><dt>Registration</dt><dd>Member, Ghana Psychological Association (GPA)</dd></div>
+            <div><dt>Licence</dt><dd>Licensed to practise by the Ghana Psychology Council (GPC)</dd></div>
+            <div><dt>Public service</dt><dd>Board member, Review Tribunal of the Ghana Mental Health Authority (MHA)</dd></div>
+            <div><dt>Association role</dt><dd>Greater Accra regional representative, Ghana Psychological Association</dd></div>
+            <div><dt>Experience</dt><dd>Private practice for over a decade, with clinical, organisational, teaching and consulting work</dd></div>
+          </dl>
+
+          <p className="expert-note">An EAP provider since 2011 across corporate, banking, academic and institutional sectors. <Link href="/corporate-eap">Read about corporate EAP</Link>.</p>
           <ConversationButton ariaLabel="Start a conversation about a consultation" />
         </div>
       </section>

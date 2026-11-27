@@ -18,16 +18,19 @@ export default function AdminPreview() {
 
       <div className="admin-stats">
         <article>
+          <span className="admin-badge">Preview data</span>
           <small>Appointment requests</small>
           <strong>—</strong>
           <span>Pending review</span>
         </article>
         <article>
+          <span className="admin-badge">Preview data</span>
           <small>Corporate enquiries</small>
           <strong>—</strong>
           <span>New leads</span>
         </article>
         <article>
+          <span className="admin-badge">Preview data</span>
           <small>Published resources</small>
           <strong>—</strong>
           <span>Content library</span>
@@ -37,7 +40,7 @@ export default function AdminPreview() {
       <div className="admin-panel">
         <h2>Next implementation steps</h2>
         <ul>
-          <li>Connect a PostgreSQL database and migrations.</li>
+          <li>Connect a database and migrations, then persist the requests the forms already validate.</li>
           <li>Implement authenticated staff access and server-side role-based control.</li>
           <li>Build appointment and corporate lead management with an audit trail.</li>
           <li>Add reviewed content publishing and CSV export with PII safeguards.</li>

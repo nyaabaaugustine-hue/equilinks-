@@ -53,27 +53,40 @@ export default function CorporatePage() {
           title={<>A programme shaped around <em>your organisation.</em></>}
           text="Every engagement begins with a conversation about the support you are exploring, then a design that fits your people, sites and schedule."
         />
+
+        <ul className="proof-row is-light" aria-label="Programme facts">
+          <li><strong>2011</strong>EAP provider since</li>
+          <li><strong>On-site &amp; clinic</strong>Delivery modes</li>
+          <li><strong>Aggregate</strong>Reporting only</li>
+        </ul>
+
         <div className="approach-points">
           <div>
-            <span className="eyebrow">Step 01</span>
+            <span className="step-number" aria-hidden="true">01</span>
             <h3>Scoping conversation</h3>
             <p>We start with what you are seeing, what you have already tried and what support you are exploring. No individual employee information is involved.</p>
           </div>
           <div>
-            <span className="eyebrow">Step 02</span>
+            <span className="step-number" aria-hidden="true">02</span>
             <h3>Programme design</h3>
             <p>We agree the services, whether delivery is on-site, clinic-based or a mix, and how the programme is communicated to staff.</p>
           </div>
           <div>
-            <span className="eyebrow">Step 03</span>
+            <span className="step-number" aria-hidden="true">03</span>
             <h3>Delivery and review</h3>
-            <p>We deliver the agreed services and review with the organisation, using aggregate reporting only. Individual employee information is never shared with employers.</p>
+            <p>We deliver the agreed services and review with the organisation, using aggregate reporting only.</p>
           </div>
         </div>
+
         <p className="corporate-model-note">
-          A short EAP summary for your leadership team is available on request.{" "}
+          Programmes are scoped per organisation. Per-employee pricing is not published, and individual employee
+          information is never shared with employers.
+        </p>
+
+        <div className="summary-request">
+          <p>A short EAP summary for your leadership team is available on request.</p>
           <ConversationButton
-            className="inline-button"
+            className="button button-outline"
             mode="enquiry"
             interest="Corporate EAP"
             organisation
@@ -81,11 +94,12 @@ export default function CorporatePage() {
           >
             Request the summary
           </ConversationButton>
-          , or read more about <Link href="/services/workplace">workplace wellbeing services</Link>.
-        </p>
+          <Link href="/services/workplace" className="text-link">Workplace wellbeing services</Link>
+        </div>
       </section>
 
       <section className="closing-cta">
+        <span className="eyebrow">Next step</span>
         <h2>Let&apos;s talk about your people.</h2>
         <p>Share a few details about your organisation and the kind of support you are exploring. Aggregate reporting only — individual employee information is never shared with employers.</p>
         <ConversationButton

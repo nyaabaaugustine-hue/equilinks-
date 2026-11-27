@@ -19,31 +19,42 @@ export default function TermsPage() {
         <span className="eyebrow">Terms</span>
         <h1>Clear information. <em>Clear expectations.</em></h1>
         <p>These terms explain how this website may be used and what it does and does not provide.</p>
+        <p className="legal-meta">Interim summary · last updated 27 November 2026</p>
       </section>
 
       <section className="section-pad">
-        <div className="intro-copy" style={{ maxWidth: 760, margin: "0 auto" }}>
-          <h2>Information, not advice</h2>
+        <div className="legal-measure">
+          <nav className="legal-toc" aria-label="On this page">
+            <h2>On this page</h2>
+            <ol>
+              <li><a href="#advice">Information, not advice</a></li>
+              <li><a href="#requests">Appointment requests</a></li>
+              <li><a href="#emergency">Not an emergency service</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ol>
+          </nav>
+
+          <h2 id="advice">Information, not advice</h2>
           <p>
             Content on this website is general information about the practice and about mental health. It is not a
             substitute for individual assessment, diagnosis or treatment, and using this website does not create a
             therapist–client relationship.
           </p>
 
-          <h2>Appointment requests</h2>
+          <h2 id="requests">Appointment requests</h2>
           <p>
             Submitting the appointment form is a request, not a booking. An appointment exists only once the practice
             has confirmed it with you. Fees, cancellation terms and session arrangements are explained by the practice
             before an appointment is confirmed.
           </p>
 
-          <h2>Not an emergency service</h2>
+          <h2 id="emergency">Not an emergency service</h2>
           <p>
             This website is not monitored continuously and cannot provide crisis support. If you or someone else is
             in immediate danger, call 112 or go to the nearest emergency department.
           </p>
 
-          <h2>Contact</h2>
+          <h2 id="contact">Contact</h2>
           <p>
             Questions about these terms can be sent to{" "}
             <a className="text-link" href={`mailto:${site.email}`}>{site.email}</a> or through the{" "}

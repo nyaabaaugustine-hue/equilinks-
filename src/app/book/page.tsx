@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import { ConversationButton } from "@/components/ConversationButton";
+import { Phone } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ConversationButton } from "@/components/ConversationButton";
 import { CrisisNotice } from "@/components/CrisisNotice";
 import { NextSteps } from "@/components/NextSteps";
 import { bookingServices } from "@/content/services";
+import { site, telHref } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Request an Appointment",
@@ -29,7 +31,7 @@ export default async function BookPage({
       <section className="page-hero">
         <span className="eyebrow">Appointments</span>
         <h1>Take the first step, <em>at your pace.</em></h1>
-        <p>Start a conversation and the Equilinks team can follow up to discuss availability. Submission does not mean your appointment is confirmed.</p>
+        <p>Start a conversation and the Equilinks team will follow up to discuss availability. Submission does not mean your appointment is confirmed.</p>
       </section>
 
       <section className="booking-wrap section-pad">
@@ -37,7 +39,7 @@ export default async function BookPage({
           <span className="eyebrow">A note before you begin</span>
           <h2>Your privacy <em>matters.</em></h2>
           <p>Please share only the information needed to contact you and arrange an appointment. Do not include diagnoses, trauma histories or other sensitive clinical details when you start the conversation.</p>
-          <p className="small-note">Your request will remain pending until the practice confirms it with you.</p>
+          <p className="small-note">Your request remains pending until the practice confirms it with you.</p>
           <NextSteps />
           <CrisisNotice />
         </div>
@@ -49,7 +51,9 @@ export default async function BookPage({
             service={defaultService}
             ariaLabel="Start a conversation about an appointment"
           />
-          <p className="small-note">No appointment is confirmed until the practice replies to you.</p>
+          <p className="dialog-call">
+            Prefer to talk? <a href={telHref(site.phones[0])}><Phone size={14} aria-hidden="true" /> {site.phones[0]}</a>
+          </p>
         </div>
       </section>
     </>

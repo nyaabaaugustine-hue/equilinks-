@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ConversationButton } from "@/components/ConversationButton";
@@ -8,7 +9,7 @@ import { fullAddress, site, telHref } from "@/content/site";
 export const metadata: Metadata = {
   title: "Contact Equilinks",
   description:
-    "Contact Equilinks in Sakumono, Accra: phone, email, opening hours, directions and a private enquiry pop-up.",
+    "Contact Equilinks in Sakumono, Accra: phone, email, opening hours, directions and a private enquiry form.",
   alternates: { canonical: "/contact" }
 };
 
@@ -25,59 +26,74 @@ export default async function ContactPage({
       <Breadcrumbs items={[{ label: "Contact" }]} />
 
       <section className="page-hero">
-        <span className="eyebrow">Get in touch</span>
-        <h1>Start with a <em>conversation.</em></h1>
-        <p>Contact Equilinks to ask about services, appointments or workplace wellbeing enquiries.</p>
+        <span className="eyebrow">{corporate ? "For organisations" : "Get in touch"}</span>
+        <h1>{corporate ? <>Workplace wellbeing, <em>discussed.</em></> : <>Start with a <em>conversation.</em></>}</h1>
+        <p>
+          {corporate
+            ? "Tell us about your organisation and the support you are exploring. The team will respond with the next practical step."
+            : "Contact Equilinks to ask about services, appointments or workplace wellbeing enquiries."}
+        </p>
       </section>
 
       <section className="contact-layout section-pad">
         <div className="contact-details">
-          <h2>We would be glad to hear from you.</h2>
+          <nav className="contact-switch" aria-label="Enquiry type">
+            <Link href="/contact" aria-current={corporate ? undefined : "page"}>
+              Individuals &amp; families
+            </Link>
+            <Link href="/contact?type=corporate" aria-current={corporate ? "page" : undefined}>
+              For organisations
+            </Link>
+          </nav>
+
+          <h2>{corporate ? "Speak to the EAP team." : "We would be glad to hear from you."}</h2>
           <p>
             Choose the contact method that feels most comfortable. Please avoid sending private clinical details
             through ordinary email or messaging.
           </p>
 
-          <div>
-            <MapPin aria-hidden="true" />
-            <span>
-              <strong>Visit</strong>
-              <small>{fullAddress}</small>
-            </span>
-          </div>
-
-          <div>
-            <Phone aria-hidden="true" />
-            <span>
-              <strong>Call</strong>
-              <small>
-                {site.phones.map((phone, index) => (
-                  <span key={phone}>
-                    <a href={telHref(phone)}>{phone}</a>
-                    {index < site.phones.length - 1 ? <br /> : null}
-                  </span>
-                ))}
-              </small>
-            </span>
-          </div>
-
-          <div>
-            <Mail aria-hidden="true" />
-            <span>
-              <strong>Email</strong>
-              <small><a href={`mailto:${site.email}`}>{site.email}</a></small>
-            </span>
-          </div>
-
-          <div>
-            <Clock aria-hidden="true" />
-            <span>
-              <strong>Hours</strong>
-              <small>{site.hoursSummary}</small>
-            </span>
-          </div>
-
-          <CrisisNotice />
+          <ul className="contact-list">
+            <li className="contact-row">
+              <MapPin size={18} aria-hidden="true" />
+              <span>
+                <strong>Visit</strong>
+                {fullAddress}
+              </span>
+            </li>
+            {site.phones.map((phone) => (
+              <li className="contact-row" key={phone}>
+                <Phone size={18} aria-hidden="true" />
+                <span>
+                  <strong>Call</strong>
+                  <a href={telHref(phone)}>{phone}</a>
+                </span>
+              </li>
+            ))}
+            <li className="contact-row">
+              <Mail size={18} aria-hidden="true" />
+              <span>
+                <strong>Email</strong>
+                <a href={`mailto:${site.email}`}>{site.email}</a>
+              </span>
+            </li>
+            <li className="contact-row">
+              <Clock size={18} aria-hidden="true" />
+              <span>
+                <strong>Opening hours</strong>
+                <table className="hours-table">
+                  <caption className="sr-only">Equilinks opening hours</caption>
+                  <tbody>
+                    {site.hours.map((row) => (
+                      <tr key={row.days}>
+                        <th scope="row">{row.days}</th>
+                        <td>{row.time}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </span>
+            </li>
+          </ul>
         </div>
 
         <div className="conversation-panel">
@@ -92,15 +108,23 @@ export default async function ContactPage({
             mode="enquiry"
             interest={corporate ? "Corporate EAP" : undefined}
             organisation={corporate}
-            ariaLabel="Start a general enquiry conversation"
+            ariaLabel={corporate ? "Start a corporate enquiry" : "Start a general enquiry conversation"}
           />
-          <p className="small-note">The team will reply during opening hours. For appointments, the form can switch to an appointment request.</p>
+          <p className="small-note">
+            The team replies during opening hours. The form can switch to an appointment request if that is what you
+            need.
+          </p>
         </div>
       </section>
 
+      <div className="crisis-band">
+        <CrisisNotice />
+      </div>
+
       <section className="closing-cta">
-        <h2>Ready to request an appointment?</h2>
-        <p>Start a conversation and the team will follow up to discuss availability.</p>
+        <span className="eyebrow">Ready to request an appointment?</span>
+        <h2>Start a conversation and the team will follow up.</h2>
+        <p>Submitting a request does not confirm an appointment; availability is discussed with you directly.</p>
         <ConversationButton ariaLabel="Start a conversation about an appointment" />
       </section>
     </>

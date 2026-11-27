@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { CheckCircle2 } from "lucide-react";
 import { validateEnquiry, type FieldErrors } from "@/lib/validation";
+import { site, telHref } from "@/content/site";
 
 type Status = { kind: "idle" | "error" | "success"; message: string; reference?: string };
 
@@ -10,6 +12,17 @@ type ContactFormProps = {
   defaultInterest?: string;
   showOrganisationFields?: boolean;
   onAppointmentRequest?: () => void;
+};
+
+const FIELD_LABELS: Record<string, string> = {
+  name: "Your name",
+  email: "Email address",
+  interest: "Enquiry topic",
+  organisation: "Organisation name",
+  organisationSize: "Organisation size",
+  sector: "Sector",
+  message: "Message",
+  consent: "Permission to contact you"
 };
 
 const interests = [
@@ -59,7 +72,7 @@ export function ContactForm({
     const check = validateEnquiry(payload);
     if (!check.ok) {
       setErrors(check.errors);
-      setStatus({ kind: "error", message: "Please check the highlighted fields." });
+      setStatus({ kind: "error", message: "" });
       const first = Object.keys(check.errors)[0];
       if (first) formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
@@ -82,8 +95,13 @@ export function ContactForm({
       };
 
       if (!response.ok) {
-        if (result.errors) setErrors(result.errors);
-        throw new Error(result.error || "We could not send your message. Please call the practice instead.");
+        if (result.errors) {
+          setErrors(result.errors);
+          setStatus({ kind: "error", message: result.error || "Please check the highlighted fields." });
+        } else {
+          throw new Error(result.error || "We could not send your message. Please call the practice instead.");
+        }
+        return;
       }
 
       setStatus({
@@ -102,6 +120,8 @@ export function ContactForm({
     }
   }
 
+  const errorList = Object.entries(errors);
+
   return (
     <form ref={formRef} className="contact-form" onSubmit={submit} noValidate>
       <div className="hp-field" aria-hidden="true">
@@ -114,58 +134,42 @@ export function ContactForm({
       <span className="eyebrow">Send a message</span>
       <h2>How can we help?</h2>
 
-      <label>
-        Your name
-        <input
-          name="name"
-          required
-          autoComplete="name"
-          placeholder="Full name"
-          aria-invalid={Boolean(errors.name)}
-          aria-describedby={errors.name ? "contact-name-error" : undefined}
-        />
-        {errors.name && <span className="form-error" id="contact-name-error">{errors.name}</span>}
-      </label>
-
-      <label>
-        Email address
-        <input
-          name="email"
-          type="email"
-          required
-          autoComplete="email"
-          inputMode="email"
-          placeholder="you@example.com"
-          aria-invalid={Boolean(errors.email)}
-          aria-describedby={errors.email ? "contact-email-error" : undefined}
-        />
-        {errors.email && <span className="form-error" id="contact-email-error">{errors.email}</span>}
-      </label>
-
-      <label>
-        What is your enquiry about?
-        <select name="interest" defaultValue={initialInterest}>
-          {interests.map((option) => (
-            <option key={option}>{option}</option>
-          ))}
-        </select>
-      </label>
+      {status.kind === "error" && errorList.length > 0 && (
+        <div className="error-summary" role="alert">
+          <strong>Some details need attention</strong>
+          <ul>
+            {errorList.map(([field, message]) => (
+              <li key={field}>
+                <a href={`#contact-${field}`}>
+                  {FIELD_LABELS[field] ?? field}: {message}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       {showOrganisationFields && (
-        <>
+        <fieldset className="org-fields">
+          <legend>About your organisation</legend>
           <p className="corporate-form-intro">
-            Corporate enquiries: add a little about your organisation so the team can respond usefully. Aggregate
-            information only — please do not include individual employee details.
+            Aggregate information only — please do not include individual employee details.
           </p>
 
           <label>
             Organisation name
-            <input name="organisation" autoComplete="organization" placeholder="Organisation name" maxLength={120} />
+            <input
+              id="contact-organisation"
+              name="organisation"
+              autoComplete="organization"
+              placeholder="Organisation name"
+              maxLength={120}
+            />
           </label>
 
           <label>
             Organisation size
-            <select name="organisationSize" defaultValue="">
+            <select id="contact-organisationSize" name="organisationSize" defaultValue="">
               <option value="" disabled>Select a size</option>
               <option>1–20 people</option>
               <option>21–50 people</option>
@@ -177,14 +181,59 @@ export function ContactForm({
 
           <label>
             Sector
-            <input name="sector" placeholder="e.g. banking, education, health" maxLength={80} />
+            <input
+              id="contact-sector"
+              name="sector"
+              placeholder="e.g. banking, education, health"
+              maxLength={80}
+            />
           </label>
-        </>
+        </fieldset>
       )}
+
+      <label>
+        Your name
+        <input
+          id="contact-name"
+          name="name"
+          required
+          autoComplete="name"
+          placeholder="Full name"
+          aria-invalid={Boolean(errors.name)}
+          aria-describedby={errors.name ? "contact-name-error" : undefined}
+        />
+        {errors.name && <span className="field-error" id="contact-name-error">{errors.name}</span>}
+      </label>
+
+      <label>
+        Email address
+        <input
+          id="contact-email"
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          inputMode="email"
+          placeholder="you@example.com"
+          aria-invalid={Boolean(errors.email)}
+          aria-describedby={errors.email ? "contact-email-error" : undefined}
+        />
+        {errors.email && <span className="field-error" id="contact-email-error">{errors.email}</span>}
+      </label>
+
+      <label>
+        What is your enquiry about?
+        <select id="contact-interest" name="interest" defaultValue={initialInterest}>
+          {interests.map((option) => (
+            <option key={option}>{option}</option>
+          ))}
+        </select>
+      </label>
 
       <label>
         Message
         <textarea
+          id="contact-message"
           name="message"
           rows={4}
           required
@@ -196,11 +245,12 @@ export function ContactForm({
         <span className="field-hint" id="contact-message-hint">
           General questions only — please do not send clinical details through this form.
         </span>
-        {errors.message && <span className="form-error" id="contact-message-error">{errors.message}</span>}
+        {errors.message && <span className="field-error" id="contact-message-error">{errors.message}</span>}
       </label>
 
       <label className="consent">
         <input
+          id="contact-consent"
           type="checkbox"
           name="consent"
           value="yes"
@@ -210,25 +260,34 @@ export function ContactForm({
         />
         <span>
           I agree that Equilinks may use these details to respond. I have read the{" "}
-          <Link href="/privacy">privacy information</Link>.
+          <Link href="/privacy">privacy notice</Link>.
         </span>
       </label>
-      {errors.consent && <span className="form-error" id="contact-consent-error">{errors.consent}</span>}
+      {errors.consent && <span className="field-error" id="contact-consent-error">{errors.consent}</span>}
 
-      <button className="button button-primary" type="submit" disabled={busy} aria-busy={busy}>
-        {busy ? "Sending…" : "Send message"}
-      </button>
+      <div className="form-actions">
+        <button className="button button-primary" type="submit" aria-disabled={busy} aria-busy={busy}>
+          {busy ? <span className="spinner" aria-hidden="true" /> : null}
+          {busy ? "Sending…" : "Send message"}
+        </button>
+        <p className="dialog-call">
+          Prefer to talk? <a href={telHref(site.phones[0])}>Call {site.phones[0]}</a> during opening hours.
+        </p>
+      </div>
 
       <div
         ref={statusRef}
         tabIndex={-1}
         role="status"
-        aria-live={status.kind === "error" ? "assertive" : "polite"}
+        aria-live="polite"
         className={`form-status ${status.kind === "success" ? "is-success" : status.kind === "error" ? "is-error" : ""}`}
-        hidden={status.kind === "idle"}
+        hidden={!status.message}
       >
-        {status.message}
-        {status.reference && <span className="field-hint"> Your reference: {status.reference}</span>}
+        {status.kind === "success" && <CheckCircle2 size={18} aria-hidden="true" />}
+        <span>
+          {status.message}
+          {status.reference && <span className="reference">{status.reference}</span>}
+        </span>
       </div>
 
       <small>
