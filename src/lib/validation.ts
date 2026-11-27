@@ -1,0 +1,153 @@
+import { bookingServices } from "@/content/services";
+
+export type FieldErrors = Record<string, string>;
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const PHONE_PATTERN = /^\+?[0-9][0-9\s().-]{6,24}$/;
+const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
+export function text(value: unknown, max = 200): string {
+  return typeof value === "string" ? value.trim().slice(0, max) : "";
+}
+
+export function isEmail(value: string): boolean {
+  return EMAIL_PATTERN.test(value);
+}
+
+function isConsent(value: unknown): boolean {
+  return value === "yes" || value === "on" || value === true || value === "true";
+}
+
+export type AppointmentInput = {
+  fullName: string;
+  email: string;
+  phone: string;
+  service: string;
+  format: string;
+  preferredDate: string;
+  preferredTime: string;
+  contactMethod: string;
+  message: string;
+  consent: boolean;
+};
+
+export function validateAppointment(input: Record<string, unknown>): {
+  ok: boolean;
+  errors: FieldErrors;
+  value: AppointmentInput;
+} {
+  const errors: FieldErrors = {};
+
+  const fullName = text(input.fullName, 100);
+  const email = text(input.email, 254).toLowerCase();
+  const phone = text(input.phone, 32);
+  const service = text(input.service, 80);
+  const format = text(input.format, 40) || "Discuss with the team";
+  const preferredDate = text(input.preferredDate, 10);
+  const preferredTime = text(input.preferredTime, 40);
+  const contactMethod = text(input.contactMethod, 40);
+  const message = text(input.message, 1000);
+  const consent = isConsent(input.consent);
+
+  if (fullName.length < 2) errors.fullName = "Please enter your full name.";
+  if (!isEmail(email)) errors.email = "Please enter a valid email address.";
+  if (!PHONE_PATTERN.test(phone)) errors.phone = "Please enter a phone number we can reach you on.";
+  if (!(bookingServices as readonly string[]).includes(service)) errors.service = "Please choose a service.";
+  if (!DATE_PATTERN.test(preferredDate)) errors.preferredDate = "Please choose a preferred date.";
+  if (!consent) errors.consent = "Please confirm that we may contact you about this request.";
+
+  return {
+    ok: Object.keys(errors).length === 0,
+    errors,
+    value: {
+      fullName,
+      email,
+      phone,
+      service,
+      format,
+      preferredDate,
+      preferredTime,
+      contactMethod,
+      message,
+      consent
+    }
+  };
+}
+
+export type EnquiryInput = {
+  name: string;
+  email: string;
+  interest: string;
+  organisation: string;
+  organisationSize: string;
+  sector: string;
+  message: string;
+  consent: boolean;
+};
+
+export function validateEnquiry(input: Record<string, unknown>): {
+  ok: boolean;
+  errors: FieldErrors;
+  value: EnquiryInput;
+} {
+  const errors: FieldErrors = {};
+
+  const name = text(input.name, 100);
+  const email = text(input.email, 254).toLowerCase();
+  const interest = text(input.interest, 80) || "General enquiry";
+  const organisation = text(input.organisation, 120);
+  const organisationSize = text(input.organisationSize, 40);
+  const sector = text(input.sector, 80);
+  const message = text(input.message, 1000);
+  const consent = isConsent(input.consent);
+
+  if (name.length < 2) errors.name = "Please enter your name.";
+  if (!isEmail(email)) errors.email = "Please enter a valid email address.";
+  if (message.length < 10) errors.message = "Please add a short message so the team can help.";
+  if (!consent) errors.consent = "Please confirm that we may contact you about this enquiry.";
+
+  return {
+    ok: Object.keys(errors).length === 0,
+    errors,
+    value: { name, email, interest, organisation, organisationSize, sector, message, consent }
+  };
+}
+
+const hits = new Map<string, number[]>();
+
+export function rateLimit(key: string, limit = 6, windowMs = 10 * 60 * 1000): boolean {
+  const now = Date.now();
+  const recent = (hits.get(key) ?? []).filter((stamp) => now - stamp < windowMs);
+  recent.push(now);
+
+  if (hits.size > 5000) hits.clear();
+  hits.set(key, recent);
+
+  return recent.length <= limit;
+}
+
+export function clientKey(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for");
+  const candidate = forwarded?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "";
+  return candidate || "unknown";
+}
+
+export function isSameOrigin(request: Request): boolean {
+  const origin = request.headers.get("origin");
+  if (!origin) return true;
+  const host = request.headers.get("host");
+  if (!host) return false;
+  try {
+    return new URL(origin).host === host;
+  } catch {
+    return false;
+  }
+}
+
+export function newReference(prefix: string): string {
+  return `${prefix}-${Date.now().toString(36).toUpperCase()}`;
+}
+
+export function isHoneypotFilled(input: Record<string, unknown>): boolean {
+  return text(input.companyWebsite, 200).length > 0;
+}

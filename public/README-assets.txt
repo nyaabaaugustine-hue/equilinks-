@@ -1,0 +1,1 @@
+Replace remote Unsplash demo images referenced in src/app/globals.css with approved Equilinks clinic photography, team portraits and other licensed imagery before launch. The current photos are visual placeholders only.

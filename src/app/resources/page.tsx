@@ -1,0 +1,59 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+
+export const metadata: Metadata = {
+  title: "Wellbeing Resources",
+  description:
+    "Accessible information about mental health, relationships, parenting and workplace wellbeing from Equilinks.",
+  alternates: { canonical: "/resources" }
+};
+
+const topics = [
+  "Mental health awareness",
+  "Anxiety, stress and low mood",
+  "Relationships and family",
+  "Parenting and child development",
+  "Workplace wellbeing",
+  "Emotional wellbeing"
+];
+
+export default function ResourcesPage() {
+  return (
+    <>
+      <Breadcrumbs items={[{ label: "Resources" }]} />
+
+      <section className="page-hero">
+        <span className="eyebrow">The resource centre</span>
+        <h1>Knowledge can be a <em>starting point.</em></h1>
+        <p>Thoughtful, accessible information to support conversations about mental health, relationships and everyday wellbeing.</p>
+      </section>
+
+      <section className="resources-page section-pad">
+        <div>
+          <span className="eyebrow">Browse topics</span>
+          <ul className="topic-list">
+            {topics.map((topic) => (
+              <li className="topic-pill" key={topic}>{topic}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="resource-placeholder">
+          <span className="eyebrow">Editorial in preparation</span>
+          <h2>Useful perspectives, shared with care.</h2>
+          <p>
+            Articles and practical guides are being prepared by the Equilinks editorial team. Every piece is reviewed
+            by an appropriately qualified professional before it is published here. In the meantime, you are welcome
+            to contact the practice directly.
+          </p>
+          <p>
+            Nothing published here is a substitute for individual assessment or care. If you need urgent help, call
+            112 or go to the nearest emergency department.
+          </p>
+          <Link href="/contact" className="text-link">Suggest a topic <ArrowUpRight size={16} aria-hidden="true"/></Link>
+        </div>
+      </section>
+    </>
+  );
+}

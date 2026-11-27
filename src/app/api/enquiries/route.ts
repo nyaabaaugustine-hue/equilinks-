@@ -1,0 +1,60 @@
+import { NextResponse } from "next/server";
+import {
+  clientKey,
+  isHoneypotFilled,
+  isSameOrigin,
+  newReference,
+  rateLimit,
+  validateEnquiry
+} from "@/lib/validation";
+
+const MAX_BODY_BYTES = 16_384;
+
+export async function POST(request: Request) {
+  if (!isSameOrigin(request)) {
+    return NextResponse.json({ error: "Request blocked." }, { status: 403 });
+  }
+
+  const contentType = request.headers.get("content-type") ?? "";
+  if (!contentType.includes("application/json")) {
+    return NextResponse.json({ error: "Unsupported content type." }, { status: 415 });
+  }
+
+  const raw = await request.text();
+  if (raw.length > MAX_BODY_BYTES) {
+    return NextResponse.json({ error: "Request too large." }, { status: 413 });
+  }
+
+  let data: Record<string, unknown>;
+  try {
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("invalid");
+    data = parsed as Record<string, unknown>;
+  } catch {
+    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+  }
+
+  if (isHoneypotFilled(data)) {
+    return NextResponse.json({ ok: true, status: "RECEIVED", reference: newReference("EN") }, { status: 201 });
+  }
+
+  if (!rateLimit(`enquiries:${clientKey(request)}`)) {
+    return NextResponse.json(
+      { error: "Too many messages. Please try again later or call the practice." },
+      { status: 429 }
+    );
+  }
+
+  const result = validateEnquiry(data);
+  if (!result.ok) {
+    return NextResponse.json(
+      { error: "Please check the highlighted fields.", errors: result.errors },
+      { status: 400 }
+    );
+  }
+
+  return NextResponse.json(
+    { ok: true, status: "RECEIVED", reference: newReference("EN"), message: "Enquiry received." },
+    { status: 201 }
+  );
+}
