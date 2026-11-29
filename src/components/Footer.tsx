@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import { ArrowUp, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { ConversationButton } from "@/components/ConversationButton";
 import { CrisisNotice } from "@/components/CrisisNotice";
 import { fullAddress, site, telHref } from "@/content/site";
@@ -8,6 +8,16 @@ import { legalLinks } from "@/content/navigation";
 export function Footer() {
   return (
     <footer className="footer">
+      <div className="footer-invite">
+        <div>
+          <span className="eyebrow eyebrow--light">Start somewhere</span>
+          <p className="footer-invite-line">
+            Thoughtful psychological care, <em>a more supported way forward.</em>
+          </p>
+        </div>
+        <ConversationButton className="button button-light" />
+      </div>
+
       <div className="footer-top">
         <div>
           <Link href="/" className="brand footer-brand" aria-label="Equilinks home">
@@ -16,7 +26,11 @@ export function Footer() {
               <strong>equilinks</strong>
             </span>
           </Link>
-          <p className="footer-note">Thoughtful psychological care. A more supported way forward.</p>
+          <p className="footer-note">
+            Counselling and psychological services in Sakumono, Greater Accra, with
+            organisational support across Ghana.
+          </p>
+          <p className="footer-est">Practising since {site.established}</p>
         </div>
 
         <nav aria-label="Footer">
@@ -55,12 +69,12 @@ export function Footer() {
         </div>
 
         <div className="footer-cta">
-          <h4>Begin a conversation</h4>
-          <p>Taking the first step can feel difficult. We are here to help you understand the next one.</p>
-          <ConversationButton className="text-link" />
+          <h4>Urgent help</h4>
           <CrisisNotice className="is-dark" />
         </div>
       </div>
+
+      <div className="footer-mega" aria-hidden="true">equilinks</div>
 
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} {site.name}. All rights reserved.</span>
@@ -68,6 +82,9 @@ export function Footer() {
           {legalLinks.map((link) => (
             <Link key={link.href} href={link.href}>{link.label}</Link>
           ))}
+          <a href="#main-content" className="footer-top-link">
+            Back to top <ArrowUp size={13} aria-hidden="true" />
+          </a>
         </div>
       </div>
     </footer>

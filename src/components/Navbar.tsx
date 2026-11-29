@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Menu, Phone, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, Phone, X } from "lucide-react";
 import { ConversationButton } from "@/components/ConversationButton";
-import { navGroups, navLinks } from "@/content/navigation";
+import { navGroups, navLinks, serviceMenu } from "@/content/navigation";
 import { site, telHref } from "@/content/site";
 import { useScrollLock } from "@/hooks/useScrollLock";
 
@@ -60,17 +60,43 @@ export function Navbar() {
 
         <nav className="desktop-nav" aria-label="Main navigation">
           <ul>
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  aria-current={isActive(link.href) ? "page" : undefined}
-                  className={isActive(link.href) ? "is-active" : undefined}
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
+            {navLinks.map((link) =>
+              link.href === "/services" ? (
+                <li key={link.href} className="has-menu">
+                  <Link
+                    href={link.href}
+                    aria-current={isActive(link.href) ? "page" : undefined}
+                    className={isActive(link.href) ? "is-active" : undefined}
+                  >
+                    {link.label}
+                    <ChevronDown size={13} aria-hidden="true" />
+                  </Link>
+                  <div className="nav-menu">
+                    <span className="nav-menu-label">Support pathways</span>
+                    <ul>
+                      {serviceMenu.map((service) => (
+                        <li key={service.href}>
+                          <Link href={service.href}>{service.label}</Link>
+                        </li>
+                      ))}
+                    </ul>
+                    <Link href="/services" className="nav-menu-all">
+                      Compare every pathway <ArrowRight size={14} aria-hidden="true" />
+                    </Link>
+                  </div>
+                </li>
+              ) : (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    aria-current={isActive(link.href) ? "page" : undefined}
+                    className={isActive(link.href) ? "is-active" : undefined}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              )
+            )}
           </ul>
         </nav>
 

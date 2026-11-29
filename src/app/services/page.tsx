@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ConversationButton } from "@/components/ConversationButton";
+import { CtaBand } from "@/components/CtaBand";
 import { services, concerns } from "@/content/services";
 
 export const metadata: Metadata = {
@@ -72,12 +73,16 @@ export default function ServicesPage() {
         </ul>
       </section>
 
-      <section className="closing-cta">
-        <span className="eyebrow">Not sure where to begin?</span>
-        <h2>Tell us what kind of support you are looking for.</h2>
-        <p>The team can guide your enquiry and explain what happens next, without any obligation to book.</p>
+      <CtaBand
+        eyebrow="Not sure where to begin?"
+        title={<>Tell us what kind of support you are <em>looking for.</em></>}
+        text="The team can guide your enquiry and explain what happens next, without any obligation to book."
+      >
         <ConversationButton mode="enquiry" ariaLabel="Start a conversation with Equilinks" />
-      </section>
+        <Link href="/book" className="button button-ghost">
+          How requests work <ArrowRight size={16} aria-hidden="true" />
+        </Link>
+      </CtaBand>
     </>
   );
 }
