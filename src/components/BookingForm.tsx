@@ -6,6 +6,14 @@ import { CheckCircle2 } from "lucide-react";
 import { validateAppointment, type FieldErrors } from "@/lib/validation";
 import { bookingServices } from "@/content/services";
 import { site, telHref } from "@/content/site";
+import {
+  ErrorSummary,
+  FieldError,
+  RequiredLegend,
+  SelectField,
+  TextField,
+  TextareaField
+} from "@/components/FormFields";
 
 type Status = { kind: "idle" | "error" | "success"; message: string; reference?: string };
 
@@ -39,6 +47,7 @@ export function BookingForm({ defaultService }: { defaultService?: string } = {}
   const [busy, setBusy] = useState(false);
   const [restored, setRestored] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [formVersion, setFormVersion] = useState(0);
 
   useEffect(() => {
     if (status.kind !== "idle") statusRef.current?.focus();
@@ -161,14 +170,14 @@ export function BookingForm({ defaultService }: { defaultService?: string } = {}
         reference: result.reference
       });
       form.reset();
-      const serviceField = form.querySelector<HTMLSelectElement>('[name="service"]');
-      if (serviceField) serviceField.value = initialService;
       try {
         window.sessionStorage.removeItem(DRAFT_KEY);
       } catch {
         /* ignore */
       }
       setRestored(false);
+      // Remounting clears counters and textarea heights along with the values.
+      setFormVersion((version) => version + 1);
     } catch (error) {
       setStatus({
         kind: "error",
@@ -180,10 +189,9 @@ export function BookingForm({ defaultService }: { defaultService?: string } = {}
     }
   }
 
-  const errorList = Object.entries(errors);
-
   return (
     <form
+      key={formVersion}
       ref={formRef}
       className="booking-form"
       onSubmit={submit}
@@ -203,148 +211,107 @@ export function BookingForm({ defaultService }: { defaultService?: string } = {}
         </p>
       )}
 
-      {status.kind === "error" && errorList.length > 0 && (
-        <div className="error-summary" role="alert">
-          <strong>Some details need attention</strong>
-          <ul>
-            {errorList.map(([field, message]) => (
-              <li key={field}>
-                <a href={`#${field}`}>
-                  {FIELD_LABELS[field] ?? field}: {message}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      <RequiredLegend />
+
+      <ErrorSummary errors={errors} labels={FIELD_LABELS} />
 
       <div className="form-grid">
-        <label>
-          Full name
-          <input
-            id="fullName"
-            name="fullName"
-            required
-            autoComplete="name"
-            placeholder="Your name"
-            aria-invalid={Boolean(errors.fullName)}
-            aria-describedby={errors.fullName ? "fullName-error" : undefined}
-          />
-          {errors.fullName && <span className="field-error" id="fullName-error">{errors.fullName}</span>}
-        </label>
+        <TextField
+          id="fullName"
+          name="fullName"
+          label="Full name"
+          required
+          autoComplete="name"
+          placeholder="Your name"
+          error={errors.fullName}
+        />
 
-        <label>
-          Email address
-          <input
-            id="email"
-            name="email"
-            type="email"
-            required
-            autoComplete="email"
-            inputMode="email"
-            placeholder="you@example.com"
-            aria-invalid={Boolean(errors.email)}
-            aria-describedby={errors.email ? "email-error" : undefined}
-          />
-          {errors.email && <span className="field-error" id="email-error">{errors.email}</span>}
-        </label>
+        <TextField
+          id="email"
+          name="email"
+          label="Email address"
+          type="email"
+          required
+          autoComplete="email"
+          inputMode="email"
+          placeholder="you@example.com"
+          error={errors.email}
+        />
 
-        <label>
-          Phone number
-          <input
-            id="phone"
-            name="phone"
-            type="tel"
-            required
-            autoComplete="tel"
-            inputMode="tel"
-            placeholder="+233 24 444 4594"
-            aria-describedby={errors.phone ? "phone-error" : "phone-hint"}
-            aria-invalid={Boolean(errors.phone)}
-          />
-          <span className="field-hint" id="phone-hint">Include the country code, for example +233 24 444 4594.</span>
-          {errors.phone && <span className="field-error" id="phone-error">{errors.phone}</span>}
-        </label>
+        <TextField
+          id="phone"
+          name="phone"
+          label="Phone number"
+          type="tel"
+          required
+          autoComplete="tel"
+          inputMode="tel"
+          placeholder="+233 24 444 4594"
+          hint="Include the country code, for example +233 24 444 4594."
+          error={errors.phone}
+        />
 
-        <label>
-          Service
-          <select
-            id="service"
-            name="service"
-            required
-            defaultValue={initialService}
-            aria-invalid={Boolean(errors.service)}
-            aria-describedby={errors.service ? "service-error" : "service-hint"}
-          >
-            <option value="" disabled>Select a service</option>
-            {bookingServices.map((option) => (
-              <option key={option}>{option}</option>
-            ))}
-          </select>
-          <span className="field-hint" id="service-hint">Not sure? Choose “Not sure yet” and the team will guide you.</span>
-          {errors.service && <span className="field-error" id="service-error">{errors.service}</span>}
-        </label>
+        <SelectField
+          id="service"
+          name="service"
+          label="Service"
+          required
+          placeholder="Select a service"
+          options={bookingServices}
+          defaultValue={initialService}
+          hint="Not sure? Choose “Not sure yet” and the team will guide you."
+          error={errors.service}
+        />
 
-        <label>
-          Preferred appointment format
-          <select id="format" name="format" defaultValue="In-person" aria-describedby="format-hint">
-            <option>In-person</option>
-            <option>Online</option>
-            <option>Discuss with the team</option>
-          </select>
-          <span className="field-hint" id="format-hint">A preference only — the team confirms what is available.</span>
-        </label>
+        <SelectField
+          id="format"
+          name="format"
+          label="Preferred appointment format"
+          options={["In-person", "Online", "Discuss with the team"]}
+          defaultValue="In-person"
+          hint="A preference only — the team confirms what is available."
+        />
 
-        <label>
-          Preferred date
-          <input
-            id="preferredDate"
-            name="preferredDate"
-            type="date"
-            required
-            min={MIN_DATE}
-            max={MAX_DATE}
-            aria-invalid={Boolean(errors.preferredDate)}
-            aria-describedby={errors.preferredDate ? "preferredDate-error" : "preferredDate-hint"}
-          />
-          <span className="field-hint" id="preferredDate-hint">Dates are requests only; availability is confirmed by the practice.</span>
-          {errors.preferredDate && <span className="field-error" id="preferredDate-error">{errors.preferredDate}</span>}
-        </label>
+        <TextField
+          id="preferredDate"
+          name="preferredDate"
+          label="Preferred date"
+          type="date"
+          required
+          min={MIN_DATE}
+          max={MAX_DATE}
+          hint="Dates are requests only; availability is confirmed by the practice."
+          error={errors.preferredDate}
+        />
 
-        <label>
-          Preferred time
-          <select id="preferredTime" name="preferredTime" defaultValue="No preference" aria-describedby="preferredTime-hint">
-            <option>No preference</option>
-            <option>Morning (9 AM – 12 PM)</option>
-            <option>Afternoon (12 PM – 5 PM)</option>
-          </select>
-          <span className="field-hint" id="preferredTime-hint">Also a preference, not a booking.</span>
-        </label>
+        <SelectField
+          id="preferredTime"
+          name="preferredTime"
+          label="Preferred time"
+          options={["No preference", "Morning (9 AM – 12 PM)", "Afternoon (12 PM – 5 PM)"]}
+          defaultValue="No preference"
+          hint="Also a preference, not a booking."
+        />
 
-        <label>
-          Best way to reach you
-          <select id="contactMethod" name="contactMethod" defaultValue="Phone call">
-            <option>Phone call</option>
-            <option>WhatsApp</option>
-            <option>Email</option>
-          </select>
-        </label>
+        <SelectField
+          id="contactMethod"
+          name="contactMethod"
+          label="Best way to reach you"
+          options={["Phone call", "WhatsApp", "Email"]}
+          defaultValue="Phone call"
+        />
 
-        <label className="full-field">
-          Anything else we should know?
-          <textarea
-            id="message"
-            name="message"
-            rows={3}
-            maxLength={1000}
-            placeholder="Optional. Please do not include sensitive clinical information."
-            aria-describedby="message-hint"
-          />
-          <span className="field-hint" id="message-hint">
-            Please share only what is needed to arrange an appointment. Do not include diagnoses, trauma histories or
-            other sensitive clinical details.
-          </span>
-        </label>
+        <TextareaField
+          id="message"
+          name="message"
+          label="Anything else we should know?"
+          full
+          rows={3}
+          maxLength={1000}
+          showCount
+          placeholder="Optional. Please do not include sensitive clinical information."
+          hint="Please share only what is needed to arrange an appointment. Do not include diagnoses, trauma histories or other sensitive clinical details."
+        />
       </div>
 
       <label className="consent">
@@ -354,7 +321,7 @@ export function BookingForm({ defaultService }: { defaultService?: string } = {}
           name="consent"
           value="yes"
           required
-          aria-invalid={Boolean(errors.consent)}
+          aria-invalid={errors.consent ? true : undefined}
           aria-describedby={errors.consent ? "consent-error" : undefined}
         />
         <span>
@@ -362,7 +329,7 @@ export function BookingForm({ defaultService }: { defaultService?: string } = {}
           <Link href="/privacy">privacy notice</Link>.
         </span>
       </label>
-      {errors.consent && <span className="field-error" id="consent-error">{errors.consent}</span>}
+      {errors.consent && <FieldError id="consent-error">{errors.consent}</FieldError>}
 
       <div className="form-actions">
         <button className="button button-primary" type="submit" aria-disabled={busy} aria-busy={busy}>

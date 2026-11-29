@@ -1,8 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import { Navbar } from "@/components/Navbar";
+import "./ui-refresh.css";
+import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { Footer } from "@/components/Footer";
+import { MobileActionBar } from "@/components/MobileActionBar";
+import { Navbar } from "@/components/Navbar";
 import { JsonLd } from "@/components/JsonLd";
 import { ConversationDialogProvider } from "@/components/ConversationDialogProvider";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
@@ -96,15 +99,19 @@ const practiceJsonLd = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
-      <body>
+      {/* Browser extensions (ClickUp, ColorZilla) add attributes to <body> before hydration;
+          suppressHydrationWarning covers that element's attributes only. */}
+      <body suppressHydrationWarning>
         <ConversationDialogProvider>
           <a className="skip-link" href="#main-content">Skip to main content</a>
+          <AnnouncementBar />
           <Navbar />
           <main id="main-content" tabIndex={-1}>
             {children}
           </main>
           <Footer />
           <WhatsAppButton />
+          <MobileActionBar />
           <JsonLd data={practiceJsonLd} />
         </ConversationDialogProvider>
       </body>

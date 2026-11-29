@@ -1,0 +1,28 @@
+const facts = [
+  { value: "2011", label: "Practice established", note: "Serving Accra since" },
+  { value: "06", label: "Support pathways", note: "Individual to organisational" },
+  { value: "02", label: "Ways to meet", note: "In person or online" },
+  { value: "GH", label: "Registered practice", note: "Culturally responsive care" }
+];
+
+/** Dark fact rail. Every value restates something published elsewhere on the site. */
+export function StatsBand() {
+  return (
+    <section className="stats-band" aria-label="The practice at a glance">
+      <div className="stats-band-inner">
+        <span className="eyebrow eyebrow--light">
+          <span className="eyebrow-dot" aria-hidden="true" /> At a glance
+        </span>
+        <dl className="stats-grid">
+          {facts.map((fact) => (
+            <div className="stat" key={fact.label}>
+              <dt className="stat-note">{fact.note}</dt>
+              <dd className="stat-value">{fact.value}</dd>
+              <dd className="stat-label">{fact.label}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}

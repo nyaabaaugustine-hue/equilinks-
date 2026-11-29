@@ -12,6 +12,16 @@ export const navLinks: NavLink[] = [
   { label: "Contact", href: "/contact" }
 ];
 
+/** Short labels for the desktop services panel; full titles live on the pages. */
+export const serviceMenu: NavLink[] = [
+  { label: "Individual counselling", href: "/services/individual" },
+  { label: "Couples & family support", href: "/services/family" },
+  { label: "Child & adolescent services", href: "/services/children" },
+  { label: "Psychological assessments", href: "/services/assessments" },
+  { label: "Group support", href: "/services/groups" },
+  { label: "Workplace wellbeing & EAP", href: "/services/workplace" }
+];
+
 /** Mobile navigation is grouped so six destinations can be scanned in one pass. */
 export const navGroups: NavGroup[] = [
   {

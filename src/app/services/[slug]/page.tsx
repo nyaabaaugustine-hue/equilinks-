@@ -6,6 +6,7 @@ import { ArrowRight, Phone } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ConversationButton } from "@/components/ConversationButton";
 import { CrisisNotice } from "@/components/CrisisNotice";
+import { CtaBand } from "@/components/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
 import { getService, services } from "@/content/services";
 import { site, telHref } from "@/content/site";
@@ -111,6 +112,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
             src={service.image}
             alt={service.alt}
             fill
+            priority
             sizes="(max-width: 860px) 100vw, 44vw"
           />
         </div>
@@ -187,12 +189,16 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
         </section>
       )}
 
-      <section className="closing-cta">
-        <span className="eyebrow">Not sure which service fits?</span>
-        <h2>Tell us what is happening, in your own words.</h2>
-        <p>The team can guide your enquiry and suggest a starting point, with no obligation to book.</p>
+      <CtaBand
+        eyebrow="Not sure which service fits?"
+        title={<>Tell us what is happening, in <em>your own words.</em></>}
+        text="The team can guide your enquiry and suggest a starting point, with no obligation to book."
+      >
         <ConversationButton mode="enquiry" ariaLabel="Start a conversation with Equilinks" />
-      </section>
+        <Link href="/book" className="button button-ghost">
+          How requests work <ArrowRight size={16} aria-hidden="true" />
+        </Link>
+      </CtaBand>
 
       <JsonLd data={serviceJsonLd} />
     </>
