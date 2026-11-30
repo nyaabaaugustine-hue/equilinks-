@@ -5,6 +5,7 @@ import "./ui-refresh.css";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { Footer } from "@/components/Footer";
 import { MobileActionBar } from "@/components/MobileActionBar";
+import { ServiceRequestSlide } from "@/components/ServiceRequestSlide";
 import { Navbar } from "@/components/Navbar";
 import { JsonLd } from "@/components/JsonLd";
 import { ConversationDialogProvider } from "@/components/ConversationDialogProvider";
@@ -112,6 +113,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <Footer />
           <WhatsAppButton />
           <MobileActionBar />
+          <ServiceRequestSlide />
           <JsonLd data={practiceJsonLd} />
         </ConversationDialogProvider>
       </body>

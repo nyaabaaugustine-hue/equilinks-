@@ -19,7 +19,8 @@ export default function ServicesPage() {
     <>
       <Breadcrumbs items={[{ label: "Services" }]} />
 
-      <section className="page-hero">
+      <section className="page-hero page-hero--mark">
+        <div className="page-hero-mark" aria-hidden="true" />
         <span className="eyebrow">Our services</span>
         <h1>Support for the <em>whole person.</em></h1>
         <p>Different people need different kinds of support. Every pathway begins with listening: explore the six areas below, or get in touch and we will help you find the right starting point.</p>
@@ -59,7 +60,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="help-section section-pad">
+      <section className="help-section section-pad" id="concerns">
         <div className="help-intro">
           <span className="eyebrow">Areas we can help with</span>
           <h2>Some of the concerns people bring</h2>
@@ -77,6 +78,7 @@ export default function ServicesPage() {
         eyebrow="Not sure where to begin?"
         title={<>Tell us what kind of support you are <em>looking for.</em></>}
         text="The team can guide your enquiry and explain what happens next, without any obligation to book."
+        photo="/images/invite-photo.jpg"
       >
         <ConversationButton mode="enquiry" ariaLabel="Start a conversation with Equilinks" />
         <Link href="/book" className="button button-ghost">

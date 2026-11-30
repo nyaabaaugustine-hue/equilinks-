@@ -36,7 +36,9 @@ export const mapQuery = encodeURIComponent(fullAddress);
 
 export const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
 
-export const mapEmbedUrl = `https://www.google.com/maps?q=${mapQuery}&output=embed`;
+/* Google Maps embed for the practice's own listing, from Google Maps → Share → Embed a map. */
+export const mapEmbedUrl =
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3970.6430277144664!2d-0.05694192501428796!3d5.619609794361488!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xfdf870c611c0749%3A0x215063c40346b0fb!2sEQUILINKS%20Counselling%20and%20Psychological%20Services!5e0!3m2!1sen!2sgh!4v1796034769598!5m2!1sen!2sgh";
 
 export function telHref(phone: string): string {
   return `tel:${phone.replace(/[^\d+]/g, "")}`;

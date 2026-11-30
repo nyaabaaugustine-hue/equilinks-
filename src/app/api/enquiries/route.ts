@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { appendRecord } from "@/lib/enquiry-store";
 import {
   clientKey,
   isHoneypotFilled,
@@ -53,8 +54,11 @@ export async function POST(request: Request) {
     );
   }
 
+  const reference = newReference("EN");
+  await appendRecord("enquiry", reference, result.value);
+
   return NextResponse.json(
-    { ok: true, status: "RECEIVED", reference: newReference("EN"), message: "Enquiry received." },
+    { ok: true, status: "RECEIVED", reference, message: "Enquiry received." },
     { status: 201 }
   );
 }

@@ -13,19 +13,21 @@
   --paper: #fbfaf6;
   --sand: #e9e5d9;
   --sand-warm: #f1eee5;
-  --sand-cool: #e9eee7;
+  --sand-cool: #e9eff6;
 
-  /* Greens */
-  --sage: #78947d;
-  --sage-light: #e5ece4;
-  --sage-ink: #4b6b55;
-  --forest: #344c3d;
-  --forest-deep: #293d32;
-  --forest-hover: #263b2e;
+  /* Brand palette, sampled from the Equilinks logo: steel blue #3870a0
+     (primary), violet-blue #6870a8 (secondary) and coral #d88860 (accent).
+     Token names are historical; the values are the brand hues. */
+  --sage: #6f8ba6;
+  --sage-light: #e7edf5;
+  --sage-ink: #3c5f7d;
+  --forest: #2b4a66;
+  --forest-deep: #223b52;
+  --forest-hover: #243f58;
 
   /* Accent */
-  --gold: #b49a61;
-  --gold-ink: #8f7538;
+  --gold: #c8784e;
+  --gold-ink: #9a5330;
 
   /* Text */
   --ink: #302f27;
@@ -35,7 +37,7 @@
   /* Lines */
   --line: #e4e0d5;
   --line-strong: #d8d4c6;
-  --outline: #7d8b77;
+  --outline: #7d8fa2;
 
   /* Feedback */
   --danger: #8a3b2e;
@@ -47,10 +49,10 @@
 
   /* Dark surfaces */
   --on-dark: #f4f1e8;
-  --on-dark-muted: #c3cabe;
-  --on-dark-soft: #dfe4d9;
+  --on-dark-muted: #c6cedb;
+  --on-dark-soft: #e0e6ee;
 
-  --focus-ring: #2f5d43;
+  --focus-ring: #2f5f86;
 
   /* Type families (composed once so fallbacks never duplicate in rules) */
   --font-display-stack: var(--font-display), Georgia, "Times New Roman", serif;
@@ -88,10 +90,10 @@
   --arch-compact: 4px 70px 4px 4px;
 
   /* Elevation */
-  --shadow-sm: 0 6px 18px rgba(43, 55, 42, 0.06);
-  --shadow-md: 0 12px 32px rgba(43, 55, 42, 0.09);
-  --shadow-lg: 0 24px 56px rgba(43, 55, 42, 0.12);
-  --shadow-xl: 0 36px 100px rgba(21, 34, 26, 0.28);
+  --shadow-sm: 0 6px 18px rgba(20, 32, 45, 0.06);
+  --shadow-md: 0 12px 32px rgba(20, 32, 45, 0.09);
+  --shadow-lg: 0 24px 56px rgba(20, 32, 45, 0.12);
+  --shadow-xl: 0 36px 100px rgba(12, 22, 33, 0.28);
 
   /* Motion */
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -114,17 +116,19 @@
   --z-dialog: 300;
 
   /* Panels */
-  --grad-sage: linear-gradient(135deg, #eef2ea 0%, #f7f4ec 100%);
-  --grad-panel: linear-gradient(135deg, #eef2ea 0%, #f9f6ee 100%);
+  --grad-sage: linear-gradient(135deg, #edf2f7 0%, #f7f4ec 100%);
+  --grad-panel: linear-gradient(135deg, #edf2f7 0%, #f9f6ee 100%);
   --grad-warm: linear-gradient(135deg, #f3f0e7 0%, #faf9f4 100%);
-  --scrim-top: linear-gradient(180deg, rgba(20, 35, 26, 0.42) 0%, rgba(20, 35, 26, 0) 46%);
-  --scrim-bottom: linear-gradient(0deg, rgba(20, 35, 26, 0.38) 0%, rgba(20, 35, 26, 0) 52%);
+  --scrim-top: linear-gradient(180deg, rgba(13, 24, 36, 0.42) 0%, rgba(13, 24, 36, 0) 46%);
+  --scrim-bottom: linear-gradient(0deg, rgba(13, 24, 36, 0.38) 0%, rgba(13, 24, 36, 0) 52%);
 
-  /* Photography: self-hosted in /public/images. Swap these four values when the practice supplies its own images. */
+  /* Photography: self-hosted in /public/images. Swap these values when the practice supplies its own images. */
   --photo-room: url("/images/hero-room.jpg");
   --photo-interior: url("/images/groups.jpg");
   --photo-workspace: url("/images/workspace.jpg");
   --photo-portrait: url("/images/portrait.jpg");
+  --photo-building: url("/images/practice-building.jpg");
+  --photo-lights: url("/images/abstract-lights.jpg");
 }
 
 /* ==========================================================================
@@ -391,7 +395,7 @@ h2 em {
 .button-primary {
   background: var(--forest);
   color: #fff;
-  border-color: rgba(180, 154, 97, 0.35);
+  border-color: rgba(200, 120, 78, 0.35);
   box-shadow: var(--shadow-sm);
 }
 
@@ -406,7 +410,7 @@ h2 em {
 }
 
 .button-outline:hover {
-  background: rgba(120, 148, 125, 0.1);
+  background: rgba(111, 139, 166, 0.1);
 }
 
 .button-light {
@@ -426,7 +430,7 @@ h2 em {
   gap: 11px;
   min-height: 48px;
   padding: 14px 24px;
-  border: 1px solid rgba(180, 154, 97, 0.55);
+  border: 1px solid rgba(200, 120, 78, 0.55);
   border-radius: var(--radius-sm);
   background: var(--forest);
   color: #fff;
@@ -458,7 +462,7 @@ h2 em {
 }
 
 .button-premium svg {
-  color: #d9c58f;
+  color: #eab79b;
 }
 
 button.text-link,
@@ -539,7 +543,7 @@ button.text-link {
 .site-header {
   height: var(--header-h);
   background: rgba(251, 250, 246, 0.94);
-  border-bottom: 1px solid rgba(52, 76, 61, 0.08);
+  border-bottom: 1px solid rgba(43, 74, 102, 0.08);
   position: sticky;
   top: 0;
   z-index: var(--z-header);
@@ -552,7 +556,7 @@ button.text-link {
 .site-header.is-scrolled {
   height: var(--header-h-compact);
   box-shadow: var(--shadow-sm);
-  border-bottom-color: rgba(52, 76, 61, 0.14);
+  border-bottom-color: rgba(43, 74, 102, 0.14);
 }
 
 .nav-shell {
@@ -575,17 +579,10 @@ button.text-link {
 }
 
 .brand-mark {
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--sage);
-  border-radius: 50% 50% 50% 8px;
-  display: grid;
-  place-items: center;
-  color: var(--forest);
-  font-family: var(--font-display-stack);
-  font-size: 27px;
-  font-style: italic;
-  font-variant-ligatures: none;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  background: url("/images/logo-mark.png") center/contain no-repeat;
 }
 
 .brand-copy {
@@ -841,7 +838,7 @@ button.text-link {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(28, 52, 39, 0.02), rgba(28, 52, 39, 0.12));
+  background: linear-gradient(180deg, rgba(16, 34, 52, 0.02), rgba(16, 34, 52, 0.12));
   pointer-events: none;
 }
 
@@ -889,7 +886,7 @@ button.text-link {
 
 .hero-orbit {
   position: absolute;
-  border: 1px solid rgba(120, 148, 125, 0.35);
+  border: 1px solid rgba(111, 139, 166, 0.35);
   border-radius: 50%;
   z-index: -1;
 }
@@ -1116,11 +1113,11 @@ button.text-link {
 }
 
 .feature-copy .eyebrow {
-  color: #cdd8c9;
+  color: #cbd7e4;
 }
 
 .feature-copy h2 em {
-  color: #b9cbb8;
+  color: #b6c8da;
 }
 
 .feature-copy p {
@@ -1265,7 +1262,7 @@ button.text-link {
   position: absolute;
   width: 180px;
   height: 180px;
-  border: 1px solid rgba(52, 76, 61, 0.15);
+  border: 1px solid rgba(43, 74, 102, 0.15);
   border-radius: 50%;
   right: -55px;
   top: -55px;
@@ -1334,11 +1331,34 @@ button.text-link {
    ========================================================================== */
 
 .location-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: grid;
   grid-template-columns: 0.75fr 1.25fr;
   gap: clamp(32px, 6vw, 88px);
   align-items: center;
   background: var(--paper);
+}
+
+/* The practice's own building, washed back to a paper tone so the copy stays readable. */
+.location-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(100deg, rgba(251, 250, 246, 0.96) 0%, rgba(251, 250, 246, 0.88) 46%, rgba(251, 250, 246, 0.6) 100%),
+    var(--photo-building) center 58% / cover no-repeat;
+  filter: saturate(0.9) contrast(0.98);
+}
+
+@media (max-width: 1024px) {
+  .location-section::before {
+    background:
+      linear-gradient(180deg, rgba(251, 250, 246, 0.97) 0%, rgba(251, 250, 246, 0.9) 55%, rgba(251, 250, 246, 0.74) 100%),
+      var(--photo-building) center / cover no-repeat;
+  }
 }
 
 .location-copy .eyebrow {
@@ -1397,23 +1417,48 @@ button.text-link {
   gap: 4px;
 }
 
+/* The practice's Google Maps listing, framed like a mounted print: a paper
+   mount with a gold hairline, the map inset inside it, and a caption plate
+   below. Nothing is laid over Google's own labels or attribution. */
 .map-frame {
   position: relative;
-  height: clamp(320px, 38vw, 430px);
-  overflow: hidden;
-  border-radius: var(--radius-lg);
-  background: #e6e8df;
-  box-shadow: var(--shadow-lg);
-  border: 1px solid rgba(52, 76, 61, 0.1);
+  padding: 10px;
+  border-radius: calc(var(--radius-lg) + 6px);
+  background: linear-gradient(160deg, #ffffff 0%, var(--paper) 48%, #f2eee2 100%);
+  border: 1px solid rgba(200, 120, 78, 0.28);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.85),
+    0 30px 70px -30px rgba(20, 32, 45, 0.42),
+    0 2px 6px rgba(20, 32, 45, 0.05);
 }
 
-.map-frame iframe {
+.map-canvas {
+  position: relative;
+  height: clamp(320px, 38vw, 440px);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: #e5eaf1;
+  isolation: isolate;
+}
+
+.map-canvas iframe {
   display: block;
   width: 100%;
   height: 100%;
   border: 0;
-  filter: saturate(0.82) contrast(0.97);
+  filter: saturate(0.92) contrast(1.01);
   animation: fade-in var(--dur-3) var(--ease-out);
+}
+
+/* A soft inner edge, so the map reads as inset into the mount. */
+.map-canvas::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(20, 32, 45, 0.12);
 }
 
 @keyframes fade-in {
@@ -1425,73 +1470,68 @@ button.text-link {
   }
 }
 
-.map-caption {
-  position: absolute;
-  left: 18px;
-  bottom: 18px;
+.map-plate {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 25px;
-  min-width: 220px;
-  padding: 14px 17px;
-  border-radius: var(--radius-md);
-  background: var(--paper);
-  box-shadow: var(--shadow-sm);
-  pointer-events: none;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  padding: 14px 8px 5px;
+}
+
+.map-plate-id {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.map-plate-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--sage-light);
   color: var(--forest);
 }
 
-.map-caption strong,
-.map-caption small {
+.map-plate strong {
   display: block;
-}
-
-.map-caption strong {
   font-family: var(--font-display-stack);
-  font-size: 19px;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  color: var(--forest);
 }
 
-.map-caption small {
-  font-size: 12px;
+.map-plate small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  line-height: 1.45;
   color: var(--muted);
 }
 
-.map-caption svg {
-  color: var(--sage-ink);
-}
-
-.map-facade {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
+.map-plate-link {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 14px;
-  text-align: center;
-  padding: 30px;
-  background: linear-gradient(180deg, #f0f2ea, #e3e7dd);
+  gap: 6px;
+  flex: none;
+  padding: 8px 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out);
 }
 
-.map-facade p {
-  font-size: 14px;
-  color: #43513f;
-  max-width: 36ch;
-  margin: 0;
-  line-height: 1.7;
-}
-
-.map-facade-actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.map-address-plain {
-  margin-top: 10px;
-  font-size: 13px;
-  color: var(--muted);
+.map-plate-link:hover {
+  color: var(--forest);
+  border-bottom-color: var(--gold);
 }
 
 /* ==========================================================================
@@ -1506,7 +1546,7 @@ button.text-link {
   max-width: 880px;
   margin: 0 auto;
   padding: clamp(32px, 5vw, 64px);
-  border: 1px solid rgba(52, 76, 61, 0.13);
+  border: 1px solid rgba(43, 74, 102, 0.13);
   border-radius: var(--radius-lg);
   background: var(--grad-panel);
   box-shadow: var(--shadow-md);
@@ -1567,7 +1607,7 @@ button.text-link {
   justify-content: center;
   min-height: 400px;
   padding: clamp(26px, 4vw, 48px);
-  border: 1px solid rgba(52, 76, 61, 0.12);
+  border: 1px solid rgba(43, 74, 102, 0.12);
   border-radius: var(--radius-lg);
   background: var(--grad-sage);
   box-shadow: var(--shadow-sm);
@@ -1588,12 +1628,68 @@ button.text-link {
   margin: 0 0 12px;
 }
 
-.conversation-panel > .button-premium {
+.conversation-panel > .button-premium,
+.conversation-panel-body > .button-premium {
   margin-top: 16px;
 }
 
 .conversation-panel .small-note {
   margin-top: 22px;
+}
+
+/* Enquiry card illustration (contact page).
+   The artwork is a blush vector with its own wordmark in the lower left, so it is
+   cropped to the head and feathered into the card corner; a paper-toned wash keeps
+   the copy on clean ground. Decorative only: it is a CSS background, hidden from
+   assistive technology. */
+.conversation-panel--art {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.conversation-panel-art {
+  position: absolute;
+  z-index: 0;
+  right: -9%;
+  bottom: -16%;
+  width: min(58%, 360px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: url("/images/enquiry-illustration.jpg") center 30% / 160% no-repeat;
+  opacity: 0.55;
+  -webkit-mask-image: radial-gradient(circle at 50% 48%, #000 44%, rgba(0, 0, 0, 0.55) 64%, transparent 82%);
+  mask-image: radial-gradient(circle at 50% 48%, #000 44%, rgba(0, 0, 0, 0.55) 64%, transparent 82%);
+  pointer-events: none;
+}
+
+.conversation-panel--art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(
+    118% 108% at 100% 100%,
+    rgba(247, 244, 236, 0) 0%,
+    rgba(247, 244, 236, 0.3) 36%,
+    rgba(247, 244, 236, 0.86) 64%,
+    rgba(247, 244, 236, 0.97) 84%,
+    #f7f4ec 100%
+  );
+  pointer-events: none;
+}
+
+.conversation-panel-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.conversation-panel--art .conversation-panel-body {
+  max-width: min(100%, 44ch);
 }
 
 .conversation-dialog {
@@ -1628,7 +1724,7 @@ button.text-link {
 }
 
 .conversation-dialog::backdrop {
-  background: rgba(26, 39, 30, 0.64);
+  background: rgba(14, 26, 39, 0.64);
   backdrop-filter: blur(5px);
 }
 
@@ -2619,10 +2715,16 @@ button.text-link {
 }
 
 .about-image {
+  position: relative;
   height: clamp(300px, 34vw, 430px);
-  background: var(--photo-room) center/cover;
+  overflow: hidden;
   border-radius: 6px 110px 6px 6px;
-  filter: saturate(0.86) contrast(0.98);
+  background: var(--ivory);
+  filter: saturate(0.94) contrast(0.98);
+}
+
+.about-image img {
+  object-fit: cover;
 }
 
 .about-split h2 {
@@ -2681,11 +2783,30 @@ button.text-link {
 }
 
 .expert-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: grid;
   grid-template-columns: 0.82fr 1.18fr;
   gap: clamp(36px, 7vw, 100px);
   align-items: center;
   background: var(--grad-warm);
+}
+
+/* Abstract light field, kept low so the portrait and credentials stay readable. */
+.expert-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--photo-lights) center / cover no-repeat;
+  opacity: 0.22;
+  filter: saturate(1.15) brightness(0.92);
+}
+
+.expert-section > * {
+  position: relative;
+  z-index: 1;
 }
 
 .expert-portrait {
@@ -2694,7 +2815,7 @@ button.text-link {
   place-items: center;
   min-height: clamp(300px, 36vw, 480px);
   border-radius: var(--arch-tall);
-  background: linear-gradient(150deg, var(--sage-light) 0%, #dfe7db 55%, #e9e5d9 100%);
+  background: linear-gradient(150deg, var(--sage-light) 0%, #dde5ef 55%, #e9e5d9 100%);
   box-shadow: var(--shadow-md);
   overflow: hidden;
 }
@@ -2704,10 +2825,14 @@ button.text-link {
   position: absolute;
   width: 340px;
   height: 340px;
-  border: 1px solid rgba(52, 76, 61, 0.16);
+  border: 1px solid rgba(43, 74, 102, 0.16);
   border-radius: 50%;
   right: -110px;
   bottom: -90px;
+}
+
+.expert-portrait img {
+  object-fit: cover;
 }
 
 .monogram {
@@ -2925,7 +3050,7 @@ button.text-link {
   display: inline-flex;
   align-items: center;
   text-decoration: underline;
-  text-decoration-color: rgba(180, 154, 97, 0.6);
+  text-decoration-color: rgba(200, 120, 78, 0.6);
   text-underline-offset: 3px;
 }
 
@@ -3185,7 +3310,7 @@ button.text-link {
 
 .footer-brand .brand-mark {
   border-color: #b5c7b4;
-  color: #e9eee7;
+  color: #e9eff6;
 }
 
 .footer-brand .brand-copy strong {
@@ -3252,7 +3377,7 @@ button.text-link {
 
 .footer-contact a {
   text-decoration: underline;
-  text-decoration-color: rgba(184, 201, 181, 0.5);
+  text-decoration-color: rgba(184, 197, 212, 0.5);
   text-underline-offset: 3px;
 }
 
@@ -3281,7 +3406,7 @@ button.text-link {
   justify-content: space-between;
   gap: 16px;
   font-size: 12px;
-  color: #c8d1c4;
+  color: #c5d1de;
 }
 
 .footer-bottom div {
@@ -3308,7 +3433,7 @@ button.text-link {
   align-items: center;
   gap: 10px;
   padding: 12px 18px 12px 13px;
-  border: 1px solid rgba(180, 154, 97, 0.55);
+  border: 1px solid rgba(200, 120, 78, 0.55);
   border-radius: var(--radius-pill);
   background: var(--forest);
   color: #fff;
@@ -3457,9 +3582,9 @@ body:has(.contact-layout) .whatsapp-float {
   font-size: 11px;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #6b5a3a;
+  color: #74412a;
   background: #fbf7ec;
-  border: 1px solid #e6dcc0;
+  border: 1px solid #f0dbcf;
   border-radius: var(--radius-pill);
   padding: 2px 9px;
   margin-bottom: 10px;
@@ -3480,7 +3605,7 @@ body:has(.contact-layout) .whatsapp-float {
   background: #fbf7ec;
   padding: 12px 16px;
   font-size: 13px;
-  color: #6b5a3a;
+  color: #74412a;
   margin: 0 0 24px;
   line-height: 1.8;
 }
@@ -3860,6 +3985,31 @@ body:has(.contact-layout) .whatsapp-float {
     padding: 26px 20px;
   }
 
+  .conversation-panel-art {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: calc(100% + 40px);
+    height: 132px;
+    aspect-ratio: auto;
+    flex: 0 0 auto;
+    margin: -26px -20px 20px;
+    border-radius: 0;
+    background-size: cover;
+    background-position: center 38%;
+    opacity: 1;
+    -webkit-mask-image: linear-gradient(to bottom, #000 56%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 56%, transparent 100%);
+  }
+
+  .conversation-panel--art::after {
+    display: none;
+  }
+
+  .conversation-panel--art .conversation-panel-body {
+    max-width: 100%;
+  }
+
   .trust-strip {
     grid-template-columns: 1fr;
     text-align: left;
@@ -3867,11 +4017,8 @@ body:has(.contact-layout) .whatsapp-float {
     gap: 8px;
   }
 
-  .map-caption {
-    left: 12px;
-    right: 12px;
-    bottom: 12px;
-    min-width: 0;
+  .map-plate {
+    padding: 12px 4px 4px;
   }
 
   .contact-row a {
@@ -3961,8 +4108,7 @@ body:has(.contact-layout) .whatsapp-float {
   .related-card,
   .jump-list a,
   .contact-switch a,
-  .consent input,
-  .map-facade button {
+  .consent input {
     border: 1px solid ButtonText;
   }
 
@@ -4003,6 +4149,10 @@ body:has(.contact-layout) .whatsapp-float {
   .contact-switch,
   .conversation-panel,
   .map-frame,
+  .cta-band-photo,
+  .page-hero-art,
+  .page-hero-emblem,
+  .page-hero-mark,
   .state-cards,
   .where-next {
     display: none !important;

@@ -83,7 +83,8 @@ export default function FaqPage() {
   return (
     <div className="faq-page">
       <Breadcrumbs items={[{ label: "FAQ" }]} />
-      <section className="page-hero">
+      <section className="page-hero page-hero--art page-hero--faq">
+        <div className="page-hero-art" aria-hidden="true" />
         <span className="eyebrow">Questions &amp; answers</span>
         <h1>Clear answers, <em>before you begin.</em></h1>
         <p>Common questions about appointments, confidentiality, sessions and fees. If yours is not here, the team is glad to help.</p>

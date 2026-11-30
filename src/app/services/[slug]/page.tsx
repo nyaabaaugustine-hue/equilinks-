@@ -3,11 +3,19 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Phone } from "lucide-react";
+import { AssessmentTimeline } from "@/components/AssessmentTimeline";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ConcernLinks } from "@/components/ConcernLinks";
 import { ConversationButton } from "@/components/ConversationButton";
 import { CrisisNotice } from "@/components/CrisisNotice";
 import { CtaBand } from "@/components/CtaBand";
+import { FirstSession } from "@/components/FirstSession";
+import { FormatCompare } from "@/components/FormatCompare";
 import { JsonLd } from "@/components/JsonLd";
+import { ReferralBlock } from "@/components/ReferralBlock";
+import { ServiceFaq } from "@/components/ServiceFaq";
+import { ServiceRouter } from "@/components/ServiceRouter";
+import { ServiceStickyBar } from "@/components/ServiceStickyBar";
 import { getService, services } from "@/content/services";
 import { site, telHref } from "@/content/site";
 
@@ -75,6 +83,8 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
   return (
     <>
       <Breadcrumbs items={[{ label: "Services", href: "/services" }, { label: service.title }]} />
+
+      <ServiceRouter />
 
       <nav className="sibling-switcher" aria-label="All services">
         <span className="eyebrow">All support pathways</span>
@@ -165,9 +175,23 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
               {service.secondaryLink.label} <ArrowRight size={15} aria-hidden="true" />
             </Link>
           )}
-          <CrisisNotice />
+          <CrisisNotice context={service.crisisLead} />
         </aside>
       </section>
+
+      <FirstSession note={service.firstSessionNote} />
+
+      {service.id === "assessments" && <AssessmentTimeline />}
+
+      <FormatCompare formats={service.formats} />
+
+      {service.concerns && service.concerns.length > 0 && (
+        <ConcernLinks concerns={service.concerns} />
+      )}
+
+      <ServiceFaq items={service.faq} formats={service.formats} />
+
+      <ReferralBlock />
 
       {related.length > 0 && (
         <section className="related-services section-pad">
@@ -199,6 +223,9 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
           How requests work <ArrowRight size={16} aria-hidden="true" />
         </Link>
       </CtaBand>
+
+      <ServiceStickyBar service={service} />
+      <div className="service-sticky-spacer" aria-hidden="true" />
 
       <JsonLd data={serviceJsonLd} />
     </>

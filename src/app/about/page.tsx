@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ShieldCheck, HeartHandshake, Stethoscope } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -16,14 +17,22 @@ export default function AboutPage() {
     <>
       <Breadcrumbs items={[{ label: "About" }]} />
 
-      <section className="page-hero">
+      <section className="page-hero page-hero--art page-hero--about">
+        <div className="page-hero-art" aria-hidden="true" />
         <span className="eyebrow">About Equilinks</span>
         <h1>A place for understanding, <em>growth and change.</em></h1>
         <p>EQUILINKS Counselling and Psychological Services is duly registered in Ghana and supports emotional wellbeing, mental health and healthy relationships for individuals, couples and organisations.</p>
       </section>
 
       <section className="about-split section-pad">
-        <div className="about-image" role="img" aria-label="A quiet, light-filled counselling room" />
+        <div className="about-image">
+          <Image
+            src="/images/practice-building.jpg"
+            alt="The Equilinks practice building and its signage in Sakumono, Accra"
+            fill
+            sizes="(max-width: 900px) 100vw, 45vw"
+          />
+        </div>
         <div>
           <span className="eyebrow">Our purpose</span>
           <h2>Care that begins with <em>listening.</em></h2>
@@ -58,8 +67,13 @@ export default function AboutPage() {
       </section>
 
       <section className="expert-section section-pad" id="team">
-        <div className="expert-portrait" aria-hidden="true">
-          <span className="monogram">DM</span>
+        <div className="expert-portrait">
+          <Image
+            src="/images/portrait.jpg"
+            alt="Dr. May, Founder and CEO of Equilinks"
+            fill
+            sizes="(max-width: 900px) 100vw, 42vw"
+          />
         </div>
         <div className="expert-content">
           <span className="eyebrow">Meet the expert</span>

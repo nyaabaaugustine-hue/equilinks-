@@ -7,6 +7,9 @@ out
 *.log
 .DS_Store
 
+# Local request store (contains personal data, never commit)
+.data
+
 # Local tooling state (agent workspaces, build caches)
 .opencode
 .freebuff

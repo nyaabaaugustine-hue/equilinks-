@@ -25,7 +25,8 @@ export default async function ContactPage({
     <>
       <Breadcrumbs items={[{ label: "Contact" }]} />
 
-      <section className="page-hero">
+      <section className="page-hero page-hero--art">
+        <div className="page-hero-art" aria-hidden="true" />
         <span className="eyebrow">{corporate ? "For organisations" : "Get in touch"}</span>
         <h1>{corporate ? <>Workplace wellbeing, <em>discussed.</em></> : <>Start with a <em>conversation.</em></>}</h1>
         <p>
@@ -96,24 +97,27 @@ export default async function ContactPage({
           </ul>
         </div>
 
-        <div className="conversation-panel">
-          <span className="eyebrow">Send a message</span>
-          <h2>How can we help?</h2>
-          <p>
-            {corporate
-              ? "Open a private enquiry form with corporate details ready for you. Share aggregate information only — please do not include individual employee details."
-              : "Open a private enquiry form and tell us, in general terms, what you would like to ask. Please avoid sending clinical details through ordinary messages."}
-          </p>
-          <ConversationButton
-            mode="enquiry"
-            interest={corporate ? "Corporate EAP" : undefined}
-            organisation={corporate}
-            ariaLabel={corporate ? "Start a corporate enquiry" : "Start a general enquiry conversation"}
-          />
-          <p className="small-note">
-            The team replies during opening hours. The form can switch to an appointment request if that is what you
-            need.
-          </p>
+        <div className="conversation-panel conversation-panel--art">
+          <div className="conversation-panel-art" aria-hidden="true" />
+          <div className="conversation-panel-body">
+            <span className="eyebrow">Send a message</span>
+            <h2>How can we help?</h2>
+            <p>
+              {corporate
+                ? "Open a private enquiry form with corporate details ready for you. Share aggregate information only — please do not include individual employee details."
+                : "Open a private enquiry form and tell us, in general terms, what you would like to ask. Please avoid sending clinical details through ordinary messages."}
+            </p>
+            <ConversationButton
+              mode="enquiry"
+              interest={corporate ? "Corporate EAP" : undefined}
+              organisation={corporate}
+              ariaLabel={corporate ? "Start a corporate enquiry" : "Start a general enquiry conversation"}
+            />
+            <p className="small-note">
+              The team replies during opening hours. The form can switch to an appointment request if that is what you
+              need.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -121,7 +125,8 @@ export default async function ContactPage({
         <CrisisNotice />
       </div>
 
-      <section className="closing-cta">
+      <section className="closing-cta closing-cta--art">
+        <div className="closing-cta-art" aria-hidden="true" />
         <span className="eyebrow">Ready to request an appointment?</span>
         <h2>Start a conversation and the team will follow up.</h2>
         <p>Submitting a request does not confirm an appointment; availability is discussed with you directly.</p>

@@ -14,6 +14,14 @@ export type Service = {
   includes: string[];
   formats: string[];
   bookingOption: string;
+  /** One grounded sentence about the start of the work, drawn from this service's own copy. */
+  firstSessionNote: string;
+  /** Service-specific crisis framing; the numbers themselves come from site.crisis. */
+  crisisLead: string;
+  /** Only set where the service copy supports the mapping; the block hides otherwise. */
+  concerns?: string[];
+  /** One service-specific question; shared questions are appended in ServiceFaq. */
+  faq: { q: string; a: string }[];
   related: string[];
   secondaryLink?: { label: string; href: string };
 };
@@ -26,7 +34,7 @@ export const services: Service[] = [
     desc: "A supportive setting to explore emotional wellbeing, life changes, anxiety, low mood, stress, grief and other personal concerns.",
     who: "Adults and individuals seeking professional support.",
     image: "/images/individual.jpg",
-    alt: "A calm treatment room filled with soft natural daylight",
+    alt: "A man sitting at a desk with a hand pressed to his brow",
     cardTitle: "Individual Counselling",
     cardDescription: "A confidential, supportive space to explore personal challenges, emotions and life transitions.",
     metaTitle: "Individual Counselling & Psychotherapy",
@@ -43,6 +51,22 @@ export const services: Service[] = [
     ],
     formats: ["In-person at Sakumono", "Online, discussed at enquiry"],
     bookingOption: "Individual counselling",
+    firstSessionNote:
+      "Sessions begin with listening and move at a pace that suits you, whether something specific has brought you in or you would simply like to understand yourself better.",
+    crisisLead:
+      "If things feel unsafe before an appointment, please do not wait for the practice to reply.",
+    concerns: [
+      "Anxiety and depression",
+      "Stress and lifestyle management",
+      "Mental health problems",
+      "Disturbing life issues"
+    ],
+    faq: [
+      {
+        q: "Do I need a reason to come?",
+        a: "No. Whether something specific has brought you in, or you would simply like to understand yourself better, the work begins with listening."
+      }
+    ],
     related: ["family", "children"]
   },
   {
@@ -52,7 +76,7 @@ export const services: Service[] = [
     desc: "Support for relationship concerns, communication, family dynamics, parenting and navigating difficult transitions together.",
     who: "Couples, parents and families.",
     image: "/images/family.jpg",
-    alt: "A therapist and client in conversation in a modern counselling office",
+    alt: "Two women smiling and holding each other close",
     cardTitle: "Couples & Family Support",
     cardDescription: "Support for relationships, communication, family dynamics and shared challenges.",
     metaTitle: "Couples & Family Support",
@@ -69,6 +93,17 @@ export const services: Service[] = [
     ],
     formats: ["In-person at Sakumono", "Online, discussed at enquiry"],
     bookingOption: "Couples or family support",
+    firstSessionNote:
+      "Sessions may involve a couple, part of a family or the wider family, depending on what the team agrees with you.",
+    crisisLead:
+      "If anyone in your household is at immediate risk, please act now rather than waiting for an appointment.",
+    concerns: ["Relationship issues", "Parenting issues"],
+    faq: [
+      {
+        q: "Who comes to the sessions?",
+        a: "Sessions may involve a couple, part of a family or the wider family, depending on what the team agrees with you."
+      }
+    ],
     related: ["individual", "children"]
   },
   {
@@ -78,7 +113,7 @@ export const services: Service[] = [
     desc: "Developmentally appropriate support and assessment pathways for children and young people, with family involvement where appropriate.",
     who: "Children, adolescents, parents and guardians.",
     image: "/images/children.jpg",
-    alt: "A psychologist talking with two children in a bright office",
+    alt: "A young person sitting with her head in her hand while another person rests a hand on her shoulder",
     cardTitle: "Child & Adolescent Support",
     cardDescription: "Age-appropriate psychological support for children, adolescents and their families.",
     metaTitle: "Child & Adolescent Services",
@@ -93,6 +128,17 @@ export const services: Service[] = [
     ],
     formats: ["In-person at Sakumono"],
     bookingOption: "Child or adolescent services",
+    firstSessionNote:
+      "Parents or guardians are involved as appropriate, and the team explains what will happen before anything is arranged.",
+    crisisLead:
+      "If a child or young person is at immediate risk, please act now rather than waiting for an appointment.",
+    concerns: ["Parenting issues"],
+    faq: [
+      {
+        q: "Are parents or guardians involved?",
+        a: "Parents or guardians are involved as appropriate, and the team explains what will happen before anything is arranged."
+      }
+    ],
     related: ["assessments", "family"]
   },
   {
@@ -119,6 +165,16 @@ export const services: Service[] = [
     ],
     formats: ["In-person at Sakumono"],
     bookingOption: "Psychological assessment",
+    firstSessionNote:
+      "Every assessment enquiry begins with a professional consultation rather than a fixed package, because the right assessment depends on the question being asked.",
+    crisisLead:
+      "An assessment is not an emergency service. If someone is at immediate risk, please act now rather than waiting for an appointment.",
+    faq: [
+      {
+        q: "How is the right assessment chosen?",
+        a: "The appropriate assessment is determined following a professional consultation, because the right assessment depends on the question being asked."
+      }
+    ],
     related: ["children", "individual"]
   },
   {
@@ -144,6 +200,16 @@ export const services: Service[] = [
     ],
     formats: ["In-person at Sakumono"],
     bookingOption: "Group support",
+    firstSessionNote:
+      "Groups are formed around an appropriate area of need. Ask the team what is currently being planned.",
+    crisisLead:
+      "Group support is not an emergency service. If you are at immediate risk, please act now rather than waiting for a session.",
+    faq: [
+      {
+        q: "When do groups run?",
+        a: "Groups are formed around an appropriate area of need. Ask the team what is currently being planned."
+      }
+    ],
     related: ["individual"]
   },
   {
@@ -170,6 +236,20 @@ export const services: Service[] = [
     ],
     formats: ["On-site at your organisation", "Clinic-based at Sakumono"],
     bookingOption: "Corporate or institutional enquiry",
+    firstSessionNote:
+      "Individual employee information is never shared with employers.",
+    crisisLead:
+      "Equilinks does not provide an emergency response at an organisation's premises. If an employee is at immediate risk, call 112 or go to the nearest emergency department.",
+    faq: [
+      {
+        q: "Is employee information shared with the employer?",
+        a: "No. Individual employee information is never shared with employers."
+      },
+      {
+        q: "How is delivery arranged?",
+        a: "Delivery is on-site at your organisation or clinic-based at Sakumono, planned with the organisation before the programme begins."
+      }
+    ],
     related: [],
     secondaryLink: { label: "Explore corporate EAP", href: "/corporate-eap" }
   }

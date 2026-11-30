@@ -51,7 +51,7 @@ Work in this order, because each phase unblocks the next:
 | 24, 25 | `tel:` and `mailto:` links with readable names |
 | 26, 27 | Hero converted to `next/image` with real alt text; decorative icons `aria-hidden` |
 | 28, 42, 43 | Type floor: body 16px, eyebrows 11px, footer/form text 11–14px instead of 8–11px |
-| 29, 115, 454, 477 | Map is click-to-load (`MapFacade`), so nothing is sent to Google before consent |
+| 29, 115, 454, 477 | Map is the practice's own Google Maps embed (`LocationMap`), lazily loaded when it nears the viewport; it is no longer a click-to-load facade, so Google receives the page visit |
 | 50 | Global focus rings reach cards, links and pills |
 
 ### Forms and conversion

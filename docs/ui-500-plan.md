@@ -215,27 +215,27 @@ built · **[blocked]** needs client content or a platform decision.
 191. Indicative session length per service. [blocked]
 192. Fee band per service. [blocked]
 193. Service availability calendar. [next]
-194. "What to expect in a first session" block per service. [next]
+194. "What to expect in a first session" block per service. [done] — FirstSession.tsx: three process steps plus a service-specific line taken from that service's own copy.
 195. Downloadable service summary PDF. [next]
-196. Referral pathway block for GPs and schools. [next]
-197. Service-level FAQ accordion. [next]
+196. Referral pathway block for GPs and schools. [done] — ReferralBlock.tsx asks how referrals are handled; no referral form or criteria invented.
+197. Service-level FAQ accordion. [done] — ServiceFaq.tsx on native details/summary, one per-service question plus shared practice answers.
 198. Related reading links once articles are reviewed. [blocked]
 199. Client logos or sector strip for workplace services. [blocked]
 200. Testimonial slots per service, pending consent. [blocked]
 201. Service schema extended with offers once fees exist. [blocked]
 202. Group programme schedule listing. [blocked]
-203. Assessment process timeline with stages. [next]
+203. Assessment process timeline with stages. [done] — AssessmentTimeline.tsx renders on the assessments pathway only; stages follow the published enquiry-to-consultation order.
 204. Waiting-list expectation messaging. [blocked]
 205. Multilingual toggle for Twi or Ga. [next]
 206. Service page print view trimmed to essentials. [done]
-207. Cross-links from concerns to the best-fit service. [next]
-208. "Not sure?" routing block above the sibling switcher. [next]
-209. Sticky enquiry bar on service detail. [next]
+207. Cross-links from concerns to the best-fit service. [done] — ConcernLinks.tsx, chips link to /services#concerns; mapped only for individual, family and children where the copy supports it.
+208. "Not sure?" routing block above the sibling switcher. [done] — ServiceRouter.tsx sits directly above the all-services switcher.
+209. Sticky enquiry bar on service detail. [done] — ServiceStickyBar.tsx, desktop only; the mobile action bar already covers small screens.
 210. Named practitioner card inside each service. [blocked]
 211. Insurance or employer-funded payment note. [blocked]
-212. Session format comparison (in person vs online). [next]
+212. Session format comparison (in person vs online). [done] — FormatCompare.tsx compares only the formats the service declares.
 213. Location mini-map inside service detail. [next]
-214. Service-specific crisis resources. [next]
+214. Service-specific crisis resources. [done] — CrisisNotice gained a context line per service; the 112 line and disclaimer still come from site.crisis.
 215. Analytics events for service CTA clicks. [next]
 
 ## E. Forms, conversation and booking (216–280)
