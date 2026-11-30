@@ -175,7 +175,7 @@ export function PathwayTheatre({ services }: { services: Service[] }) {
                 src={service.image}
                 alt={service.alt}
                 fill
-                sizes="(max-width: 720px) 88vw, 1000px"
+                sizes="(max-width: 1200px) 80vw, 1000px"
                 loading={index === 0 ? "eager" : "lazy"}
               />
               <div className="theatre-caption">

@@ -61,7 +61,7 @@ export default function HomePage() {
               alt=""
               fill
               priority
-              sizes="(max-width: 1024px) 100vw, 550px"
+              sizes="(max-width: 720px) 88vw, (max-width: 1120px) 669px, 550px"
             />
             <figcaption className="hero-v2-badge">
               <span className="hero-v2-badge-num">{pathwayCountLabel}</span>
@@ -210,6 +210,7 @@ export default function HomePage() {
 
       <section className="expert-section" id="team">
         <div className="expert-backdrop" aria-hidden="true">
+          {/* A 22%-opacity wash, so it asks for a small candidate on purpose rather than the full-width box. */}
           <Image
             src="/images/abstract-lights.jpg"
             alt=""
@@ -280,7 +281,7 @@ export default function HomePage() {
             src="/images/hero-room.jpg"
             alt=""
             fill
-            sizes="(min-width: 1024px) 1200px, 100vw"
+            sizes="100vw"
           />
         </div>
         <div className="location-copy">
