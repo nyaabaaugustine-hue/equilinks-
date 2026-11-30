@@ -649,28 +649,16 @@
   position: relative;
 }
 
+/* The practice mark stands in for the interior photo the section used to carry,
+   so the photographic colour filter is dropped: a brand mark should stay true
+   to its colours. */
 .statement-photo {
   height: clamp(300px, 34vw, 440px);
   width: 88%;
   margin-left: auto;
   border-radius: 8px 8px 8px 150px;
-  background: var(--photo-interior) center/cover;
-  filter: saturate(0.86) contrast(0.98);
+  background: url("/images/equilinks-mark.jpg") center / cover no-repeat;
   box-shadow: var(--shadow-md);
-}
-
-.statement-media .art-note {
-  position: absolute;
-  left: 0;
-  bottom: 28px;
-  background: var(--sage-light);
-  color: var(--forest);
-  padding: 22px 26px;
-  font-family: var(--font-display-stack);
-  font-style: italic;
-  font-size: 22px;
-  line-height: 1.15;
-  border-radius: 3px;
 }
 
 /* ==========================================================================
@@ -1958,12 +1946,6 @@
   .credential-list > div {
     grid-template-columns: 1fr;
     gap: 4px;
-  }
-
-  .statement-media .art-note {
-    position: static;
-    display: inline-block;
-    margin-top: 14px;
   }
 
   .footer-invite .button-light {

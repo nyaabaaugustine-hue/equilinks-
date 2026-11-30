@@ -128,11 +128,6 @@ export default function HomePage() {
           </div>
           <div className="statement-media">
             <div className="statement-photo" aria-hidden="true" />
-            <span className="art-note">
-              A little space
-              <br />
-              for what matters.
-            </span>
           </div>
         </div>
       </section>
