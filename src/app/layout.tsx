@@ -40,18 +40,18 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: site.name,
   alternates: { canonical: "/" },
+  // Title and description are deliberately left out: metadata merging keeps a
+  // parent value for any page that does not override it, so setting them here
+  // would make every page share the homepage preview. Each route declares its
+  // own, and Next falls back to it for the social tags.
   openGraph: {
-    title: "Equilinks | Your Mental Wellbeing Matters",
-    description: site.description,
     type: "website",
     siteName: site.name,
     locale: "en_GH",
     url: "/"
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Equilinks | Your Mental Wellbeing Matters",
-    description: site.description
+    card: "summary_large_image"
   },
   robots: { index: true, follow: true }
 };

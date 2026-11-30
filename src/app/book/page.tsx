@@ -44,17 +44,20 @@ export default async function BookPage({
           <NextSteps />
           <CrisisNotice />
         </div>
-        <div className="conversation-panel">
-          <span className="eyebrow">Ready when you are</span>
-          <h2>Start with a short conversation.</h2>
-          <p>The appointment form opens in a private pop-up. Tell us how to reach you and the team will follow up to discuss availability.</p>
-          <ConversationButton
-            service={defaultService}
-            ariaLabel="Start a conversation about an appointment"
-          />
-          <p className="dialog-call">
-            Prefer to talk? <a href={telHref(site.phones[0])}><Phone size={14} aria-hidden="true" /> {site.phones[0]}</a>
-          </p>
+        <div className="conversation-panel conversation-panel--art">
+          <div className="conversation-panel-art" aria-hidden="true" />
+          <div className="conversation-panel-body">
+            <span className="eyebrow">Ready when you are</span>
+            <h2>Start with a short conversation.</h2>
+            <p>The appointment form opens in a private pop-up. Tell us how to reach you and the team will follow up to discuss availability.</p>
+            <ConversationButton
+              service={defaultService}
+              ariaLabel="Start a conversation about an appointment"
+            />
+            <p className="dialog-call">
+              Prefer to talk? <a href={telHref(site.phones[0])}><Phone size={14} aria-hidden="true" /> {site.phones[0]}</a>
+            </p>
+          </div>
         </div>
       </section>
     </>
