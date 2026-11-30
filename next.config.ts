@@ -33,12 +33,11 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: process.cwd(),
   images: {
     formats: ["image/avif", "image/webp"],
-    // The optimiser never upscales, so a request for more than a file's own
-    // pixels just returns that file at native size. Only the ladder's top
-    // mattered: it ended at 3840, above every asset, so each srcset advertised
-    // a width nothing could fill. It now stops at the widest original in
-    // /public/images (practice-building.jpg, 2560px).
-    deviceSizes: [640, 750, 828, 1080, 1200, 1600, 1920, 2048, 2400, 2560],
+    // Next's default ladder minus 3840, which no file could fill, plus the
+    // widest original (practice-building.jpg, 2560px) so nothing above the
+    // files' own pixels is ever advertised. A request above a file's width
+    // simply returns that file at native size, so no other entry is needed.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 2560],
     minimumCacheTTL: 60 * 60 * 24 * 30,
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },

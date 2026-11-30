@@ -70,6 +70,7 @@ export default function AboutPage() {
 
       <section className="expert-section section-pad" id="team">
         <div className="expert-backdrop" aria-hidden="true">
+          {/* A 22%-opacity wash, so it asks for a small candidate on purpose rather than the full-width box. */}
           <Image
             src="/images/abstract-lights.jpg"
             alt=""
