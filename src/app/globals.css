@@ -32,6 +32,8 @@
   /* Brand burgundy, for the practice name in copy: deep enough to stay legible
      where it sits inside a paragraph, and reserved for the name alone. */
   --brand-burgundy: #7b1f38;
+  /* The same wine, deep enough to carry running text without losing the hue. */
+  --burgundy-ink: #4c1424;
 
   /* Text */
   --ink: #302f27;

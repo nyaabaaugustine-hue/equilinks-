@@ -1267,7 +1267,36 @@
 
 .brand-name {
   color: var(--brand-burgundy);
+  font-weight: 700;
+}
+
+/* The founder block carries the brand wine throughout, layered so it still reads
+   as a passage rather than a wall of colour: the practice name and the row
+   labels hold the brighter burgundy, the running text sits in a near-black wine
+   at a single step up in weight. */
+.expert-section .expert-intro {
+  color: var(--burgundy-ink);
+  font-weight: 500;
+}
+
+.expert-section .credential-list dt {
+  color: var(--brand-burgundy);
   font-weight: 600;
+}
+
+.expert-section .credential-list dd {
+  color: var(--burgundy-ink);
+  font-weight: 500;
+}
+
+.expert-section .expert-note {
+  color: var(--burgundy-ink);
+  font-weight: 500;
+}
+
+.expert-section .expert-note a {
+  color: var(--brand-burgundy);
+  text-decoration-color: rgba(123, 31, 56, 0.45);
 }
 
 .expert-portrait-caption {
