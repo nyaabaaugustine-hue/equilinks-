@@ -1214,6 +1214,12 @@
   animation-iteration-count: infinite, infinite;
 }
 
+/* Held still off screen: the per-character animation is paused while the
+   section is out of view, and resumes exactly where it stopped on return. */
+.process.is-shimmer-paused [data-slot="shimmering-text"] .shimmer-char {
+  animation-play-state: paused;
+}
+
 @keyframes shimmering-text-light {
   0%,
   22%,
