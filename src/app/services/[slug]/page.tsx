@@ -123,7 +123,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
             alt={service.alt}
             fill
             priority
-            sizes="(max-width: 860px) 100vw, 44vw"
+            sizes="(max-width: 860px) 100vw, 520px"
           />
         </div>
       </section>

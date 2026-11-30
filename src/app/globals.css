@@ -1347,7 +1347,7 @@ button.text-link {
   background: var(--paper);
 }
 
-/* The practice's own building, washed back to a paper tone so the copy stays readable. */
+/* A calm interior, washed back to a paper tone so the copy stays readable. */
 .location-backdrop {
   position: absolute;
   inset: 0;

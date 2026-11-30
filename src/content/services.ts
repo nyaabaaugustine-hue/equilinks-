@@ -257,6 +257,9 @@ export const services: Service[] = [
 
 export const homepageServices = services.slice(0, 4);
 
+/** Two-digit count of the pathways above, for the hero badge and the fact rail. */
+export const pathwayCountLabel = String(services.length).padStart(2, "0");
+
 export const bookingServices = [
   "Individual counselling",
   "Couples or family support",

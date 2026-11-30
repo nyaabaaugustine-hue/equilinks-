@@ -43,7 +43,7 @@ export function HeroVideo() {
 
   return (
     <div className="hero-v2-backdrop" aria-hidden="true">
-      <Image src="/images/therapy-poster.jpg" alt="" fill priority sizes="(max-width: 900px) 100vw, 1200px" />
+      <Image src="/images/therapy-poster.jpg" alt="" fill priority sizes="(max-width: 900px) 100vw, 1280px" />
       {/* The clip fades in once a frame is decoded, so the still shows instead of a black box. */}
       {playClip ? (
         <video

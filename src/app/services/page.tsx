@@ -53,7 +53,7 @@ export default function ServicesPage() {
                   src={service.image}
                   alt={service.alt}
                   fill
-                  sizes="(max-width: 860px) 100vw, 46vw"
+                  sizes="(max-width: 860px) 100vw, 555px"
                 />
                 <span className="story-number" aria-hidden="true">{service.n}</span>
               </div>

@@ -31,7 +31,7 @@ export default async function BookPage({
 
       <section className="page-hero page-hero--art page-hero--book">
         <div className="page-hero-art" aria-hidden="true">
-          <Image src="/images/book-hero.jpg" alt="" fill sizes="(max-width: 860px) 100vw, 54vw" />
+          <Image src="/images/book-hero.jpg" alt="" fill sizes="(max-width: 860px) 100vw, (max-width: 1666px) 54vw, 900px" />
         </div>
         <span className="eyebrow">Appointments</span>
         <h1>Take the first step, <em>at your pace.</em></h1>
