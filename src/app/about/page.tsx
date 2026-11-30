@@ -70,7 +70,12 @@ export default function AboutPage() {
 
       <section className="expert-section section-pad" id="team">
         <div className="expert-backdrop" aria-hidden="true">
-          <Image src="/images/abstract-lights.jpg" alt="" fill sizes="100vw" />
+          <Image
+            src="/images/abstract-lights.jpg"
+            alt=""
+            fill
+            sizes="320px"
+          />
         </div>
         <div className="expert-portrait">
           <Image

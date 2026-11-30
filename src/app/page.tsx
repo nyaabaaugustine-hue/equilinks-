@@ -210,7 +210,12 @@ export default function HomePage() {
 
       <section className="expert-section" id="team">
         <div className="expert-backdrop" aria-hidden="true">
-          <Image src="/images/abstract-lights.jpg" alt="" fill sizes="100vw" />
+          <Image
+            src="/images/abstract-lights.jpg"
+            alt=""
+            fill
+            sizes="320px"
+          />
         </div>
         <div className="expert-portrait">
           <Image
@@ -271,7 +276,12 @@ export default function HomePage() {
 
       <section className="location-section section-pad" id="location">
         <div className="location-backdrop" aria-hidden="true">
-          <Image src="/images/practice-building.jpg" alt="" fill sizes="100vw" />
+          <Image
+            src="/images/practice-building.jpg"
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 1024px, 100vw"
+          />
         </div>
         <div className="location-copy">
           <span className="eyebrow"><MapPin size={14} aria-hidden="true" /> Find Equilinks</span>
