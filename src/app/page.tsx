@@ -296,7 +296,7 @@ export default function HomePage() {
         eyebrow="Whenever you feel ready"
         title={<>You do not have to figure <em>everything out</em> alone.</>}
         text="Start with a conversation. We can help you understand the options available, without any obligation to book."
-        photo="/images/invite-photo.jpg"
+        photo="/images/practice-building.jpg"
       >
         <ConversationButton ariaLabel="Start a conversation about an appointment" />
         <Link href="/book" className="button button-ghost">

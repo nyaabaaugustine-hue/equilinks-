@@ -78,7 +78,7 @@ export default function ServicesPage() {
         eyebrow="Not sure where to begin?"
         title={<>Tell us what kind of support you are <em>looking for.</em></>}
         text="The team can guide your enquiry and explain what happens next, without any obligation to book."
-        photo="/images/invite-photo.jpg"
+        photo="/images/practice-building.jpg"
       >
         <ConversationButton mode="enquiry" ariaLabel="Start a conversation with Equilinks" />
         <Link href="/book" className="button button-ghost">
