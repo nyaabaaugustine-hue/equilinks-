@@ -8,6 +8,8 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self' data:",
   "img-src 'self' data: blob: https://images.unsplash.com https://images.pexels.com",
+  // The hero clip streams from Cloudinary's delivery host.
+  "media-src 'self' https://res.cloudinary.com",
   "frame-src https://www.google.com https://maps.google.com",
   "connect-src 'self'",
   "form-action 'self'",
