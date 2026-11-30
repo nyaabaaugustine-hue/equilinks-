@@ -29,9 +29,9 @@
   --gold: #c8784e;
   --gold-ink: #9a5330;
 
-  /* Logo red, sampled from the crimson piece in the Equilinks mark. Used for
-     the brand name in copy, not as a general accent. */
-  --brand-red: #da2a49;
+  /* Brand burgundy, for the practice name in copy: deep enough to stay legible
+     where it sits inside a paragraph, and reserved for the name alone. */
+  --brand-burgundy: #7b1f38;
 
   /* Text */
   --ink: #302f27;
