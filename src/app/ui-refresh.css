@@ -1046,6 +1046,139 @@
   color: var(--muted);
 }
 
+/* Reveal choreography for the process section.
+   The hidden state only exists while `.reveal-ready` is on the section, and that
+   class is added from the component after mount — so with JavaScript unavailable
+   the whole section stays visible, and reduced-motion visitors never see it move. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Only the arriving state carries a transition. The buried state is applied
+     instantly, so hydration can hide the parts without fading them out first. */
+  .process.reveal-ready .process-head > * {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .process.reveal-ready .process-head.is-in > * {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 760ms var(--ease-out),
+      transform 760ms var(--ease-out);
+  }
+
+  .process.reveal-ready .process-head.is-in > *:nth-child(2) {
+    transition-delay: 90ms;
+  }
+
+  .process.reveal-ready .process-head.is-in > *:nth-child(3) {
+    transition-delay: 180ms;
+  }
+
+  /* The hairline above the steps is drawn from the left as the list arrives. */
+  .process.reveal-ready .process-list {
+    position: relative;
+    border-top-color: transparent;
+  }
+
+  .process.reveal-ready .process-list::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--line-strong);
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  .process.reveal-ready .process-list.is-in::before {
+    transform: scaleX(1);
+    transition: transform 1000ms var(--ease-out);
+  }
+
+  .process-step:nth-child(1) {
+    --stagger: 60ms;
+  }
+
+  .process-step:nth-child(2) {
+    --stagger: 160ms;
+  }
+
+  .process-step:nth-child(3) {
+    --stagger: 260ms;
+  }
+
+  .process-step:nth-child(4) {
+    --stagger: 360ms;
+  }
+
+  .process.reveal-ready .process-step > * {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  .process.reveal-ready .process-step .process-n {
+    transform: translateY(10px) scale(0.94);
+    transform-origin: left bottom;
+  }
+
+  /* Within a step the numeral lands first, then the heading, then the copy. */
+  .process.reveal-ready .process-step.is-in > * {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 620ms var(--ease-out),
+      transform 620ms var(--ease-out);
+    transition-delay: var(--stagger, 0ms);
+  }
+
+  .process.reveal-ready .process-step.is-in .process-n {
+    transition:
+      opacity 720ms var(--ease-out),
+      transform 720ms var(--ease-out),
+      color 320ms var(--ease-out);
+    transition-delay: var(--stagger, 0ms);
+  }
+
+  .process.reveal-ready .process-step.is-in h3 {
+    transition-delay: calc(var(--stagger, 0ms) + 70ms);
+  }
+
+  .process.reveal-ready .process-step.is-in p {
+    transition-delay: calc(var(--stagger, 0ms) + 130ms);
+  }
+
+  .process.reveal-ready .process-step::before {
+    transform: scale(0);
+  }
+
+  .process.reveal-ready .process-step.is-in::before {
+    transform: scale(1);
+    transition: transform 480ms var(--ease-out);
+    transition-delay: calc(var(--stagger, 0ms) + 200ms);
+  }
+}
+
+@media (hover: hover) {
+  .process-step .process-n {
+    transition: color 320ms var(--ease-out);
+  }
+
+  .process-step:hover .process-n {
+    color: var(--forest);
+  }
+}
+
+/* Nothing may stay hidden on paper or in a saved PDF. */
+@media print {
+  .process.reveal-ready .process-head > *,
+  .process.reveal-ready .process-step > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 /* ==========================================================================
    11. Founder panel
    ========================================================================== */

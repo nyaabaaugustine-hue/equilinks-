@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useLayoutEffect, useRef } from "react";
+
 const steps = [
   {
     n: "01",
@@ -21,10 +25,60 @@ const steps = [
   }
 ];
 
-/** How an enquiry becomes an appointment, written as process rather than promise. */
+/* Layout effects are correct here: the reveal's hidden state has to be in place
+   before the first paint, otherwise the section would flash. On the server there
+   is nothing to lay out, so it falls back to a normal effect. */
+const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+/**
+ * How an enquiry becomes an appointment, written as process rather than promise.
+ *
+ * The parts are revealed as they enter the viewport. The "reveal-ready" class is
+ * added from script, so without JavaScript every part simply stays visible.
+ */
 export function ProcessSteps() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+
+  useIsomorphicLayoutEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const targets = [
+      section.querySelector(".process-head"),
+      section.querySelector(".process-list"),
+      ...Array.from(section.querySelectorAll(".process-step"))
+    ].filter((node): node is Element => node !== null);
+
+    const showAll = () => targets.forEach((node) => node.classList.add("is-in"));
+
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      typeof IntersectionObserver === "undefined"
+    ) {
+      showAll();
+      return;
+    }
+
+    section.classList.add("reveal-ready");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("is-in");
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.2, rootMargin: "0px 0px -6% 0px" }
+    );
+
+    targets.forEach((node) => observer.observe(node));
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="process section-pad" id="process">
+    <section className="process section-pad" id="process" ref={sectionRef}>
       <div className="process-head">
         <span className="eyebrow">What happens next</span>
         <h2>
