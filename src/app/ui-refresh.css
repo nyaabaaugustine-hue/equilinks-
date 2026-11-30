@@ -1266,7 +1266,8 @@
 }
 
 .brand-name {
-  color: var(--brand-red);
+  color: var(--brand-burgundy);
+  font-weight: 600;
 }
 
 .expert-portrait-caption {
