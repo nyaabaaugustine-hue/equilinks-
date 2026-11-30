@@ -1192,6 +1192,10 @@
   color: var(--sage-ink);
 }
 
+.brand-name {
+  color: var(--brand-red);
+}
+
 .expert-portrait-caption {
   position: absolute;
   bottom: 18px;
