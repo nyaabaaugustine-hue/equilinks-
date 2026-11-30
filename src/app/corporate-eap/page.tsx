@@ -17,7 +17,8 @@ export default function CorporatePage() {
     <>
       <Breadcrumbs items={[{ label: "Corporate EAP" }]} />
 
-      <section className="page-hero">
+      <section className="page-hero page-hero--emblem">
+        <div className="page-hero-emblem" aria-hidden="true" />
         <span className="eyebrow">For organisations</span>
         <h1>Support people. Strengthen <em>workplaces.</em></h1>
         <p>An EAP provider since 2011, delivering on-site and clinic-based services across corporate, banking, academic and institutional sectors.</p>

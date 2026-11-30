@@ -144,7 +144,7 @@ built without something only the practice can supply. It is the working plan, no
 | `src/components/ConversationDialogProvider.tsx` | Heading focus, pointer-down guard, shared lock |
 | `src/components/BookingForm.tsx` | Bounds before paint, linked errors, single live region, draft recovery, reference copy |
 | `src/components/ContactForm.tsx` | Organisation-first corporate form, linked errors, single live region |
-| `src/components/MapFacade.tsx` | External map first, scoped privacy wording |
+| `src/components/LocationMap.tsx` | Direct Google Maps embed in a paper mount; selectable address under the frame |
 | `src/content/navigation.ts` | Resources moved out of the primary nav; grouped mobile nav |
 | `src/app/page.tsx` | Homepage restructure |
 | `src/app/services/page.tsx` | Jump list, text-first stories, plain concern list |

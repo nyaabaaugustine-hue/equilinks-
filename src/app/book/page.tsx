@@ -28,7 +28,8 @@ export default async function BookPage({
     <>
       <Breadcrumbs items={[{ label: "Appointments" }]} />
 
-      <section className="page-hero">
+      <section className="page-hero page-hero--art page-hero--book">
+        <div className="page-hero-art" aria-hidden="true" />
         <span className="eyebrow">Appointments</span>
         <h1>Take the first step, <em>at your pace.</em></h1>
         <p>Start a conversation and the Equilinks team will follow up to discuss availability. Submission does not mean your appointment is confirmed.</p>

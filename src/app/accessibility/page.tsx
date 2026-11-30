@@ -35,7 +35,7 @@ export default function AccessibilityPage() {
           <h2>Known limitations</h2>
           <p>
             Some photography is currently placeholder imagery pending approved practice photographs, and the
-            interactive map is provided by Google and loads only when you request it. If any embedded third-party
+            interactive map is provided by Google, loads when it reaches the screen, and is subject to Google&apos;s own terms and privacy policy. If any embedded third-party
             content is difficult to use, the address and directions link are available as text on the contact page.
           </p>
 

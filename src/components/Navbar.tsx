@@ -51,7 +51,7 @@ export function Navbar() {
     <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
       <div className="nav-shell">
         <Link href="/" className="brand" aria-label="Equilinks home">
-          <span className="brand-mark" aria-hidden="true">e</span>
+          <span className="brand-mark" aria-hidden="true" />
           <span className="brand-copy">
             <strong>equilinks</strong>
             <small>COUNSELLING &amp; PSYCHOLOGICAL SERVICES</small>

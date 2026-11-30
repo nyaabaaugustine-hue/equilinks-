@@ -21,7 +21,7 @@ export function Footer() {
       <div className="footer-top">
         <div>
           <Link href="/" className="brand footer-brand" aria-label="Equilinks home">
-            <span className="brand-mark" aria-hidden="true">e</span>
+            <span className="brand-mark" aria-hidden="true" />
             <span className="brand-copy">
               <strong>equilinks</strong>
             </span>

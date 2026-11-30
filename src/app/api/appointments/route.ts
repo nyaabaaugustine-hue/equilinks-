@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { appendRecord } from "@/lib/enquiry-store";
 import {
   clientKey,
   isHoneypotFilled,
@@ -54,13 +55,16 @@ export async function POST(request: Request) {
     );
   }
 
-  // Persistence, notification and audit logging are intentionally out of scope here.
-  // result.value contains only normalised, length-limited fields ready for storage.
+  // result.value holds only normalised, length-limited fields.
+  // Notification and audit logging still need a provider decision.
+  const reference = newReference("EQ");
+  await appendRecord("appointment", reference, result.value);
+
   return NextResponse.json(
     {
       ok: true,
       status: "PENDING_REVIEW",
-      reference: newReference("EQ"),
+      reference,
       message: "Request received for staff review."
     },
     { status: 201 }

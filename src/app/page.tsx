@@ -5,15 +5,16 @@ import { ArrowRight, ArrowUpRight, Brain, HeartHandshake, MapPin, Users } from "
 import { ConcernRibbon } from "@/components/ConcernRibbon";
 import { CrisisNotice } from "@/components/CrisisNotice";
 import { CtaBand } from "@/components/CtaBand";
-import { MapFacade } from "@/components/MapFacade";
+import { LocationMap } from "@/components/LocationMap";
+import { PathwayTheatre } from "@/components/PathwayTheatre";
 import { NextSteps } from "@/components/NextSteps";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { ServiceIndex } from "@/components/ServiceIndex";
 import { StatsBand } from "@/components/StatsBand";
 import { ConversationButton } from "@/components/ConversationButton";
 import { SectionTitle } from "@/components/SectionTitle";
-import { homepageServices, concerns } from "@/content/services";
-import { directionsUrl, fullAddress, site, telHref } from "@/content/site";
+import { homepageServices, concerns, services } from "@/content/services";
+import { directionsUrl, site, telHref } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Counselling & Psychological Services in Accra",
@@ -26,6 +27,18 @@ export default function HomePage() {
   return (
     <>
       <section className="hero-v2">
+        <video
+          className="hero-v2-video"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+        >
+          <source src="/images/therapy.mp4" type="video/mp4" />
+        </video>
+        <div className="hero-v2-scrim" aria-hidden="true" />
         <div className="hero-v2-glow" aria-hidden="true" />
         <div className="hero-v2-grid">
           <div className="hero-v2-copy">
@@ -53,7 +66,7 @@ export default function HomePage() {
 
           <figure className="hero-v2-media">
             <Image
-              src="/images/hero-room.jpg"
+              src="/images/practice-building.jpg"
               alt=""
               fill
               priority
@@ -80,6 +93,8 @@ export default function HomePage() {
       </section>
 
       <ConcernRibbon items={concerns} />
+
+      <PathwayTheatre services={services} />
 
       <section className="statement section-pad">
         <div className="statement-head">
@@ -201,8 +216,13 @@ export default function HomePage() {
       </section>
 
       <section className="expert-section" id="team">
-        <div className="expert-portrait" aria-hidden="true">
-          <span className="monogram">DM</span>
+        <div className="expert-portrait">
+          <Image
+            src="/images/portrait.jpg"
+            alt="Dr. May, Founder and CEO of Equilinks"
+            fill
+            sizes="(max-width: 900px) 100vw, 42vw"
+          />
           <span className="expert-portrait-caption">Founder &amp; CEO</span>
         </div>
         <div className="expert-content">
@@ -273,16 +293,7 @@ export default function HomePage() {
             <Link href="/contact" className="button button-outline">Contact the practice</Link>
           </div>
         </div>
-        <div>
-          <div className="map-frame">
-            <MapFacade />
-            <div className="map-caption">
-              <span><strong>Equilinks</strong><small>{fullAddress}</small></span>
-              <MapPin size={20} aria-hidden="true" />
-            </div>
-          </div>
-          <p className="map-address-plain">Address: {fullAddress}</p>
-        </div>
+        <LocationMap />
       </section>
 
       <CtaBand
