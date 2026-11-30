@@ -18,7 +18,9 @@ export default function AboutPage() {
       <Breadcrumbs items={[{ label: "About" }]} />
 
       <section className="page-hero page-hero--art page-hero--about">
-        <div className="page-hero-art" aria-hidden="true" />
+        <div className="page-hero-art" aria-hidden="true">
+          <Image src="/images/about-hero.jpg" alt="" fill sizes="(max-width: 860px) 100vw, 54vw" />
+        </div>
         <span className="eyebrow">About Equilinks</span>
         <h1>A place for understanding, <em>growth and change.</em></h1>
         <p>EQUILINKS Counselling and Psychological Services is duly registered in Ghana and supports emotional wellbeing, mental health and healthy relationships for individuals, couples and organisations.</p>
@@ -67,6 +69,9 @@ export default function AboutPage() {
       </section>
 
       <section className="expert-section section-pad" id="team">
+        <div className="expert-backdrop" aria-hidden="true">
+          <Image src="/images/abstract-lights.jpg" alt="" fill sizes="100vw" />
+        </div>
         <div className="expert-portrait">
           <Image
             src="/images/portrait.jpg"

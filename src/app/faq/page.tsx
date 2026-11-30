@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -84,7 +85,9 @@ export default function FaqPage() {
     <div className="faq-page">
       <Breadcrumbs items={[{ label: "FAQ" }]} />
       <section className="page-hero page-hero--art page-hero--faq">
-        <div className="page-hero-art" aria-hidden="true" />
+        <div className="page-hero-art" aria-hidden="true">
+          <Image src="/images/faq-hero.jpg" alt="" fill sizes="(max-width: 860px) 100vw, 54vw" />
+        </div>
         <span className="eyebrow">Questions &amp; answers</span>
         <h1>Clear answers, <em>before you begin.</em></h1>
         <p>Common questions about appointments, confidentiality, sessions and fees. If yours is not here, the team is glad to help.</p>

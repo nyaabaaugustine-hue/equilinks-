@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Phone } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ConversationButton } from "@/components/ConversationButton";
@@ -29,7 +30,9 @@ export default async function BookPage({
       <Breadcrumbs items={[{ label: "Appointments" }]} />
 
       <section className="page-hero page-hero--art page-hero--book">
-        <div className="page-hero-art" aria-hidden="true" />
+        <div className="page-hero-art" aria-hidden="true">
+          <Image src="/images/book-hero.jpg" alt="" fill sizes="(max-width: 860px) 100vw, 54vw" />
+        </div>
         <span className="eyebrow">Appointments</span>
         <h1>Take the first step, <em>at your pace.</em></h1>
         <p>Start a conversation and the Equilinks team will follow up to discuss availability. Submission does not mean your appointment is confirmed.</p>

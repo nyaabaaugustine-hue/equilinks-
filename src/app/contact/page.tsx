@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -26,7 +27,9 @@ export default async function ContactPage({
       <Breadcrumbs items={[{ label: "Contact" }]} />
 
       <section className="page-hero page-hero--art">
-        <div className="page-hero-art" aria-hidden="true" />
+        <div className="page-hero-art" aria-hidden="true">
+          <Image src="/images/contact-hero.jpg" alt="" fill sizes="(max-width: 860px) 100vw, 54vw" />
+        </div>
         <span className="eyebrow">{corporate ? "For organisations" : "Get in touch"}</span>
         <h1>{corporate ? <>Workplace wellbeing, <em>discussed.</em></> : <>Start with a <em>conversation.</em></>}</h1>
         <p>
@@ -126,7 +129,9 @@ export default async function ContactPage({
       </div>
 
       <section className="closing-cta closing-cta--art">
-        <div className="closing-cta-art" aria-hidden="true" />
+        <div className="closing-cta-art" aria-hidden="true">
+          <Image src="/images/children.jpg" alt="" fill sizes="(max-width: 860px) 100vw, 58vw" />
+        </div>
         <span className="eyebrow">Ready to request an appointment?</span>
         <h2>Start a conversation and the team will follow up.</h2>
         <p>Submitting a request does not confirm an appointment; availability is discussed with you directly.</p>

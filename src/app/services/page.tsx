@@ -20,7 +20,9 @@ export default function ServicesPage() {
       <Breadcrumbs items={[{ label: "Services" }]} />
 
       <section className="page-hero page-hero--mark">
-        <div className="page-hero-mark" aria-hidden="true" />
+        <div className="page-hero-mark" aria-hidden="true">
+          <Image src="/images/services-art.jpg" alt="" fill sizes="(max-width: 860px) 170px, 320px" />
+        </div>
         <span className="eyebrow">Our services</span>
         <h1>Support for the <em>whole person.</em></h1>
         <p>Different people need different kinds of support. Every pathway begins with listening: explore the six areas below, or get in touch and we will help you find the right starting point.</p>

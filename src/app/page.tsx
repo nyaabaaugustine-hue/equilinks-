@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, Brain, HeartHandshake, MapPin, Users } from "
 import { ConcernRibbon } from "@/components/ConcernRibbon";
 import { CrisisNotice } from "@/components/CrisisNotice";
 import { CtaBand } from "@/components/CtaBand";
+import { HeroVideo } from "@/components/HeroVideo";
 import { LocationMap } from "@/components/LocationMap";
 import { PathwayTheatre } from "@/components/PathwayTheatre";
 import { NextSteps } from "@/components/NextSteps";
@@ -27,17 +28,7 @@ export default function HomePage() {
   return (
     <>
       <section className="hero-v2">
-        <video
-          className="hero-v2-video"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-        >
-          <source src="/images/therapy.mp4" type="video/mp4" />
-        </video>
+        <HeroVideo />
         <div className="hero-v2-scrim" aria-hidden="true" />
         <div className="hero-v2-glow" aria-hidden="true" />
         <div className="hero-v2-grid">
@@ -127,7 +118,14 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="statement-media">
-            <div className="statement-photo" aria-hidden="true" />
+            <div className="statement-photo" aria-hidden="true">
+              <Image
+                src="/images/equilinks-mark.jpg"
+                alt=""
+                fill
+                sizes="(max-width: 860px) 100vw, 40vw"
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -211,6 +209,9 @@ export default function HomePage() {
       </section>
 
       <section className="expert-section" id="team">
+        <div className="expert-backdrop" aria-hidden="true">
+          <Image src="/images/abstract-lights.jpg" alt="" fill sizes="100vw" />
+        </div>
         <div className="expert-portrait">
           <Image
             src="/images/portrait.jpg"
@@ -269,6 +270,9 @@ export default function HomePage() {
       </section>
 
       <section className="location-section section-pad" id="location">
+        <div className="location-backdrop" aria-hidden="true">
+          <Image src="/images/practice-building.jpg" alt="" fill sizes="100vw" />
+        </div>
         <div className="location-copy">
           <span className="eyebrow"><MapPin size={14} aria-hidden="true" /> Find Equilinks</span>
           <h2>A calm space, <em>within reach.</em></h2>
