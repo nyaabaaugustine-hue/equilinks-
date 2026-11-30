@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Building2, Users, HeartPulse } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -18,7 +19,9 @@ export default function CorporatePage() {
       <Breadcrumbs items={[{ label: "Corporate EAP" }]} />
 
       <section className="page-hero page-hero--emblem">
-        <div className="page-hero-emblem" aria-hidden="true" />
+        <div className="page-hero-emblem" aria-hidden="true">
+          <Image src="/images/organisations-art.jpg" alt="" fill sizes="(max-width: 860px) 200px, 460px" />
+        </div>
         <span className="eyebrow">For organisations</span>
         <h1>Support people. Strengthen <em>workplaces.</em></h1>
         <p>An EAP provider since 2011, delivering on-site and clinic-based services across corporate, banking, academic and institutional sectors.</p>

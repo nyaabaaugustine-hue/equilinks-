@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Service } from "@/content/services";
@@ -21,11 +22,9 @@ export function ServiceIndex({ services }: { services: Service[] }) {
             <span className="index-arrow" aria-hidden="true">
               <ArrowUpRight size={18} />
             </span>
-            <span
-              className="index-preview"
-              style={{ backgroundImage: `url("${service.image}")` }}
-              aria-hidden="true"
-            />
+            <span className="index-preview" aria-hidden="true">
+              <Image src={service.image} alt="" fill sizes="158px" />
+            </span>
           </Link>
         </li>
       ))}

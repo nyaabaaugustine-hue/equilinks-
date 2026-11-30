@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 /**
  * Closing invitation used at the foot of interior pages. Actions are passed in so
  * each page keeps its own conversation intent. An optional photo fills the right
@@ -19,11 +21,9 @@ export function CtaBand({
   return (
     <section className={photo ? "cta-band cta-band--photo" : "cta-band"}>
       {photo ? (
-        <div
-          className="cta-band-photo"
-          style={{ backgroundImage: `url("${photo}")` }}
-          aria-hidden="true"
-        />
+        <div className="cta-band-photo" aria-hidden="true">
+          <Image src={photo} alt="" fill sizes="(max-width: 860px) 100vw, 54vw" />
+        </div>
       ) : null}
       <div className="cta-band-glow" aria-hidden="true" />
       <div className="cta-band-inner">

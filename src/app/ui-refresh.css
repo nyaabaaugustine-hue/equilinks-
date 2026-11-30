@@ -219,14 +219,38 @@
   pointer-events: none;
 }
 
-.hero-v2-video {
+/* Poster still plus, on wide screens, the clip. Both fill the band. */
+.hero-v2-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-v2-backdrop img,
+.hero-v2-backdrop video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  z-index: -2;
-  pointer-events: none;
+}
+
+/* The still carries the band until the clip has a frame to show. */
+.hero-v2-backdrop video {
+  opacity: 0;
+  transition: opacity 400ms linear;
+}
+
+.hero-v2-backdrop video[data-ready="true"] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-v2-backdrop video {
+    transition: none;
+  }
 }
 
 .hero-v2-scrim {
@@ -239,11 +263,7 @@
   pointer-events: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-v2-video {
-    display: none;
-  }
-}
+
 
 .hero-v2-grid {
   max-width: var(--shell-wide);
@@ -653,12 +673,17 @@
    so the photographic colour filter is dropped: a brand mark should stay true
    to its colours. */
 .statement-photo {
+  position: relative;
   height: clamp(300px, 34vw, 440px);
   width: 88%;
   margin-left: auto;
   border-radius: 8px 8px 8px 150px;
-  background: url("/images/equilinks-mark.jpg") center / cover no-repeat;
+  overflow: hidden;
   box-shadow: var(--shadow-md);
+}
+
+.statement-photo img {
+  object-fit: cover;
 }
 
 /* ==========================================================================
@@ -786,8 +811,7 @@
   width: 158px;
   height: 104px;
   border-radius: 8px;
-  background-size: cover;
-  background-position: center;
+  overflow: hidden;
   opacity: 0;
   transform: translateY(-50%) scale(0.94);
   box-shadow: var(--shadow-md);
@@ -795,6 +819,10 @@
   transition:
     opacity var(--dur-2) linear,
     transform var(--dur-2) var(--ease-out);
+}
+
+.index-preview img {
+  object-fit: cover;
 }
 
 @media (hover: hover) {
@@ -1373,12 +1401,15 @@
   z-index: -1;
   inset: 0 0 0 auto;
   width: min(54%, 880px);
-  background-position: 50% 62%;
-  background-size: cover;
-  background-repeat: no-repeat;
+  overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.5) 26%, #000 52%);
   mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.5) 26%, #000 52%);
   pointer-events: none;
+}
+
+.cta-band-photo img {
+  object-fit: cover;
+  object-position: 50% 62%;
 }
 
 .cta-band-photo::after {
@@ -1394,9 +1425,12 @@
   .cta-band--photo .cta-band-photo {
     inset: 0;
     width: 100%;
-    background-position: 50% 58%;
     -webkit-mask-image: none;
     mask-image: none;
+  }
+
+  .cta-band--photo .cta-band-photo img {
+    object-position: 50% 58%;
   }
 
   .cta-band--photo .cta-band-photo::after {
@@ -1512,10 +1546,15 @@
   z-index: 0;
   inset: 0 0 0 auto;
   width: min(58%, 900px);
-  background: url("/images/children.jpg") 42% 32% / cover no-repeat;
+  overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.55) 24%, #000 54%);
   mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.55) 24%, #000 54%);
   pointer-events: none;
+}
+
+.closing-cta-art img {
+  object-fit: cover;
+  object-position: 42% 32%;
 }
 
 .closing-cta--art::after {
@@ -1542,9 +1581,12 @@
   .closing-cta--art .closing-cta-art {
     inset: 0;
     width: 100%;
-    background-position: 46% 26%;
     -webkit-mask-image: none;
     mask-image: none;
+  }
+
+  .closing-cta--art .closing-cta-art img {
+    object-position: 46% 26%;
   }
 
   .closing-cta--art::after {
@@ -1713,13 +1755,15 @@
   z-index: 0;
   inset: 0 0 0 auto;
   width: min(54%, 900px);
-  background-image: var(--hero-art, url("/images/contact-hero.jpg"));
-  background-position: var(--hero-art-position, 62% 36%);
-  background-size: var(--hero-art-size, cover);
-  background-repeat: no-repeat;
+  overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.4) 20%, #000 50%);
   mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.4) 20%, #000 50%);
   pointer-events: none;
+}
+
+.page-hero-art img {
+  object-fit: var(--hero-art-fit, cover);
+  object-position: var(--hero-art-position, 62% 36%);
 }
 
 .page-hero--art::after {
@@ -1764,7 +1808,7 @@
   right: max(-16px, 2vw);
   width: min(36%, 320px);
   aspect-ratio: 740 / 610;
-  background: url("/images/services-art.jpg") 50% 0 / 100% auto no-repeat;
+  overflow: hidden;
   mix-blend-mode: multiply;
   -webkit-mask-image:
     linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%),
@@ -1775,6 +1819,11 @@
     linear-gradient(180deg, #000 76%, transparent 100%);
   mask-composite: intersect;
   pointer-events: none;
+}
+
+.page-hero-mark img {
+  object-fit: cover;
+  object-position: 50% 0;
 }
 
 .page-hero--mark > .eyebrow,
@@ -1814,7 +1863,7 @@
   width: min(50%, 460px);
   aspect-ratio: 740 / 392;
   transform: translateY(-50%);
-  background: url("/images/organisations-art.jpg") 50% 0 / 100% auto no-repeat;
+  overflow: hidden;
   mix-blend-mode: multiply;
   -webkit-mask-image:
     linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%),
@@ -1825,6 +1874,11 @@
     linear-gradient(180deg, #000 74%, transparent 100%);
   mask-composite: intersect;
   pointer-events: none;
+}
+
+.page-hero-emblem img {
+  object-fit: cover;
+  object-position: 50% 0;
 }
 
 .page-hero--emblem > .eyebrow,
@@ -1849,7 +1903,7 @@
   .page-hero--art .page-hero-art {
     inset: 0;
     width: 100%;
-    background-position: 64% 26%;
+    --hero-art-position: 64% 26%;
     -webkit-mask-image: none;
     mask-image: none;
   }
@@ -1865,37 +1919,35 @@
 }
 
 /* Page-specific hero artwork.
-   Each page supplies its own decorative image through --hero-art; the shared
-   treatment above still owns the mask, the ivory wash and the stacking order.
+   Each page supplies its own decorative image; these custom properties set how
+   that image sits inside the shared frame, which still owns the mask, the ivory
+   wash and the stacking order.
    Abstract artwork only — it must never stand in for practice photography. */
 .page-hero--about {
-  --hero-art: url("/images/about-hero.jpg");
   --hero-art-position: 72% 48%;
 }
 
 .page-hero--faq {
-  --hero-art: url("/images/faq-hero.jpg");
-  --hero-art-position: right 6% center;
-  --hero-art-size: contain;
+  --hero-art-position: 94% 50%;
+  --hero-art-fit: contain;
 }
 
 .page-hero--book {
-  --hero-art: url("/images/book-hero.jpg");
   --hero-art-position: 74% 58%;
 }
 
 @media (max-width: 860px) {
   .page-hero--about .page-hero-art {
-    background-position: 78% 52%;
+    --hero-art-position: 78% 52%;
   }
 
   .page-hero--faq .page-hero-art {
-    background-position: 50% 50%;
-    background-size: 132% auto;
+    --hero-art-fit: cover;
+    --hero-art-position: 50% 50%;
   }
 
   .page-hero--book .page-hero-art {
-    background-position: 74% 60%;
+    --hero-art-position: 74% 60%;
   }
 }
 
