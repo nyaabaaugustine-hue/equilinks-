@@ -22,7 +22,7 @@ export function CtaBand({
     <section className={photo ? "cta-band cta-band--photo" : "cta-band"}>
       {photo ? (
         <div className="cta-band-photo" aria-hidden="true">
-          <Image src={photo} alt="" fill sizes="(max-width: 860px) 100vw, 54vw" />
+          <Image src={photo} alt="" fill sizes="(max-width: 860px) 100vw, (max-width: 1629px) 54vw, 880px" />
         </div>
       ) : null}
       <div className="cta-band-glow" aria-hidden="true" />

@@ -19,7 +19,7 @@ export default function AboutPage() {
 
       <section className="page-hero page-hero--art page-hero--about">
         <div className="page-hero-art" aria-hidden="true">
-          <Image src="/images/about-hero.jpg" alt="" fill sizes="(max-width: 860px) 100vw, 54vw" />
+          <Image src="/images/about-hero.jpg" alt="" fill sizes="(max-width: 860px) 100vw, (max-width: 1666px) 54vw, 900px" />
         </div>
         <span className="eyebrow">About Equilinks</span>
         <h1>A place for understanding, <em>growth and change.</em></h1>
@@ -32,7 +32,7 @@ export default function AboutPage() {
             src="/images/practice-building.jpg"
             alt="The Equilinks practice building and its signage in Sakumono, Accra"
             fill
-            sizes="(max-width: 900px) 100vw, 45vw"
+            sizes="(max-width: 1024px) 100vw, 540px"
           />
         </div>
         <div>
@@ -82,7 +82,7 @@ export default function AboutPage() {
             src="/images/portrait.jpg"
             alt="Dr. May, Founder and CEO of Equilinks"
             fill
-            sizes="(max-width: 900px) 100vw, 42vw"
+            sizes="(max-width: 1024px) 100vw, 440px"
           />
         </div>
         <div className="expert-content">

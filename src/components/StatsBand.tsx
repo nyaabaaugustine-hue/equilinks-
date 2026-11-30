@@ -1,8 +1,10 @@
+import { pathwayCountLabel } from "@/content/services";
+
 const facts = [
   { value: "2011", label: "Practice established", note: "Serving Accra since" },
-  { value: "06", label: "Support pathways", note: "Individual to organisational" },
+  { value: pathwayCountLabel, label: "Support pathways", note: "Individual to organisational" },
   { value: "02", label: "Ways to meet", note: "In person or online" },
-  { value: "GH", label: "Registered practice", note: "Culturally responsive care" }
+  { value: "GPC", label: "Ghana Psychology Council", note: "Licensed to practise" }
 ];
 
 /** Dark fact rail. Every value restates something published elsewhere on the site. */

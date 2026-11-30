@@ -14,7 +14,7 @@ import { ServiceIndex } from "@/components/ServiceIndex";
 import { StatsBand } from "@/components/StatsBand";
 import { ConversationButton } from "@/components/ConversationButton";
 import { SectionTitle } from "@/components/SectionTitle";
-import { homepageServices, concerns, services } from "@/content/services";
+import { homepageServices, concerns, pathwayCountLabel, services } from "@/content/services";
 import { directionsUrl, site, telHref } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -61,10 +61,10 @@ export default function HomePage() {
               alt=""
               fill
               priority
-              sizes="(max-width: 1024px) 100vw, 46vw"
+              sizes="(max-width: 1024px) 100vw, 550px"
             />
             <figcaption className="hero-v2-badge">
-              <span className="hero-v2-badge-num">06</span>
+              <span className="hero-v2-badge-num">{pathwayCountLabel}</span>
               <span>
                 Support pathways
                 <small>For people, families and organisations</small>
@@ -123,7 +123,7 @@ export default function HomePage() {
                 src="/images/equilinks-mark.jpg"
                 alt=""
                 fill
-                sizes="(max-width: 860px) 100vw, 40vw"
+                sizes="(max-width: 1024px) 100vw, 430px"
               />
             </div>
           </div>
@@ -157,7 +157,7 @@ export default function HomePage() {
             src="/images/workspace.jpg"
             alt="A calm, modern workplace interior with natural light"
             fill
-            sizes="(max-width: 1024px) 100vw, 50vw"
+            sizes="(max-width: 1024px) 100vw, (max-width: 1600px) 50vw, 800px"
           />
         </div>
         <div className="corporate-band-copy">
@@ -222,7 +222,7 @@ export default function HomePage() {
             src="/images/portrait.jpg"
             alt="Dr. May, Founder and CEO of Equilinks"
             fill
-            sizes="(max-width: 900px) 100vw, 42vw"
+            sizes="(max-width: 1024px) 100vw, 440px"
           />
           <span className="expert-portrait-caption">Founder &amp; CEO</span>
         </div>
@@ -277,10 +277,10 @@ export default function HomePage() {
       <section className="location-section section-pad" id="location">
         <div className="location-backdrop" aria-hidden="true">
           <Image
-            src="/images/practice-building.jpg"
+            src="/images/hero-room.jpg"
             alt=""
             fill
-            sizes="(min-width: 1024px) 1024px, 100vw"
+            sizes="(min-width: 1024px) 1200px, 100vw"
           />
         </div>
         <div className="location-copy">
@@ -310,7 +310,6 @@ export default function HomePage() {
         eyebrow="Whenever you feel ready"
         title={<>You do not have to figure <em>everything out</em> alone.</>}
         text="Start with a conversation. We can help you understand the options available, without any obligation to book."
-        photo="/images/practice-building.jpg"
       >
         <ConversationButton ariaLabel="Start a conversation about an appointment" />
         <Link href="/book" className="button button-ghost">

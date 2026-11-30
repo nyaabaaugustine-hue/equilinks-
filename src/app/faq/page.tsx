@@ -86,7 +86,7 @@ export default function FaqPage() {
       <Breadcrumbs items={[{ label: "FAQ" }]} />
       <section className="page-hero page-hero--art page-hero--faq">
         <div className="page-hero-art" aria-hidden="true">
-          <Image src="/images/faq-hero.jpg" alt="" fill sizes="(max-width: 860px) 100vw, 54vw" />
+          <Image src="/images/faq-hero.jpg" alt="" fill sizes="(max-width: 860px) 100vw, (max-width: 1666px) 54vw, 900px" />
         </div>
         <span className="eyebrow">Questions &amp; answers</span>
         <h1>Clear answers, <em>before you begin.</em></h1>
