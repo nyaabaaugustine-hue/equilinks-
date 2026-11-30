@@ -40,6 +40,7 @@ export function useConversation() {
 
 export function ConversationDialogProvider({ children }: { children: React.ReactNode }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const shellRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const pointerStartedOutside = useRef(false);
   const triggerRef = useRef<HTMLElement | null>(null);
@@ -88,6 +89,12 @@ export function ConversationDialogProvider({ children }: { children: React.React
     closeForm();
   }, [pathname, closeForm]);
 
+  // Switching between the enquiry and appointment forms swaps the content, so
+  // start the new form at its top rather than wherever the last one was read.
+  useEffect(() => {
+    shellRef.current?.scrollTo({ top: 0 });
+  }, [state?.mode]);
+
   function handleClose() {
     const trigger = triggerRef.current;
     setState(null);
@@ -126,32 +133,35 @@ export function ConversationDialogProvider({ children }: { children: React.React
         }}
       >
         {state && (
-          <div className="dialog-shell">
+          <>
+            {/* Outside the scrolling shell so it stays reachable on a long form. */}
             <button type="button" className="dialog-close" onClick={closeForm} aria-label="Close form">
               <X size={20} aria-hidden="true" />
             </button>
 
-            <div className="dialog-header">
-              <span className="eyebrow">{isEnquiry ? "General enquiry" : "Appointments"}</span>
-              <h2 id="conversation-dialog-title" ref={headingRef} tabIndex={-1}>{title}</h2>
-              <p id="conversation-dialog-description">{description}</p>
-            </div>
+            <div className="dialog-shell" ref={shellRef}>
+              <div className="dialog-header">
+                <span className="eyebrow">{isEnquiry ? "General enquiry" : "Appointments"}</span>
+                <h2 id="conversation-dialog-title" ref={headingRef} tabIndex={-1}>{title}</h2>
+                <p id="conversation-dialog-description">{description}</p>
+              </div>
 
-            {isEnquiry ? (
-              <ContactForm
-                key="enquiry"
-                defaultInterest={state.interest}
-                showOrganisationFields={state.organisation}
-                onAppointmentRequest={() =>
-                  setState((current) =>
-                    current ? { ...current, mode: "appointment", service: undefined } : current
-                  )
-                }
-              />
-            ) : (
-              <BookingForm key="appointment" defaultService={state.service} />
-            )}
-          </div>
+              {isEnquiry ? (
+                <ContactForm
+                  key="enquiry"
+                  defaultInterest={state.interest}
+                  showOrganisationFields={state.organisation}
+                  onAppointmentRequest={() =>
+                    setState((current) =>
+                      current ? { ...current, mode: "appointment", service: undefined } : current
+                    )
+                  }
+                />
+              ) : (
+                <BookingForm key="appointment" defaultService={state.service} />
+              )}
+            </div>
+          </>
         )}
       </dialog>
     </ConversationContext.Provider>
