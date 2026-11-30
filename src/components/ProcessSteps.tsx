@@ -2,6 +2,8 @@
 
 import { useEffect, useLayoutEffect, useRef } from "react";
 
+import { ShimmeringText } from "./ShimmeringText";
+
 const steps = [
   {
     n: "01",
@@ -93,8 +95,12 @@ export function ProcessSteps() {
         {steps.map((step) => (
           <li className="process-step" key={step.n}>
             <span className="process-n" aria-hidden="true">{step.n}</span>
-            <h3>{step.title}</h3>
-            <p>{step.body}</p>
+            <h3>
+              <ShimmeringText text={step.title} wave />
+            </h3>
+            <p>
+              <ShimmeringText text={step.body} />
+            </p>
           </li>
         ))}
       </ol>
