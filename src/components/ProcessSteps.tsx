@@ -37,6 +37,10 @@ const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : us
  *
  * The parts are revealed as they enter the viewport. The "reveal-ready" class is
  * added from script, so without JavaScript every part simply stays visible.
+ *
+ * The shimmering lines are held still whenever the section is off screen: it is
+ * a per-character animation, and letting it run behind the rest of the page
+ * costs frames for light nobody is looking at.
  */
 export function ProcessSteps() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -76,7 +80,22 @@ export function ProcessSteps() {
 
     targets.forEach((node) => observer.observe(node));
 
-    return () => observer.disconnect();
+    /* Paused from script only, so the shimmer still runs where JavaScript is
+       unavailable. The margin starts it just before the section appears and
+       stops it just after it leaves, rather than on the exact edge. */
+    const shimmerObserver = new IntersectionObserver(
+      ([entry]) => {
+        section.classList.toggle("is-shimmer-paused", !entry.isIntersecting);
+      },
+      { threshold: 0, rootMargin: "120px 0px 120px 0px" }
+    );
+
+    shimmerObserver.observe(section);
+
+    return () => {
+      observer.disconnect();
+      shimmerObserver.disconnect();
+    };
   }, []);
 
   return (
