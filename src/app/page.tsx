@@ -227,7 +227,8 @@ export default function HomePage() {
           </h2>
           <p className="expert-intro">
             Dr. May is a Doctor of Psychology with a PhD in Clinical Psychology and the Founder
-            and CEO of EQUILINKS Counselling and Psychological Services.
+            and CEO of <span className="brand-name">EQUILINKS</span> Counselling and
+            Psychological Services.
           </p>
           <dl className="credential-list">
             <div><dt>Registration</dt><dd>Ghana Psychological Association (GPA) member</dd></div>
