@@ -1180,6 +1180,79 @@
 }
 
 /* ==========================================================================
+   10b. Shimmering text
+   A band of light crosses the line: each character warms as it is reached and
+   cools behind the light, then the line rests. The visible characters are
+   decoration; the plain sentence sits in an .sr-only copy.
+   ========================================================================== */
+
+[data-slot="shimmering-text"].shimmer {
+  --shimmering-text-duration: 7000ms;
+  --shimmer-step: 0ms;
+}
+
+/* Words stay whole, so the line wraps between words rather than mid-word. */
+[data-slot="shimmering-text"] .shimmer-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+[data-slot="shimmering-text"] .shimmer-char {
+  display: inline-block;
+  color: var(--shimmering-text-color, currentColor);
+  animation: shimmering-text-light var(--shimmering-text-duration) linear infinite;
+  animation-delay: calc(var(--shimmer-index, 0) * var(--shimmer-step));
+}
+
+[data-slot="shimmering-text"].shimmer-wave .shimmer-char {
+  animation-name: shimmering-text-light, shimmering-text-wave;
+  animation-duration: var(--shimmering-text-duration), var(--shimmering-text-duration);
+  animation-timing-function: linear, ease-in-out;
+  animation-delay:
+    calc(var(--shimmer-index, 0) * var(--shimmer-step)),
+    calc(var(--shimmer-index, 0) * var(--shimmer-step));
+  animation-iteration-count: infinite, infinite;
+}
+
+@keyframes shimmering-text-light {
+  0%,
+  22%,
+  100% {
+    color: var(--shimmering-text-color, currentColor);
+  }
+
+  11% {
+    color: var(--shimmering-text-shimmer-color, var(--gold));
+  }
+}
+
+@keyframes shimmering-text-wave {
+  0%,
+  22%,
+  100% {
+    transform: translateY(0);
+  }
+
+  11% {
+    transform: translateY(-0.08em);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="shimmering-text"] .shimmer-char {
+    animation: none;
+    color: var(--shimmering-text-color, currentColor);
+  }
+}
+
+@media print {
+  [data-slot="shimmering-text"] .shimmer-char {
+    animation: none;
+    color: var(--shimmering-text-color, currentColor);
+  }
+}
+
+/* ==========================================================================
    11. Founder panel
    ========================================================================== */
 
