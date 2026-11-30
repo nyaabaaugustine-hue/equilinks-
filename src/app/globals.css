@@ -1715,6 +1715,8 @@ button.text-link {
   width: min(720px, calc(100vw - 32px));
   max-width: none;
   max-height: min(90vh, 900px);
+  /* dvh follows the phone's visible area when browser chrome or the keyboard is up. */
+  max-height: min(90dvh, 900px);
   margin: auto;
   padding: 0;
   border: 0;
@@ -1722,12 +1724,15 @@ button.text-link {
   background: var(--paper);
   color: var(--ink);
   box-shadow: var(--shadow-xl);
-  overflow: auto;
-  overscroll-behavior: contain;
+  /* The dialog never scrolls itself: .dialog-shell scrolls the form while this
+     box keeps the close button in place, however long the form gets. */
+  overflow: hidden;
   z-index: var(--z-dialog);
 }
 
 .conversation-dialog[open] {
+  display: flex;
+  flex-direction: column;
   animation: dialog-in var(--dur-2) var(--ease-out);
 }
 
@@ -1750,12 +1755,16 @@ button.text-link {
 .dialog-shell {
   position: relative;
   padding: 36px 38px 40px;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
 }
 
 .dialog-close {
   position: absolute;
   top: 16px;
   right: 16px;
+  z-index: 2;
   width: 44px;
   height: 44px;
   display: grid;
@@ -1764,6 +1773,8 @@ button.text-link {
   border-radius: 50%;
   background: var(--paper);
   color: var(--forest);
+  /* Lifts it off the form fields it floats over once the shell is scrolled. */
+  box-shadow: var(--shadow-sm);
   cursor: pointer;
   transition:
     background var(--dur-1) linear,
@@ -1776,7 +1787,7 @@ button.text-link {
 }
 
 .dialog-header {
-  padding-right: 52px;
+  padding-right: 68px;
   margin-bottom: 22px;
 }
 
@@ -3947,7 +3958,7 @@ body:has(.contact-layout) .whatsapp-float {
   }
 
   .dialog-header {
-    padding-right: 44px;
+    padding-right: 56px;
   }
 
   .button-premium {
