@@ -228,7 +228,8 @@
   pointer-events: none;
 }
 
-.hero-v2-backdrop img {
+.hero-v2-backdrop img,
+.hero-v2-backdrop video {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -236,29 +237,19 @@
   object-fit: cover;
 }
 
-/* The player is cross-origin, so it cannot be cropped to the band: it fills the
-   box and letterboxes its own 16:9 frame, with the still carrying the rest. It
-   fades in so the swap from still to first frame is not a jump. */
-.hero-v2-backdrop iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
+/* The still carries the band until the clip has a frame to show. */
+.hero-v2-backdrop video {
   opacity: 0;
-  animation: hero-clip-in 600ms linear forwards;
+  transition: opacity 400ms linear;
 }
 
-@keyframes hero-clip-in {
-  to {
-    opacity: 1;
-  }
+.hero-v2-backdrop video[data-ready="true"] {
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-v2-backdrop iframe {
-    animation: none;
-    opacity: 1;
+  .hero-v2-backdrop video {
+    transition: none;
   }
 }
 
