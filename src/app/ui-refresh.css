@@ -398,8 +398,9 @@
 .hero-v2-tag {
   position: absolute;
   z-index: 1;
+  /* Sits in the squared top-right corner, clear of the rounded top-left one. */
   top: 20px;
-  left: 22px;
+  right: 22px;
   display: inline-flex;
   align-items: center;
   gap: 7px;

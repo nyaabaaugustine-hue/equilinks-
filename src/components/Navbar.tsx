@@ -36,6 +36,28 @@ export function Navbar() {
       if (event.key === "Escape") {
         setOpen(false);
         toggleRef.current?.focus();
+        return;
+      }
+
+      // The panel covers the page, so Tab must not reach the content behind it.
+      if (event.key !== "Tab" || !panelRef.current) return;
+
+      const focusable = Array.from(
+        panelRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])')
+      ).filter((element) => element.offsetParent !== null);
+
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+
+      if (event.shiftKey && (active === first || !panelRef.current.contains(active))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
 
@@ -43,6 +65,18 @@ export function Navbar() {
     panelRef.current?.querySelector<HTMLAnchorElement>("a")?.focus();
 
     return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
+  // A menu that closes on navigation would otherwise leave focus on the body,
+  // so a keyboard or screen-reader user has no idea where they landed.
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    if (wasOpen.current && !open) {
+      const active = document.activeElement;
+      const lost = !active || active === document.body || active === document.documentElement;
+      if (lost || panelRef.current?.contains(active)) toggleRef.current?.focus();
+    }
+    wasOpen.current = open;
   }, [open]);
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
