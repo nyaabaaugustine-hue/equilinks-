@@ -42,15 +42,6 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.name,
-  alternates: {
-    canonical: "/",
-    languages: {
-      en: "/",
-      fr: "/fr",
-      es: "/es",
-      ar: "/ar"
-    }
-  },
   // Title and description are deliberately left out: metadata merging keeps a
   // parent value for any page that does not override it, so setting them here
   // would make every page share the homepage preview. Each route declares its
