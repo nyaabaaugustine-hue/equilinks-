@@ -1,0 +1,19 @@
+{
+  "Navigation": {
+    "home": "Accueil",
+    "about": "À propos",
+    "services": "Services",
+    "corporate": "EAP entreprise",
+    "faq": "Questions & réponses",
+    "contact": "Contact",
+    "news": "Actualités & histoires",
+    "accessibility": "Accessibilité",
+    "privacy": "Confidentialité",
+    "terms": "Conditions",
+    "practice": "Le cabinet",
+    "getInTouch": "Nous contacter"
+  },
+  "LanguageSwitcher": {
+    "label": "Langue"
+  }
+}

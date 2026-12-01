@@ -2,15 +2,18 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Menu, Phone, X } from "lucide-react";
 import { ConversationButton } from "@/components/ConversationButton";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { navGroups, navLinks, serviceMenu } from "@/content/navigation";
 import { site, telHref } from "@/content/site";
 import { useScrollLock } from "@/hooks/useScrollLock";
 
 export function Navbar() {
   const pathname = usePathname();
+  const t = useTranslations("Navigation");
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -102,7 +105,7 @@ export function Navbar() {
                     aria-current={isActive(link.href) ? "page" : undefined}
                     className={isActive(link.href) ? "is-active" : undefined}
                   >
-                    {link.label}
+                    {t(link.label)}
                     <ChevronDown size={13} aria-hidden="true" />
                   </Link>
                   <div className="nav-menu">
@@ -126,7 +129,7 @@ export function Navbar() {
                     aria-current={isActive(link.href) ? "page" : undefined}
                     className={isActive(link.href) ? "is-active" : undefined}
                   >
-                    {link.label}
+                    {t(link.label)}
                   </Link>
                 </li>
               )
@@ -134,6 +137,7 @@ export function Navbar() {
           </ul>
         </nav>
 
+        <LanguageSwitcher />
         <ConversationButton className="nav-cta button-premium" />
 
         <button
@@ -153,7 +157,7 @@ export function Navbar() {
         <nav id="mobile-nav" ref={panelRef} className="mobile-nav" aria-label="Mobile navigation">
           {navGroups.map((group) => (
             <div className="mobile-nav-group" key={group.label}>
-              <span className="mobile-nav-label">{group.label}</span>
+              <span className="mobile-nav-label">{t(group.label)}</span>
               <ul>
                 {group.links.map((link) => (
                   <li key={link.href}>
@@ -163,7 +167,7 @@ export function Navbar() {
                       className={isActive(link.href) ? "is-active" : undefined}
                       onClick={() => setOpen(false)}
                     >
-                      {link.label}
+                      {t(link.label)}
                     </Link>
                   </li>
                 ))}
