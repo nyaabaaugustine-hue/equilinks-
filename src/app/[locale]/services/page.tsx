@@ -6,13 +6,17 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ConversationButton } from "@/components/ConversationButton";
 import { CtaBand } from "@/components/CtaBand";
 import { services, concerns } from "@/content/services";
+import { localeAlternates } from "@/lib/localeMetadata";
 
-export const metadata: Metadata = {
-  title: "Our Services",
-  description:
-    "Counselling, couples and family support, child and adolescent services, psychological assessment and workplace wellbeing, delivered in Accra and online.",
-  alternates: { canonical: "/services" }
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return {
+    title: "Our Services",
+    description:
+      "Counselling, couples and family support, child and adolescent services, psychological assessment and workplace wellbeing, delivered in Accra and online.",
+    alternates: localeAlternates("/services", locale)
+  };
+}
 
 export default function ServicesPage() {
   return (

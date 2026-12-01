@@ -2,16 +2,20 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { localeAlternates } from "@/lib/localeMetadata";
 
-export const metadata: Metadata = {
-  title: "Wellbeing Resources",
-  description:
-    "Accessible information about mental health, relationships, parenting and workplace wellbeing from Equilinks.",
-  alternates: { canonical: "/resources" },
-  // Nothing is published here yet. Keep it out of the index and out of the
-  // sitemap until reviewed articles exist.
-  robots: { index: false, follow: true }
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return {
+    title: "Wellbeing Resources",
+    description:
+      "Accessible information about mental health, relationships, parenting and workplace wellbeing from Equilinks.",
+    alternates: localeAlternates("/resources", locale),
+    // Nothing is published here yet. Keep it out of the index and out of the
+    // sitemap until reviewed articles exist.
+    robots: { index: false, follow: true }
+  };
+}
 
 const topics = [
   "Mental health awareness",

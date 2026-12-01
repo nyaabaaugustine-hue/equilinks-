@@ -18,6 +18,7 @@ import { ServiceRouter } from "@/components/ServiceRouter";
 import { ServiceStickyBar } from "@/components/ServiceStickyBar";
 import { getService, services } from "@/content/services";
 import { site, telHref } from "@/content/site";
+import { localeAlternates } from "@/lib/localeMetadata";
 
 type Params = { slug: string };
 
@@ -37,15 +38,15 @@ function accentTitle(title: string) {
   );
 }
 
-export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
-  const { slug } = await params;
+export async function generateMetadata({ params }: { params: Promise<Params & { locale: string }> }): Promise<Metadata> {
+  const { locale, slug } = await params;
   const service = getService(slug);
   if (!service) return {};
 
   return {
     title: service.metaTitle,
     description: service.metaDescription,
-    alternates: { canonical: `/services/${service.id}` },
+    alternates: localeAlternates(`/services/${service.id}`, locale),
     openGraph: {
       title: `${service.metaTitle} | ${site.name}`,
       description: service.metaDescription,

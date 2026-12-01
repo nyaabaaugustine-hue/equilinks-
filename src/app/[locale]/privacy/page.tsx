@@ -2,13 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { site } from "@/content/site";
+import { localeAlternates } from "@/lib/localeMetadata";
 
-export const metadata: Metadata = {
-  title: "Privacy",
-  description:
-    "How Equilinks handles personal information sent through this website, and how to contact the practice about your data.",
-  alternates: { canonical: "/privacy" }
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return {
+    title: "Privacy",
+    description:
+      "How Equilinks handles personal information sent through this website, and how to contact the practice about your data.",
+    alternates: localeAlternates("/privacy", locale)
+  };
+}
 
 export default function PrivacyPage() {
   return (

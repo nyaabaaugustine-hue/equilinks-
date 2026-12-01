@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { readRecords } from "@/lib/enquiry-store";
+import { localeAlternates } from "@/lib/localeMetadata";
 
-export const metadata: Metadata = {
-  title: "Admin Dashboard Preview",
-  robots: { index: false, follow: false }
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return {
+    title: "Admin Dashboard Preview",
+    robots: { index: false, follow: false },
+    alternates: localeAlternates("/admin", locale)
+  };
+}
 
 // Records are read from the host's local store on every request, so this page
 // must never be prerendered.
