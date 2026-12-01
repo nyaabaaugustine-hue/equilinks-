@@ -92,6 +92,30 @@ export default function HomePage() {
 
       <PathwayTheatre services={services} />
 
+      <section className="pathway-video section-pad" aria-labelledby="pathway-video-title">
+        <div className="pathway-video-shell">
+          <div className="pathway-video-frame">
+            <video
+              className="pathway-video-player"
+              src="/videos/pathways-intro.mp4"
+              controls
+              playsInline
+              preload="metadata"
+            />
+          </div>
+          <div className="pathway-video-copy">
+            <span className="eyebrow">Inside the practice</span>
+            <h2 id="pathway-video-title">
+              A closer look at <em>our care.</em>
+            </h2>
+            <p>
+              A short introduction to the practice, the team and the kinds of support available,
+              for individuals, families and organisations.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section className="statement section-pad">
         <div className="statement-head">
           <span className="section-index" aria-hidden="true">01</span>
