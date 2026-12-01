@@ -58,7 +58,12 @@ reference number.
 append the validated record to `.data/requests.jsonl` (writable hosts only) and, when `RESEND_API_KEY` and the matching
 recipient variable are set, send a staff notification through `src/lib/notify.ts`. If neither the store nor the email
 succeeds the request returns 503 and asks the visitor to call the practice, rather than confirming something that was
-never delivered. Still do not advertise the site as a booking system: availability, confirmation and a staff workflow
+never delivered.
+
+When the same provider is configured, the person who submitted also receives a short confirmation with their reference,
+what happens next and the practice's crisis wording — never a copy of their message. Each form aborts its request after
+15 seconds instead of leaving the button on “Sending…” indefinitely, and repeats an `Idempotency-Key` on retries so a
+duplicate submission returns the first response rather than emailing staff twice. Still do not advertise the site as a booking system: availability, confirmation and a staff workflow
 remain out of scope.
 
 ## Shared configuration
@@ -80,7 +85,8 @@ Copy `.env.example` to `.env.local` when configuring integrations. Do not commit
 | --- | --- |
 | `DATABASE_URL` | Future persistence (not used yet) |
 | `RESEND_API_KEY`, `BOOKING_NOTIFICATION_EMAIL`, `ENQUIRY_NOTIFICATION_EMAIL` | Staff notification for each request |
-| `NOTIFICATION_FROM_EMAIL` | Verified sender for those notifications |
+| `NOTIFICATION_FROM_EMAIL` | Verified sender for staff notifications and the visitor confirmation |
+| `ENQUIRY_RETENTION_DAYS` | Deletes stored requests older than this many days on the next write; unset keeps them |
 | `ENABLE_ADMIN_PREVIEW=true` | Reveals `/admin` in a production build |
 | `WHATSAPP_PHONE` | WhatsApp floating button target; falls back to the client-confirmed number in `src/content/site.ts` when unset |
 | `NEXT_PUBLIC_SITE_URL` | Canonical site URL |
@@ -114,12 +120,12 @@ src/
   components/
     BookingForm.tsx  Breadcrumbs.tsx  ContactForm.tsx  ConversationButton.tsx
     ConversationDialogProvider.tsx  CrisisNotice.tsx  Footer.tsx  JsonLd.tsx
-    MapFacade.tsx  Navbar.tsx  NextSteps.tsx  SectionTitle.tsx  ServiceCard.tsx
+    LocationMap.tsx  Navbar.tsx  NextSteps.tsx  SectionTitle.tsx  ServiceCard.tsx
     WhatsAppButton.tsx
   content/
     navigation.ts  services.ts  site.ts
   lib/
-    validation.ts
+    enquiry-store.ts  idempotency.ts  notify.ts  validation.ts
   middleware.ts
 docs/
   old-site-content-inventory.md  verified source facts and migration destinations
@@ -136,4 +142,8 @@ docs/
 - The admin route is a visual placeholder, not an application.
 - Forms are only available in the conversation modal. Submissions are stored in a local JSONL file on writable hosts
   and emailed when `RESEND_API_KEY` is configured; on an ephemeral host with no email configured they return 503.
+- Stored requests are kept indefinitely until `ENQUIRY_RETENTION_DAYS` is set; the local store has no deletion UI, so
+  an erasure request is handled by editing or removing `.data/requests.jsonl` on the host.
+- The duplicate guard is in-process, like the rate limit: two instances can each accept the same retry, and a restart
+  forgets every key. A unique constraint in the database is the durable version.
 - The privacy and terms pages are interim summaries pending legal review.

@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { site } from "@/content/site";
 import { appendRecord } from "@/lib/enquiry-store";
-import { notifyStaff } from "@/lib/notify";
+import { idempotencyKey, recallSubmission, rememberSubmission } from "@/lib/idempotency";
+import { acknowledgeSubmitter, notifyStaff } from "@/lib/notify";
 import {
   clientKey,
   isHoneypotFilled,
@@ -37,6 +38,15 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   }
 
+  // A retry of a request this instance already answered must not send a second
+  // email. The browser repeats its key; see `src/lib/idempotency.ts` for the
+  // limits of an in-process guard.
+  const submissionKey = idempotencyKey(request);
+  const duplicate = recallSubmission(submissionKey);
+  if (duplicate) {
+    return NextResponse.json(duplicate.body, { status: duplicate.status });
+  }
+
   if (isHoneypotFilled(data)) {
     return NextResponse.json({ ok: true, status: "RECEIVED", reference: newReference("EN") }, { status: 201 });
   }
@@ -68,8 +78,12 @@ export async function POST(request: Request) {
     );
   }
 
-  return NextResponse.json(
-    { ok: true, status: "RECEIVED", reference, message: "Enquiry received." },
-    { status: 201 }
-  );
+  // Best effort: a confirmation the visitor did not receive must not turn a
+  // delivered request into an error.
+  await acknowledgeSubmitter("enquiry", reference, result.value);
+
+  const body = { ok: true, status: "RECEIVED", reference, message: "Enquiry received." };
+  rememberSubmission(submissionKey, 201, body);
+
+  return NextResponse.json(body, { status: 201 });
 }

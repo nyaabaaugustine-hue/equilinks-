@@ -10,7 +10,7 @@ import { Navbar } from "@/components/Navbar";
 import { JsonLd } from "@/components/JsonLd";
 import { ConversationDialogProvider } from "@/components/ConversationDialogProvider";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
-import { site } from "@/content/site";
+import { directionsUrl, site } from "@/content/site";
 
 // Variable fonts are self-hosted from src/app/fonts (SIL Open Font License, licences alongside the files),
 // so the build has no network dependency and the browser never contacts Google.
@@ -81,6 +81,14 @@ const practiceJsonLd = {
     addressCountry: "GH"
   },
   areaServed: { "@type": "AdministrativeArea", name: "Greater Accra, Ghana" },
+  // Coordinates are the centre of the practice's own Google Maps listing, taken
+  // from the embed in `src/content/site.ts`; they are not a new claim.
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 5.619609794361488,
+    longitude: -0.05694192501428796
+  },
+  hasMap: directionsUrl,
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",

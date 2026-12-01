@@ -13,7 +13,7 @@ import { FirstSession } from "@/components/FirstSession";
 import { FormatCompare } from "@/components/FormatCompare";
 import { JsonLd } from "@/components/JsonLd";
 import { ReferralBlock } from "@/components/ReferralBlock";
-import { ServiceFaq } from "@/components/ServiceFaq";
+import { ServiceFaq, serviceFaqEntries } from "@/components/ServiceFaq";
 import { ServiceRouter } from "@/components/ServiceRouter";
 import { ServiceStickyBar } from "@/components/ServiceStickyBar";
 import { getService, services } from "@/content/services";
@@ -77,6 +77,19 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
     availableChannel: service.formats.map((format) => ({
       "@type": "ServiceChannel",
       name: format
+    }))
+  };
+
+  // Built from the same list the section renders, so the markup never claims an
+  // answer the page does not show.
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${site.url}/services/${service.id}#faq`,
+    mainEntity: serviceFaqEntries(service.faq, service.formats).map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a }
     }))
   };
 
@@ -228,6 +241,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
       <div className="service-sticky-spacer" aria-hidden="true" />
 
       <JsonLd data={serviceJsonLd} />
+      <JsonLd data={faqJsonLd} />
     </>
   );
 }

@@ -9,13 +9,16 @@ import {
   validateEnquiry
 } from "@/lib/validation";
 
+/** Keeps the fixture inside the booking window whenever the suite runs. */
+const inDays = (days: number) => new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);
+
 const appointment = {
   fullName: "Ama Mensah",
   email: "  AMA@Example.com ",
   phone: "+233 24 444 4594",
   service: bookingServices[0],
   format: "Online",
-  preferredDate: "2026-12-20",
+  preferredDate: inDays(14),
   preferredTime: "Morning (9 AM – 12 PM)",
   contactMethod: "Email",
   message: "I would like to ask about availability.",
@@ -83,6 +86,37 @@ describe("validateAppointment", () => {
     const result = validateAppointment({ ...appointment, fullName: 42 });
     expect(result.ok).toBe(false);
     expect(result.errors.fullName).toBeDefined();
+  });
+
+  it("rejects a preferred date that has already passed", () => {
+    const result = validateAppointment({ ...appointment, preferredDate: inDays(-1) });
+    expect(result.ok).toBe(false);
+    expect(result.errors.preferredDate).toBeDefined();
+  });
+
+  it("rejects a preferred date beyond the booking window", () => {
+    const result = validateAppointment({ ...appointment, preferredDate: inDays(120) });
+    expect(result.ok).toBe(false);
+    expect(result.errors.preferredDate).toBeDefined();
+  });
+
+  it("rejects a date that is not a real calendar day", () => {
+    const result = validateAppointment({ ...appointment, preferredDate: "2027-02-30" });
+    expect(result.ok).toBe(false);
+    expect(result.errors.preferredDate).toBeDefined();
+  });
+
+  it("replaces a format, time or contact method the form never offers", () => {
+    const result = validateAppointment({
+      ...appointment,
+      format: "Carrier pigeon",
+      preferredTime: "Midnight",
+      contactMethod: "Pigeon post"
+    });
+    expect(result.ok).toBe(true);
+    expect(result.value.format).toBe("Discuss with the team");
+    expect(result.value.preferredTime).toBe("No preference");
+    expect(result.value.contactMethod).toBe("Phone call");
   });
 });
 
@@ -165,5 +199,9 @@ describe("newReference", () => {
     const reference = newReference("EQ");
     expect(reference.startsWith("EQ-")).toBe(true);
     expect(reference.length).toBeGreaterThan(3);
+  });
+
+  it("gives two requests created in the same millisecond different references", () => {
+    expect(newReference("EQ")).not.toBe(newReference("EQ"));
   });
 });

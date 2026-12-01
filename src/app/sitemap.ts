@@ -15,7 +15,6 @@ const routes: { path: string; priority: number; changeFrequency: "monthly" | "ye
   { path: "/about", priority: 0.7, changeFrequency: "yearly" },
   { path: "/contact", priority: 0.7, changeFrequency: "yearly" },
   { path: "/faq", priority: 0.6, changeFrequency: "yearly" },
-  { path: "/resources", priority: 0.5, changeFrequency: "monthly" },
   { path: "/accessibility", priority: 0.3, changeFrequency: "yearly" },
   { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },
   { path: "/terms", priority: 0.3, changeFrequency: "yearly" }

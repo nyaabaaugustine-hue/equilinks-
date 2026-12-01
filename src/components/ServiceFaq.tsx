@@ -1,4 +1,6 @@
-const shared = [
+export type FaqEntry = { q: string; a: string };
+
+const shared: FaqEntry[] = [
   {
     q: "How do I start?",
     a: "Send a request through the enquiry form, call the practice or message on WhatsApp. The team follows up to discuss availability; a request does not confirm an appointment."
@@ -14,27 +16,24 @@ const shared = [
 ];
 
 /**
- * Native details/summary keeps this accordion working without JavaScript. The
- * first question is written per service; the rest are shared practice answers.
+ * The questions this section shows, in order. The service page turns this same
+ * list into FAQPage structured data, so the markup cannot drift from the
+ * answers a visitor can actually read.
  */
-export function ServiceFaq({
-  items,
-  formats
-}: {
-  items: { q: string; a: string }[];
-  formats: string[];
-}) {
+export function serviceFaqEntries(items: FaqEntry[], formats: string[]): FaqEntry[] {
   const formatAnswer =
     formats.length === 1
       ? `This pathway is offered in the following format: ${formats[0]}.`
       : `This pathway is offered in the following formats: ${formats.join("; ")}.`;
 
-  const all = [
-    ...items,
-    { q: "Is it in person or online?", a: formatAnswer },
-    ...shared
-  ];
+  return [...items, { q: "Is it in person or online?", a: formatAnswer }, ...shared];
+}
 
+/**
+ * Native details/summary keeps this accordion working without JavaScript. The
+ * first question is written per service; the rest are shared practice answers.
+ */
+export function ServiceFaq({ items, formats }: { items: FaqEntry[]; formats: string[] }) {
   return (
     <section className="service-faq section-pad" aria-labelledby="service-faq-title">
       <div className="service-faq-head">
@@ -44,7 +43,7 @@ export function ServiceFaq({
         </h2>
       </div>
       <div className="service-faq-list">
-        {all.map((item) => (
+        {serviceFaqEntries(items, formats).map((item) => (
           <details className="service-faq-item" key={item.q}>
             <summary>{item.q}</summary>
             <p>{item.a}</p>
