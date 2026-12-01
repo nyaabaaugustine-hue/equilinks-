@@ -31,6 +31,9 @@
   --gold: #c8784e;
   --gold-ink: #9a5330;
 
+  /* Dark pink, used for arched image outlines */
+  --pink: #c2185b;
+
   /* Brand burgundy, for the practice name in copy: deep enough to stay legible
      where it sits inside a paragraph, and reserved for the name alone. */
   --brand-burgundy: #7b1f38;
@@ -2334,6 +2337,7 @@ button.text-link {
   position: relative;
   min-height: clamp(260px, 30vw, 400px);
   border-radius: var(--arch);
+  border: 2px solid var(--pink);
   overflow: hidden;
   background: var(--sand);
   box-shadow: var(--shadow-md);
@@ -2554,6 +2558,7 @@ button.text-link {
   position: relative;
   min-height: clamp(280px, 34vw, 420px);
   border-radius: var(--arch);
+  border: 2px solid var(--pink);
   overflow: hidden;
   background: var(--sand);
   box-shadow: var(--shadow-md);
@@ -2908,6 +2913,7 @@ button.text-link {
   place-items: center;
   min-height: clamp(300px, 36vw, 480px);
   border-radius: var(--arch-tall);
+  border: 2px solid var(--pink);
   background: linear-gradient(150deg, var(--sage-light) 0%, #dde5ef 55%, #e9e5d9 100%);
   box-shadow: var(--shadow-md);
   overflow: hidden;
@@ -3161,16 +3167,33 @@ button.text-link {
   background: var(--paper);
 }
 
+.contact-switch button,
 .contact-switch a {
   display: inline-flex;
   align-items: center;
   min-height: 36px;
   padding: 6px 16px;
+  border: none;
   border-radius: var(--radius-pill);
   font-size: 13px;
   color: var(--forest);
+  background: transparent;
+  cursor: pointer;
+  transition: background var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out);
 }
 
+.contact-switch button:hover,
+.contact-switch a:hover {
+  background: var(--sand-cool);
+}
+
+.contact-switch button[aria-current="page"],
+.contact-switch a[aria-current="page"] {
+  background: var(--forest);
+  color: #fff;
+}
+
+.contact-switch button[aria-pressed="true"],
 .contact-switch a[aria-current="page"] {
   background: var(--forest);
   color: #fff;
@@ -3980,7 +4003,8 @@ body:has(.contact-layout) .whatsapp-float {
     width: 100%;
   }
 
-  .contact-switch a {
+  .contact-switch a,
+  .contact-switch button {
     flex: 1;
     justify-content: center;
   }
@@ -4205,6 +4229,7 @@ body:has(.contact-layout) .whatsapp-float {
   .related-card,
   .jump-list a,
   .contact-switch a,
+  .contact-switch button,
   .consent input {
     border: 1px solid ButtonText;
   }
@@ -4302,5 +4327,14 @@ body:has(.contact-layout) .whatsapp-float {
     border: 1px solid #000;
     background: #fff;
     color: #000;
+  }
+}
+
+/* Smooth animated transition for the individual/organisation toggle on /contact */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: var(--dur-2);
+    animation-timing-function: var(--ease-out);
   }
 }
