@@ -1,11 +1,14 @@
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 import { ArrowUp, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { ConversationButton } from "@/components/ConversationButton";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { CrisisNotice } from "@/components/CrisisNotice";
 import { fullAddress, site, telHref } from "@/content/site";
 import { legalLinks } from "@/content/navigation";
 
-export function Footer() {
+export async function Footer() {
+  const t = await getTranslations("Navigation");
   return (
     <footer className="footer">
       <div className="footer-invite">
@@ -36,6 +39,7 @@ export function Footer() {
         <nav aria-label="Footer">
           <h4>Explore</h4>
           <ul className="footer-links">
+            <li><LanguageSwitcher /></li>
             <li><Link href="/about">About Equilinks</Link></li>
             <li><Link href="/services">Our Services</Link></li>
             <li><Link href="/corporate-eap">Corporate EAP</Link></li>
@@ -79,9 +83,9 @@ export function Footer() {
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} {site.name}. All rights reserved.</span>
         <div>
-          {legalLinks.map((link) => (
-            <Link key={link.href} href={link.href}>{link.label}</Link>
-          ))}
+                      {legalLinks.map((link) => (
+              <Link key={link.href} href={link.href}>{t(link.label)}</Link>
+            ))}
           <a href="#main-content" className="footer-top-link">
             Back to top <ArrowUp size={13} aria-hidden="true" />
           </a>

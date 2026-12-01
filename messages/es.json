@@ -1,0 +1,19 @@
+{
+  "Navigation": {
+    "home": "Inicio",
+    "about": "Acerca de",
+    "services": "Servicios",
+    "corporate": "EAP empresarial",
+    "faq": "Preguntas y respuestas",
+    "contact": "Contacto",
+    "news": "Noticias e historias",
+    "accessibility": "Accesibilidad",
+    "privacy": "Privacidad",
+    "terms": "Términos",
+    "practice": "El centro",
+    "getInTouch": "Contacto"
+  },
+  "LanguageSwitcher": {
+    "label": "Idioma"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "Navigation": {
+    "home": "الرئيسية",
+    "about": "من نحن",
+    "services": "الخدمات",
+    "corporate": "EAP للشركات",
+    "faq": "الأسئلة والأجوبة",
+    "contact": "اتصل بنا",
+    "news": "أخبار وقصص",
+    "accessibility": "إمكانية الوصول",
+    "privacy": "الخصوصية",
+    "terms": "الشروط",
+    "practice": "المركز",
+    "getInTouch": "تواصل معنا"
+  },
+  "LanguageSwitcher": {
+    "label": "اللغة"
+  }
+}

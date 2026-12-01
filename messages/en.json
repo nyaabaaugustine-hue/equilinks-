@@ -1,0 +1,19 @@
+{
+  "Navigation": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "corporate": "Corporate EAP",
+    "faq": "Questions & answers",
+    "contact": "Contact",
+    "news": "News & stories",
+    "accessibility": "Accessibility",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "practice": "The practice",
+    "getInTouch": "Get in touch"
+  },
+  "LanguageSwitcher": {
+    "label": "Language"
+  }
+}
