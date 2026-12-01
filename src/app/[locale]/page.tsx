@@ -5,7 +5,6 @@ import { ArrowRight, ArrowUpRight, Brain, HeartHandshake, MapPin, Users } from "
 import { ConcernRibbon } from "@/components/ConcernRibbon";
 import { CrisisNotice } from "@/components/CrisisNotice";
 import { CtaBand } from "@/components/CtaBand";
-import { HeroVideo } from "@/components/HeroVideo";
 import { LocationMap } from "@/components/LocationMap";
 import { PathwayTheatre } from "@/components/PathwayTheatre";
 import { NextSteps } from "@/components/NextSteps";
@@ -33,7 +32,9 @@ export default function HomePage() {
   return (
     <>
       <section className="hero-v2">
-        <HeroVideo />
+        <div className="hero-v2-backdrop" aria-hidden="true">
+          <Image src="/images/therapy-poster.jpg" alt="" fill priority sizes="100vw" />
+        </div>
         <div className="hero-v2-scrim" aria-hidden="true" />
         <div className="hero-v2-glow" aria-hidden="true" />
         <div className="hero-v2-grid">
