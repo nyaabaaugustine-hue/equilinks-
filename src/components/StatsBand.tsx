@@ -35,7 +35,13 @@ export function StatsBand() {
               <dt className="stat-note">{fact.note}</dt>
               {fact.logo ? (
                 <dd className="stat-value stat-value--logo">
-                  <Image src={fact.logo} alt="" width={308} height={111} sizes="176px" />
+                  <Image
+                    src={fact.logo}
+                    alt=""
+                    width={308}
+                    height={111}
+                    sizes="(max-width: 560px) 256px, 176px"
+                  />
                 </dd>
               ) : (
                 <dd className="stat-value">{fact.value}</dd>
