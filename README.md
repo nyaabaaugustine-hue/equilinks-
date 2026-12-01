@@ -115,7 +115,7 @@ src/
   app/
     about/ accessibility/ admin/ api/ book/ contact/ corporate-eap/
     faq/ privacy/ resources/ services/ terms/
-    error.tsx  globals.css  icon.svg  layout.tsx  manifest.ts
+    error.tsx  globals.css  icon.png  layout.tsx  manifest.ts
     not-found.tsx  page.tsx  robots.ts  sitemap.ts
   components/
     BookingForm.tsx  Breadcrumbs.tsx  ContactForm.tsx  ConversationButton.tsx
