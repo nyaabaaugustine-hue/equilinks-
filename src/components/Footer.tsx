@@ -62,7 +62,7 @@ export function Footer() {
             </li>
             <li>
               <Clock size={15} aria-hidden="true" />
-              <span>{site.hoursSummary}</span>
+              <span>Monday–Friday 9 AM–5 PM</span>
             </li>
           </ul>
         </div>
