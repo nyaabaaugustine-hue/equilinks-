@@ -2355,18 +2355,19 @@
     border-left: 0;
   }
 
+  /* One fact per row on phones: half-width columns are too narrow for the
+     council's wordmark to read, and a full-width row gives the plate room. */
   .stats-grid {
-    gap: 18px;
+    grid-template-columns: 1fr;
+    gap: 22px;
   }
 
   .stat-value {
     font-size: 2.4rem;
   }
 
-  /* Half-width columns leave room for a bigger mark, so grow the plate past
-     the numeral's line box. */
   .stat-value--logo {
-    height: 3.2rem;
+    height: 5.6rem;
   }
 
   .cta-band-actions .button,
