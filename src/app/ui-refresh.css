@@ -218,7 +218,7 @@
   pointer-events: none;
 }
 
-/* Poster still plus, on wide screens, the clip. Both fill the band. */
+/* Static poster backdrop; no video. */
 .hero-v2-backdrop {
   position: absolute;
   inset: 0;
@@ -227,29 +227,12 @@
   pointer-events: none;
 }
 
-.hero-v2-backdrop img,
-.hero-v2-backdrop video {
+.hero-v2-backdrop img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-/* The still carries the band until the clip has a frame to show. */
-.hero-v2-backdrop video {
-  opacity: 0;
-  transition: opacity 400ms linear;
-}
-
-.hero-v2-backdrop video[data-ready="true"] {
-  opacity: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-v2-backdrop video {
-    transition: none;
-  }
 }
 
 .hero-v2-scrim {
