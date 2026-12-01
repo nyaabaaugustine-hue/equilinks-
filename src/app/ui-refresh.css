@@ -11,7 +11,6 @@
   --forest-ink: #14243a;
   --forest-mid: #2d4a63;
   --gold-bright: #e8a37c;
-  --paper-warm: #f9f6ef;
   --hero-ink: #f2efe4;
   --hero-muted: rgba(242, 239, 228, 0.72);
   --hero-line: rgba(242, 239, 228, 0.16);
@@ -646,7 +645,7 @@
   padding: 8px 14px;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
-  background: var(--paper-warm);
+  background: var(--ivory);
   font-size: 12.5px;
   line-height: 1.4;
   color: var(--ink-soft);
@@ -888,6 +887,8 @@
 }
 
 .stat {
+  display: flex;
+  flex-direction: column;
   border-top: 1px solid var(--hero-line);
   padding-top: 20px;
 }
@@ -909,8 +910,30 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* The council's mark stands in for its initials. The file has its own white
+   ground, so the plate is the file itself; the fixed height keeps it on the
+   numerals' line. On phones the plate grows so the wordmark stays readable
+   (see the small-screen block below). */
+.stat-value--logo {
+  height: 0.92em;
+  line-height: 0;
+}
+
+.stat-value--logo img {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  /* Only bites in a column narrower than the mark's ratio, where it keeps the
+     wordmark from being squashed. */
+  object-fit: contain;
+  background: var(--paper);
+  border-radius: 4px;
+}
+
 .stat-label {
-  margin: 0;
+  /* Pinned to the foot of the row so a wrapped note or a taller mark cannot
+     push one label out of line with the others. */
+  margin: auto 0 0;
   font-size: 13px;
   color: var(--hero-muted);
 }
@@ -1448,6 +1471,49 @@
   margin: 0 auto;
 }
 
+/* An illustration with its own white ground is mounted as a print in the right
+   margin of the band, rather than cropped and wiped by the photo scrim. */
+.cta-band--art .cta-band-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(200px, 23vw, 296px);
+  align-items: center;
+  gap: clamp(28px, 5vw, 64px);
+}
+
+.cta-band-art {
+  position: relative;
+  margin: 0;
+  padding: clamp(9px, 1.2vw, 13px);
+  background: var(--paper);
+  border-radius: 3px;
+  box-shadow:
+    0 34px 64px -28px rgba(4, 12, 22, 0.9),
+    0 3px 10px rgba(4, 12, 22, 0.3);
+  transform: rotate(-2deg);
+}
+
+.cta-band-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(200, 120, 78, 0.45);
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .cta-band--art .cta-band-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+  }
+
+  .cta-band-art {
+    width: min(100%, 236px);
+    justify-self: start;
+    transform: none;
+  }
+}
+
 .cta-band h2 {
   max-width: 19ch;
   margin: 20px 0 18px;
@@ -1604,7 +1670,7 @@
    ========================================================================== */
 
 .home-assurance {
-  background: var(--paper-warm);
+  background: var(--ivory);
 }
 
 .home-assurance-grid {
@@ -2295,6 +2361,12 @@
 
   .stat-value {
     font-size: 2.4rem;
+  }
+
+  /* Half-width columns leave room for a bigger mark, so grow the plate past
+     the numeral's line box. */
+  .stat-value--logo {
+    height: 3.2rem;
   }
 
   .cta-band-actions .button,

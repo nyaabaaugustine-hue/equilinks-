@@ -8,12 +8,14 @@
    ========================================================================== */
 
 :root {
-  /* Surfaces */
-  --ivory: #f7f4ec;
-  --paper: #fbfaf6;
-  --sand: #e9e5d9;
-  --sand-warm: #f1eee5;
-  --sand-cool: #e9eff6;
+  /* Surfaces — a clean white page, with the faintest warm tier beneath it for
+     bands, cards and print-like framing. White is the page itself; the tint is
+     only there so a panel reads as paper laid on it, not as a grey box. */
+  --ivory: #fcfcfa;
+  --paper: #ffffff;
+  --sand: #eceae3;
+  --sand-warm: #f7f6f2;
+  --sand-cool: #eef2f7;
 
   /* Brand palette, sampled from the Equilinks logo: steel blue #3870a0
      (primary), violet-blue #6870a8 (secondary) and coral #d88860 (accent).
@@ -41,8 +43,8 @@
   --muted: #5d5d53;
 
   /* Lines */
-  --line: #e4e0d5;
-  --line-strong: #d8d4c6;
+  --line: #e6e3dc;
+  --line-strong: #d3d0c8;
   --outline: #7d8fa2;
 
   /* Feedback */
@@ -122,9 +124,10 @@
   --z-dialog: 300;
 
   /* Panels */
-  --grad-sage: linear-gradient(135deg, #edf2f7 0%, #f7f4ec 100%);
-  --grad-panel: linear-gradient(135deg, #edf2f7 0%, #f9f6ee 100%);
-  --grad-warm: linear-gradient(135deg, #f3f0e7 0%, #faf9f4 100%);
+  /* Panel washes are built from the surface tiers above, so each tint is
+     defined once. */
+  --grad-panel: linear-gradient(135deg, var(--sand-cool) 0%, var(--ivory) 100%);
+  --grad-warm: linear-gradient(135deg, var(--sand-warm) 0%, var(--ivory) 100%);
   --scrim-top: linear-gradient(180deg, rgba(13, 24, 36, 0.42) 0%, rgba(13, 24, 36, 0) 46%);
   --scrim-bottom: linear-gradient(0deg, rgba(13, 24, 36, 0.38) 0%, rgba(13, 24, 36, 0) 52%);
 
@@ -280,6 +283,20 @@ h1,
 h2 {
   font-family: var(--font-display-stack);
   letter-spacing: var(--display-tracking);
+  /* The variable serif carries more authority at 600 than the browser default
+     700, which closes up its counters at large sizes. */
+  font-weight: 600;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 h1 {
@@ -1316,6 +1333,48 @@ button.text-link {
   max-width: 52ch;
 }
 
+/* The editorial note leaves a quiet column on the right of its panel. The
+   illustration sits in it on a white mount, so the artwork's pale blues read
+   against the tinted panel instead of dissolving into it. */
+.resource-aside {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2vw, 22px);
+}
+
+.resource-figure {
+  position: relative;
+  width: min(100%, 340px);
+  margin: 0;
+  padding: clamp(10px, 1.6vw, 18px);
+  background: var(--paper);
+  border-radius: var(--radius-lg);
+}
+
+.resource-figure::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--line);
+  pointer-events: none;
+}
+
+/* Both mounted prints follow the plate's width; each context adds its own
+   edge treatment (hairline on the tinted panel, shadow and tilt on the band). */
+.resource-figure img,
+.cta-band-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.resource-aside .button {
+  width: min(100%, 340px);
+}
+
 .resource-kicker {
   font-size: 11px;
   text-transform: uppercase;
@@ -1443,7 +1502,7 @@ button.text-link {
   position: relative;
   padding: 10px;
   border-radius: calc(var(--radius-lg) + 6px);
-  background: linear-gradient(160deg, #ffffff 0%, var(--paper) 48%, #f2eee2 100%);
+  background: linear-gradient(160deg, #ffffff 0%, var(--paper) 48%, #f3f1ec 100%);
   border: 1px solid rgba(200, 120, 78, 0.28);
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.85),
@@ -1628,7 +1687,7 @@ button.text-link {
   padding: clamp(26px, 4vw, 48px);
   border: 1px solid rgba(43, 74, 102, 0.12);
   border-radius: var(--radius-lg);
-  background: var(--grad-sage);
+  background: var(--grad-panel);
   box-shadow: var(--shadow-sm);
 }
 
@@ -1689,11 +1748,11 @@ button.text-link {
   z-index: 0;
   background: radial-gradient(
     118% 108% at 100% 100%,
-    rgba(247, 244, 236, 0) 0%,
-    rgba(247, 244, 236, 0.3) 36%,
-    rgba(247, 244, 236, 0.86) 64%,
-    rgba(247, 244, 236, 0.97) 84%,
-    #f7f4ec 100%
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.3) 36%,
+    rgba(255, 255, 255, 0.86) 64%,
+    rgba(255, 255, 255, 0.97) 84%,
+    #ffffff 100%
   );
   pointer-events: none;
 }
@@ -1866,7 +1925,7 @@ button.text-link {
   width: 100%;
   padding: 12px 13px;
   border: 1px solid var(--line-strong);
-  background: #fffefa;
+  background: var(--paper);
   border-radius: var(--radius-xs);
   outline: none;
   font-size: 14px;
@@ -1993,7 +2052,7 @@ button.text-link {
   margin: 0;
   border: 1px solid var(--outline);
   border-radius: 4px;
-  background: #fffefa;
+  background: var(--paper);
   cursor: pointer;
   position: relative;
 }
@@ -3760,6 +3819,10 @@ body:has(.contact-layout) .whatsapp-float {
 
   .resource-single {
     grid-template-columns: 1fr;
+  }
+
+  .resource-figure {
+    width: min(100%, 280px);
   }
 }
 
