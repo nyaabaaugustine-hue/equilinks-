@@ -2,17 +2,12 @@ import { routing } from "@/i18n/routing";
 
 export function localeAlternates(path: string, locale: string) {
   const normalized = path === "/" ? "" : path;
-  const languages: Record<string, string> = {};
-
-  for (const item of routing.locales) {
-    const prefix = `/${item}`;
-    languages[item] = `${prefix}${normalized || ""}` || `/${item}`;
-  }
-
-  const canonical = `/${locale}${normalized || ""}` || `/${locale}`;
+  const languages = Object.fromEntries(
+    routing.locales.map((item) => [item, `/${item}${normalized}`])
+  );
 
   return {
-    canonical,
+    canonical: `/${locale}${normalized}`,
     languages
   };
 }
