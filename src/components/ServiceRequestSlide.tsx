@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CheckCircle2, X } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { validateEnquiry, type FieldErrors } from "@/lib/validation";
 import { site, telHref } from "@/content/site";
 import {
@@ -26,6 +27,17 @@ const FIELD_LABELS: Record<string, string> = {
 /** Once the panel is closed it stays closed on this device — no repeat pop-ups. */
 const DISMISSED_KEY = "equilinks:request-slide-dismissed";
 
+/** Pages where the visitor is already in a conversion flow; do not interrupt. */
+const SUPPRESSED_PREFIXES = ["/book", "/contact", "/privacy", "/terms", "/admin"];
+
+/** Enough scrolling to show intent, and enough time to have read something. */
+const TRIGGER_DEPTH = 0.45;
+const MIN_DWELL_MS = 6000;
+
+/** A second page in the same session is intent enough for a shorter wait. */
+const PAGE_VIEWS_KEY = "equilinks:pages-viewed";
+const RETURNING_DWELL_MS = 5000;
+
 function readDismissed(): boolean {
   try {
     return window.localStorage.getItem(DISMISSED_KEY) === "1";
@@ -42,6 +54,25 @@ function rememberDismissed() {
   }
 }
 
+/** Records this page for the session and reports whether another was read first. */
+function hasReadAnotherPage(pathname: string): boolean {
+  try {
+    const raw = window.sessionStorage.getItem(PAGE_VIEWS_KEY);
+    const stored: unknown = raw ? JSON.parse(raw) : [];
+    const paths = Array.isArray(stored)
+      ? stored.filter((item): item is string => typeof item === "string")
+      : [];
+    const viewed = new Set<string>(paths);
+
+    viewed.add(pathname);
+    window.sessionStorage.setItem(PAGE_VIEWS_KEY, JSON.stringify(Array.from(viewed).slice(-20)));
+
+    return viewed.size >= 2;
+  } catch {
+    return false;
+  }
+}
+
 export function ServiceRequestSlide() {
   const [mounted, setMounted] = useState(false);
   const [dismissed, setDismissed] = useState(false);
@@ -51,7 +82,9 @@ export function ServiceRequestSlide() {
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState(false);
   const [formVersion, setFormVersion] = useState(0);
+  const [secondPage, setSecondPage] = useState(false);
 
+  const pathname = usePathname();
   const formRef = useRef<HTMLFormElement>(null);
 
   /** Closing is final: the flag is written before the panel animates away. */
@@ -66,11 +99,41 @@ export function ServiceRequestSlide() {
     setMounted(true);
   }, []);
 
+  // Counted per route, not per tab: the panel lives in the layout and survives
+  // client-side navigation, so this runs again on every page change.
+  useEffect(() => {
+    if (!mounted || !pathname) return;
+    setSecondPage(hasReadAnotherPage(pathname));
+  }, [mounted, pathname]);
+
+  // Open on intent, not on a stopwatch. A timer fired at five seconds, before
+  // anyone had read a word — on a page about mental health that reads as a
+  // sales pop-up. A first visit gets nothing until it has scrolled into the
+  // page; a visitor who has already read another page in this session has shown
+  // intent, and is offered the panel after a pause instead.
   useEffect(() => {
     if (!mounted || dismissed || open) return;
-    const timer = window.setTimeout(() => setOpen(true), 5000);
-    return () => window.clearTimeout(timer);
-  }, [mounted, dismissed, open]);
+    if (pathname && SUPPRESSED_PREFIXES.some((prefix) => pathname.startsWith(prefix))) return;
+
+    if (secondPage) {
+      const timer = window.setTimeout(() => setOpen(true), RETURNING_DWELL_MS);
+      return () => window.clearTimeout(timer);
+    }
+
+    const startedAt = Date.now();
+
+    const onScroll = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollable <= 0) return;
+      const depth = window.scrollY / scrollable;
+      if (depth < TRIGGER_DEPTH) return;
+      if (Date.now() - startedAt < MIN_DWELL_MS) return;
+      setOpen(true);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [mounted, dismissed, open, pathname, secondPage]);
 
   useEffect(() => {
     if (!open) return;
@@ -198,12 +261,18 @@ export function ServiceRequestSlide() {
         aria-hidden={!open}
       />
 
+      {/*
+        The panel slides off-screen instead of unmounting, so without `inert`
+        its fields stay in the tab order and the accessibility tree while it is
+        closed. `inert` removes both without touching the animation.
+      */}
       <aside
         className={`sr-panel${open ? " is-open" : ""}`}
         role="dialog"
-        aria-modal="true"
+        aria-modal={open ? true : undefined}
         aria-labelledby="sr-title"
         aria-hidden={!open}
+        inert={!open}
       >
         <header className="sr-head">
           <Image

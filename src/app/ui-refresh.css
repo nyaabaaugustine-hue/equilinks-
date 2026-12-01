@@ -3327,12 +3327,26 @@
   box-shadow: 0 28px 70px rgba(8, 14, 22, 0.24), 0 6px 20px rgba(8, 14, 22, 0.1);
   overflow: hidden;
   transform: translate(120%, -50%);
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  /* Sliding off-screen is not hiding. `visibility: hidden` takes the closed
+     panel out of the accessibility tree and out of the tab order; the `inert`
+     attribute on the element does the same job by a second route. Keep both:
+     either one alone can be undone by a later style change. */
+  visibility: hidden;
+  /* On close, visibility flips only after the slide-out has finished; on open
+     it flips immediately. A delayed 0s transition is deterministic, where
+     interpolating `visibility` is not. */
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.55s;
   will-change: transform;
 }
 
 .sr-panel.is-open {
   transform: translate(0, -50%);
+  visibility: visible;
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
 }
 
 .sr-head {

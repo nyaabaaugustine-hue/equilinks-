@@ -54,9 +54,12 @@ forms validate on the client with the shared schema in `src/lib/validation.ts` a
 check origin, content type and body size, apply a simple in-memory rate limit, use a honeypot field, and return a
 reference number.
 
-**Nothing is persisted and no email is sent yet.** `src/app/api/appointments/route.ts` and
-`src/app/api/enquiries/route.ts` both stop short of storage on purpose. Do not advertise the site as a booking system
-until a database, notification email and staff workflow exist.
+**Submissions are stored on the host that receives them, and emailed when a provider is configured.** Both routes
+append the validated record to `.data/requests.jsonl` (writable hosts only) and, when `RESEND_API_KEY` and the matching
+recipient variable are set, send a staff notification through `src/lib/notify.ts`. If neither the store nor the email
+succeeds the request returns 503 and asks the visitor to call the practice, rather than confirming something that was
+never delivered. Still do not advertise the site as a booking system: availability, confirmation and a staff workflow
+remain out of scope.
 
 ## Shared configuration
 
@@ -76,7 +79,8 @@ Copy `.env.example` to `.env.local` when configuring integrations. Do not commit
 | Variable | Used for |
 | --- | --- |
 | `DATABASE_URL` | Future persistence (not used yet) |
-| `RESEND_API_KEY`, `BOOKING_NOTIFICATION_EMAIL`, `ENQUIRY_NOTIFICATION_EMAIL` | Future form notifications |
+| `RESEND_API_KEY`, `BOOKING_NOTIFICATION_EMAIL`, `ENQUIRY_NOTIFICATION_EMAIL` | Staff notification for each request |
+| `NOTIFICATION_FROM_EMAIL` | Verified sender for those notifications |
 | `ENABLE_ADMIN_PREVIEW=true` | Reveals `/admin` in a production build |
 | `WHATSAPP_PHONE` | WhatsApp floating button target; falls back to the client-confirmed number in `src/content/site.ts` when unset |
 | `NEXT_PUBLIC_SITE_URL` | Canonical site URL |
@@ -130,5 +134,6 @@ docs/
 - The WhatsApp button uses the client-supplied number `+233 54 198 8383`; no other WhatsApp details are assumed.
 - Social profile URLs, legal text and Blog articles were not supplied and are not published as fact.
 - The admin route is a visual placeholder, not an application.
-- Forms are only available in the conversation modal; submissions are validated and acknowledged but not stored or emailed.
+- Forms are only available in the conversation modal. Submissions are stored in a local JSONL file on writable hosts
+  and emailed when `RESEND_API_KEY` is configured; on an ephemeral host with no email configured they return 503.
 - The privacy and terms pages are interim summaries pending legal review.

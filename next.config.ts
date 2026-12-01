@@ -16,11 +16,19 @@ const contentSecurityPolicy = [
   "base-uri 'self'",
   "frame-ancestors 'self'",
   "object-src 'none'",
+  // Reports reach /api/csp-report, so a blocked asset is visible in the server
+  // log instead of failing silently in the browser.
+  "report-to csp",
+  "report-uri /api/csp-report",
   ...(isDev ? [] : ["upgrade-insecure-requests"])
 ].join("; ");
 
 const securityHeaders = [
   { key: "Content-Security-Policy", value: contentSecurityPolicy },
+  { key: "Reporting-Endpoints", value: 'csp="/api/csp-report"' },
+  // Two years. includeSubDomains and preload are separate commitments for the
+  // other hosts on this domain, so they are deliberately left out.
+  { key: "Strict-Transport-Security", value: "max-age=63072000" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },

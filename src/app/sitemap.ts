@@ -22,10 +22,11 @@ const routes: { path: string; priority: number; changeFrequency: "monthly" | "ye
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
+  // No `lastModified`: it used to stamp every URL with the current time on each
+  // request, which teaches crawlers to distrust the field. Add a real date for a
+  // route when one exists.
   return routes.map((route) => ({
     url: `${site.url}${route.path}`,
-    lastModified,
     changeFrequency: route.changeFrequency,
     priority: route.priority
   }));

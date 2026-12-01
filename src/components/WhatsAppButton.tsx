@@ -1,18 +1,11 @@
 import { site } from "@/content/site";
-
-const configuredNumber = process.env.WHATSAPP_PHONE?.trim() || site.whatsapp;
-const digits = configuredNumber.replace(/\D/g, "");
-const whatsappNumber = digits.startsWith("00") ? digits.slice(2) : digits;
-const message = encodeURIComponent(
-  `Hello ${site.name}, I'd like to start a conversation.`
-);
-const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${message}`;
+import { whatsappHref } from "@/lib/whatsapp";
 
 export function WhatsAppButton() {
   return (
     <a
       className="whatsapp-float"
-      href={whatsappUrl}
+      href={whatsappHref()}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Chat with ${site.name} on WhatsApp`}

@@ -20,9 +20,12 @@ const CLIP_SRC =
  * connections keep the look without the clip's bytes. The video is only mounted
  * on wider screens, for visitors who have not asked for reduced motion and are
  * not on a save-data or 2G connection — the hero reads the same either way.
+ * It is also mounted only after the page has loaded, so its download never
+ * competes with the poster and fonts that decide how fast the page feels.
  */
 export function HeroVideo() {
   const [playClip, setPlayClip] = useState(false);
+  const [afterLoad, setAfterLoad] = useState(false);
 
   useEffect(() => {
     const wide = window.matchMedia("(min-width: 900px)");
@@ -48,12 +51,23 @@ export function HeroVideo() {
     };
   }, []);
 
+  useEffect(() => {
+    // Hydration can land after `load` on a cached page, so check once first.
+    if (document.readyState === "complete") {
+      setAfterLoad(true);
+      return;
+    }
+    const onLoad = () => setAfterLoad(true);
+    window.addEventListener("load", onLoad, { once: true });
+    return () => window.removeEventListener("load", onLoad);
+  }, []);
+
   return (
     <div className="hero-v2-backdrop" aria-hidden="true">
       {/* The backdrop is full-bleed at every width, so the hint is the viewport. */}
       <Image src="/images/therapy-poster.jpg" alt="" fill priority sizes="100vw" />
       {/* The clip fades in once a frame is decoded, so the still shows instead of a black box. */}
-      {playClip ? (
+      {playClip && afterLoad ? (
         <video
           autoPlay
           muted
