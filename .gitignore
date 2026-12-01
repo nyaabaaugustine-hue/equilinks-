@@ -3,7 +3,12 @@ node_modules
 out
 .env
 .env.local
+.env.*.local
 .vercel
+# Source maps must never be shipped or committed
+*.map
+# Keep the tracked template
+!.env.example
 *.log
 .DS_Store
 
