@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { readRecords } from "@/lib/enquiry-store";
@@ -35,6 +36,9 @@ function labelFor(record: { kind: string; fields: Record<string, unknown> }): st
 }
 
 export default async function AdminPreview() {
+  if (process.env.NODE_ENV === "production" && process.env.ENABLE_ADMIN_PREVIEW !== "true") {
+    notFound();
+  }
   const records = await readRecords(40);
   const appointments = records.filter((record) => record.kind === "appointment");
   const enquiries = records.filter((record) => record.kind === "enquiry");
