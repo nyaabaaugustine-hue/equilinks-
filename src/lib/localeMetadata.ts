@@ -5,12 +5,11 @@ export function localeAlternates(path: string, locale: string) {
   const languages: Record<string, string> = {};
 
   for (const item of routing.locales) {
-    const prefix = item === routing.defaultLocale ? "" : `/${item}`;
-    languages[item] = `${prefix}${normalized || "/"}`;
+    const prefix = `/${item}`;
+    languages[item] = `${prefix}${normalized || ""}` || `/${item}`;
   }
 
-  const canonical =
-    locale === routing.defaultLocale ? normalized || "/" : `/${locale}${normalized || ""}` || "/";
+  const canonical = `/${locale}${normalized || ""}` || `/${locale}`;
 
   return {
     canonical,
