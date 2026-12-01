@@ -39,6 +39,18 @@ export const stories: Story[] = [
     image: "/images/news-story-5.jpg",
     title: "Practice in pictures",
     text: "Snapshots from the Equilinks environment and team."
+  },
+  {
+    id: "community-moments-2",
+    image: "/images/news-story-6.jpg",
+    title: "Moments from the practice",
+    text: "Everyday scenes from around the Equilinks environment."
+  },
+  {
+    id: "community-moments-3",
+    image: "/images/news-story-7.jpg",
+    title: "A welcoming space",
+    text: "The practice environment where conversations take place."
   }
 ];
 
