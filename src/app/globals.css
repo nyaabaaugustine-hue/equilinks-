@@ -4338,3 +4338,83 @@ body:has(.contact-layout) .whatsapp-float {
     animation-timing-function: var(--ease-out);
   }
 }
+
+/* ==========================================================================
+   News and stories
+   ========================================================================== */
+
+.news-stories {
+  background: var(--paper);
+}
+
+.news-stories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 28px 24px;
+  margin-top: 32px;
+}
+
+.news-card {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.news-card-media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--sand-cool);
+  box-shadow: var(--shadow-sm);
+}
+
+.news-card-media img {
+  object-fit: cover;
+  transition: transform var(--dur-3) var(--ease-out);
+}
+
+.news-card:hover .news-card-media img {
+  transform: scale(1.05);
+}
+
+.news-card-title {
+  font-family: var(--font-display-stack);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink);
+  margin: 4px 0 0;
+}
+
+.news-card-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.news-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--forest);
+  margin-top: 2px;
+  transition: gap var(--dur-2) var(--ease-out);
+}
+
+.news-card:hover .news-card-link {
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .news-stories-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .news-card-media {
+    aspect-ratio: 16 / 10;
+  }
+}

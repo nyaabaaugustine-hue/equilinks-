@@ -11,6 +11,7 @@ import { PathwayTheatre } from "@/components/PathwayTheatre";
 import { NextSteps } from "@/components/NextSteps";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { ServiceIndex } from "@/components/ServiceIndex";
+import { StoriesGrid } from "@/components/NewsStories";
 import { StatsBand } from "@/components/StatsBand";
 import { ConversationButton } from "@/components/ConversationButton";
 import { SectionTitle } from "@/components/SectionTitle";
@@ -252,9 +253,24 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="resources-section section-pad" id="resources">
+      <section className="news-stories section-pad" id="stories">
         <SectionTitle
           index="04"
+          eyebrow="News and stories"
+          title={<>Moments from <em>the practice.</em></>}
+          text="A look at our spaces, our work and the people we support."
+          action={
+            <Link href="/news-and-stories" className="link-arrow">
+              All stories <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+          }
+        />
+        <StoriesGrid />
+      </section>
+
+      <section className="resources-section section-pad" id="resources">
+        <SectionTitle
+          index="05"
           eyebrow="Ideas and understanding"
           title={<>A resource for your <em>wellbeing.</em></>}
           text="Accessible information about mental health, relationships and everyday wellbeing, reviewed by a qualified professional before it is published."
@@ -337,6 +353,7 @@ export default function HomePage() {
           <li><Link href="/services">All services <ArrowRight size={15} aria-hidden="true" /></Link></li>
           <li><Link href="/corporate-eap">Corporate EAP <ArrowRight size={15} aria-hidden="true" /></Link></li>
           <li><Link href="/faq">Questions &amp; answers <ArrowRight size={15} aria-hidden="true" /></Link></li>
+          <li><Link href="/news-and-stories">News &amp; stories <ArrowRight size={15} aria-hidden="true" /></Link></li>
           <li><Link href="/contact">Contact <ArrowRight size={15} aria-hidden="true" /></Link></li>
         </ul>
       </section>
