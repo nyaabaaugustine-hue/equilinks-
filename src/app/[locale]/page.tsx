@@ -98,9 +98,12 @@ export default function HomePage() {
             <video
               className="pathway-video-player"
               src="/videos/pathways-intro.mp4"
-              controls
+              autoPlay
+              muted
+              loop
               playsInline
-              preload="metadata"
+              controls
+              preload="auto"
             />
           </div>
           <div className="pathway-video-copy">
