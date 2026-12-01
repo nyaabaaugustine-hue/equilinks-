@@ -43,25 +43,29 @@ export const stories: Story[] = [
 ];
 
 export function StoriesGrid() {
+  const loop = [...stories, ...stories];
+
   return (
-    <div className="news-stories-grid">
-      {stories.map((story) => (
-        <article key={story.id} className="news-card">
-          <div className="news-card-media">
-            <Image
-              src={story.image}
-              alt={story.title}
-              fill
-              sizes="(max-width: 720px) 100vw, (max-width: 1120px) 50vw, 33vw"
-            />
-          </div>
-          <h3 className="news-card-title">{story.title}</h3>
-          <p className="news-card-text">{story.text}</p>
-          <Link href="/news-and-stories" className="news-card-link">
-            View story <ArrowRight size={14} aria-hidden="true" />
-          </Link>
-        </article>
-      ))}
+    <div className="news-marquee" aria-label="News and stories">
+      <div className="news-marquee-track">
+        {loop.map((story, index) => (
+          <article key={`${story.id}-${index}`} className="news-card">
+            <div className="news-card-media">
+              <Image
+                src={story.image}
+                alt={story.title}
+                fill
+                sizes="280px"
+              />
+            </div>
+            <h3 className="news-card-title">{story.title}</h3>
+            <p className="news-card-text">{story.text}</p>
+            <Link href="/news-and-stories" className="news-card-link">
+              View story <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+          </article>
+        ))}
+      </div>
     </div>
   );
 }
