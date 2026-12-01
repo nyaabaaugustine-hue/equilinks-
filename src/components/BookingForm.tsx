@@ -29,6 +29,17 @@ const FIELD_LABELS: Record<string, string> = {
 };
 
 const DRAFT_KEY = "equilinks.appointment.draft";
+const SUBMISSION_TIMEOUT_MS = 15_000;
+
+/** Stable across retries of one submission so the server can spot the duplicate. */
+function newSubmissionKey(): string {
+  try {
+    if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  } catch {
+    /* older or insecure contexts do not expose randomUUID */
+  }
+  return `k-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}
 
 // Date bounds are computed before first paint so the field is never unbounded.
 const now = new Date();
@@ -42,6 +53,7 @@ export function BookingForm({ defaultService }: { defaultService?: string } = {}
     defaultService && (bookingServices as readonly string[]).includes(defaultService) ? defaultService : "";
   const formRef = useRef<HTMLFormElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
+  const submissionKey = useRef<string>(newSubmissionKey());
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<Status>({ kind: "idle", message: "" });
   const [busy, setBusy] = useState(false);
@@ -141,11 +153,19 @@ export function BookingForm({ defaultService }: { defaultService?: string } = {}
     setErrors({});
     setStatus({ kind: "idle", message: "" });
 
+    // A stalled connection must not leave the button saying "Sending…" forever.
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), SUBMISSION_TIMEOUT_MS);
+
     try {
       const response = await fetch("/api/appointments", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
+        headers: {
+          "Content-Type": "application/json",
+          "Idempotency-Key": submissionKey.current
+        },
+        body: JSON.stringify(payload),
+        signal: controller.signal
       });
       const result = (await response.json().catch(() => ({}))) as {
         error?: string;
@@ -169,6 +189,7 @@ export function BookingForm({ defaultService }: { defaultService?: string } = {}
         message: "Your request has been received. The team will contact you to confirm availability.",
         reference: result.reference
       });
+      submissionKey.current = newSubmissionKey();
       form.reset();
       try {
         window.sessionStorage.removeItem(DRAFT_KEY);
@@ -179,12 +200,17 @@ export function BookingForm({ defaultService }: { defaultService?: string } = {}
       // Remounting clears counters and textarea heights along with the values.
       setFormVersion((version) => version + 1);
     } catch (error) {
+      const timedOut = error instanceof DOMException && error.name === "AbortError";
       setStatus({
         kind: "error",
-        message:
-          error instanceof Error ? error.message : "Something went wrong. Please try again or call the practice."
+        message: timedOut
+          ? `The request took too long to send. Please check your connection and try again, or call the practice on ${site.phones[0]}.`
+          : error instanceof Error
+            ? error.message
+            : "Something went wrong. Please try again or call the practice."
       });
     } finally {
+      window.clearTimeout(timeout);
       setBusy(false);
     }
   }

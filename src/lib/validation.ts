@@ -6,6 +6,13 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_PATTERN = /^\+?[0-9][0-9\s().-]{6,24}$/;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
+const APPOINTMENT_FORMATS = ["In-person", "Online", "Discuss with the team"] as const;
+const APPOINTMENT_TIMES = ["No preference", "Morning (9 AM – 12 PM)", "Afternoon (12 PM – 5 PM)"] as const;
+const CONTACT_METHODS = ["Phone call", "WhatsApp", "Email"] as const;
+
+/** The booking form offers 90 days ahead; the server enforces the same window. */
+export const BOOKING_WINDOW_DAYS = 90;
+
 export function text(value: unknown, max = 200): string {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
 }
@@ -16,6 +23,29 @@ export function isEmail(value: string): boolean {
 
 function isConsent(value: unknown): boolean {
   return value === "yes" || value === "on" || value === true || value === "true";
+}
+
+/** Keeps a preference inside the options the form actually offers. */
+function oneOf<T extends string>(value: string, allowed: readonly T[], fallback: T): T {
+  return (allowed as readonly string[]).includes(value) ? (value as T) : fallback;
+}
+
+/** A real calendar date in `YYYY-MM-DD`, not merely a string of that shape. */
+function isCalendarDate(value: string): boolean {
+  if (!DATE_PATTERN.test(value)) return false;
+  const parsed = new Date(`${value}T00:00:00.000Z`);
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+}
+
+/** Rejects an impossible date, a past date and anything past the booking window. */
+export function isWithinBookingWindow(value: string, now = new Date()): boolean {
+  if (!isCalendarDate(value)) return false;
+
+  const today = now.toISOString().slice(0, 10);
+  const latest = new Date(now);
+  latest.setUTCDate(latest.getUTCDate() + BOOKING_WINDOW_DAYS);
+
+  return value >= today && value <= latest.toISOString().slice(0, 10);
 }
 
 export type AppointmentInput = {
@@ -42,10 +72,12 @@ export function validateAppointment(input: Record<string, unknown>): {
   const email = text(input.email, 254).toLowerCase();
   const phone = text(input.phone, 32);
   const service = text(input.service, 80);
-  const format = text(input.format, 40) || "Discuss with the team";
+  // The three preference fields are pinned to the options the form offers; an
+  // unrecognised value becomes the neutral default instead of being stored.
+  const format = oneOf(text(input.format, 40), APPOINTMENT_FORMATS, "Discuss with the team");
   const preferredDate = text(input.preferredDate, 10);
-  const preferredTime = text(input.preferredTime, 40);
-  const contactMethod = text(input.contactMethod, 40);
+  const preferredTime = oneOf(text(input.preferredTime, 40), APPOINTMENT_TIMES, "No preference");
+  const contactMethod = oneOf(text(input.contactMethod, 40), CONTACT_METHODS, "Phone call");
   const message = text(input.message, 1000);
   const consent = isConsent(input.consent);
 
@@ -53,7 +85,9 @@ export function validateAppointment(input: Record<string, unknown>): {
   if (!isEmail(email)) errors.email = "Please enter a valid email address.";
   if (!PHONE_PATTERN.test(phone)) errors.phone = "Please enter a phone number we can reach you on.";
   if (!(bookingServices as readonly string[]).includes(service)) errors.service = "Please choose a service.";
-  if (!DATE_PATTERN.test(preferredDate)) errors.preferredDate = "Please choose a preferred date.";
+  if (!isWithinBookingWindow(preferredDate)) {
+    errors.preferredDate = `Please choose a date within the next ${BOOKING_WINDOW_DAYS} days.`;
+  }
   if (!consent) errors.consent = "Please confirm that we may contact you about this request.";
 
   return {
@@ -162,7 +196,10 @@ export function isSameOrigin(request: Request): boolean {
 }
 
 export function newReference(prefix: string): string {
-  return `${prefix}-${Date.now().toString(36).toUpperCase()}`;
+  // A timestamp repeated whenever two requests landed in the same millisecond,
+  // and the sequence was easy to guess. A random suffix is neither.
+  const random = crypto.randomUUID().replace(/-/g, "").slice(0, 10).toUpperCase();
+  return `${prefix}-${random}`;
 }
 
 export function isHoneypotFilled(input: Record<string, unknown>): boolean {
