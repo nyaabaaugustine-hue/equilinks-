@@ -15,5 +15,43 @@
   },
   "LanguageSwitcher": {
     "label": "Language"
+  },
+  "AnnouncementBar": {
+    "location": "Sakumono, Greater Accra",
+    "appointmentRequests": "Appointment requests"
+  },
+  "CrisisNotice": {
+    "urgentHelp": "Urgent help",
+    "heading": "If you need urgent help",
+    "line": "If you or someone else is in immediate danger, call 112 (Ghana emergency services) or go to the nearest emergency department.",
+    "call112": "Call 112",
+    "note": "Equilinks is not an emergency or crisis response service."
+  },
+  "NextSteps": {
+    "step1Title": "Send a request",
+    "step1Text": "Share the contact details needed to arrange an appointment.",
+    "step2Title": "The team gets in touch",
+    "step2Text": "We contact you during opening hours to discuss availability and answer questions.",
+    "step3Title": "Meet your practitioner",
+    "step3Text": "Your appointment is confirmed only once the practice has agreed it with you."
+  },
+  "ServiceRouter": {
+    "ariaLabel": "Not sure where to start?",
+    "eyebrow": "Not sure where to start?",
+    "body": "Tell the team what is happening, in your own words. They can suggest a starting point, with no obligation to book.",
+    "buttonAria": "Ask the team which service fits",
+    "button": "Ask the team"
+  },
+  "StatsBand": {
+    "ariaLabel": "The practice at a glance",
+    "eyebrow": "At a glance",
+    "fact1Label": "Practice established",
+    "fact1Note": "Serving Accra since",
+    "fact2Label": "Support pathways",
+    "fact2Note": "Individual to organisational",
+    "fact3Label": "Ways to meet",
+    "fact3Note": "In person or online",
+    "fact4Label": "Ghana Psychology Council",
+    "fact4Note": "Licensed to practise"
   }
 }

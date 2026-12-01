@@ -15,5 +15,43 @@
   },
   "LanguageSwitcher": {
     "label": "Langue"
+  },
+  "AnnouncementBar": {
+    "location": "Sakumono, Grand Accra",
+    "appointmentRequests": "Demandes de rendez-vous"
+  },
+  "CrisisNotice": {
+    "urgentHelp": "Aide urgente",
+    "heading": "Si vous avez besoin d'aide urgente",
+    "line": "Si vous ou quelqu'un d'autre êtes en danger immédiat, appelez le 112 (services d'urgence du Ghana) ou rendez-vous au service d'urgence le plus proche.",
+    "call112": "Appeler le 112",
+    "note": "Equilinks n'est pas un service d'urgence ou de crise."
+  },
+  "NextSteps": {
+    "step1Title": "Envoyer une demande",
+    "step1Text": "Partagez les coordonnées nécessaires pour organiser un rendez-vous.",
+    "step2Title": "L'équipe vous contacte",
+    "step2Text": "Nous vous contactons pendant les heures d'ouverture pour discuter de la disponibilité et répondre à vos questions.",
+    "step3Title": "Rencontrer votre praticien",
+    "step3Text": "Votre rendez-vous n'est confirmé qu'une fois que le cabinet l'a convenu avec vous."
+  },
+  "ServiceRouter": {
+    "ariaLabel": "Vous ne savez pas par où commencer ?",
+    "eyebrow": "Vous ne savez pas par où commencer ?",
+    "body": "Dites à l'équipe ce qui se passe, avec vos propres mots. Elle peut suggérer un point de départ, sans obligation de réserver.",
+    "buttonAria": "Demander à l'équipe quel service convient",
+    "button": "Demander à l'équipe"
+  },
+  "StatsBand": {
+    "ariaLabel": "Le cabinet en un coup d'œil",
+    "eyebrow": "En un coup d'œil",
+    "fact1Label": "Cabinet établi",
+    "fact1Note": "Au service d'Accra depuis",
+    "fact2Label": "Parcours d'aide",
+    "fact2Note": "De l'individuel à l'organisationnel",
+    "fact3Label": "Façons de se rencontrer",
+    "fact3Note": "En personne ou en ligne",
+    "fact4Label": "Conseil ghanéen de psychologie",
+    "fact4Note": "Autorisé à exercer"
   }
 }

@@ -1,26 +1,21 @@
 import { ArrowRight } from "lucide-react";
 import { ConversationButton } from "@/components/ConversationButton";
+import { getTranslations } from "next-intl/server";
 
-/**
- * Routing block shown before a reader picks a pathway. It gives the enquiry route
- * prominence without claiming to know which service suits them.
- */
-export function ServiceRouter() {
+export async function ServiceRouter() {
+  const t = await getTranslations("ServiceRouter");
   return (
-    <aside className="service-router" aria-label="Not sure where to start?">
+    <aside className="service-router" aria-label={t("ariaLabel")}>
       <div className="service-router-copy">
-        <span className="eyebrow">Not sure where to start?</span>
-        <p>
-          Tell the team what is happening, in your own words. They can suggest a starting point,
-          with no obligation to book.
-        </p>
+        <span className="eyebrow">{t("eyebrow")}</span>
+        <p>{t("body")}</p>
       </div>
       <ConversationButton
         mode="enquiry"
         className="button button-outline"
-        ariaLabel="Ask the team which service fits"
+        ariaLabel={t("buttonAria")}
       >
-        Ask the team <ArrowRight size={15} aria-hidden="true" />
+        {t("button")} <ArrowRight size={15} aria-hidden="true" />
       </ConversationButton>
     </aside>
   );
