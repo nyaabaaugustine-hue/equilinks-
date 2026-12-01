@@ -2,13 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { site } from "@/content/site";
+import { localeAlternates } from "@/lib/localeMetadata";
 
-export const metadata: Metadata = {
-  title: "Terms of Use",
-  description:
-    "Terms for using the Equilinks website, including appointments, information, and what the site does not provide.",
-  alternates: { canonical: "/terms" }
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return {
+    title: "Terms of Use",
+    description:
+      "Terms for using the Equilinks website, including appointments, information, and what the site does not provide.",
+    alternates: localeAlternates("/terms", locale)
+  };
+}
 
 export default function TermsPage() {
   return (

@@ -4,13 +4,17 @@ import Link from "next/link";
 import { ArrowRight, ShieldCheck, HeartHandshake, Stethoscope } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ConversationButton } from "@/components/ConversationButton";
+import { localeAlternates } from "@/lib/localeMetadata";
 
-export const metadata: Metadata = {
-  title: "About Equilinks",
-  description:
-    "Equilinks is a registered counselling and psychological practice in Ghana, supporting individuals, couples, families and organisations since 2011.",
-  alternates: { canonical: "/about" }
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return {
+    title: "About Equilinks",
+    description:
+      "Equilinks is a registered counselling and psychological practice in Ghana, supporting individuals, couples, families and organisations since 2011.",
+    alternates: localeAlternates("/about", locale)
+  };
+}
 
 export default function AboutPage() {
   return (

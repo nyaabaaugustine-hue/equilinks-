@@ -5,13 +5,17 @@ import { ArrowRight, ChevronDown } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { CrisisNotice } from "@/components/CrisisNotice";
+import { localeAlternates } from "@/lib/localeMetadata";
 
-export const metadata: Metadata = {
-  title: "Questions & Answers",
-  description:
-    "Answers to common questions about requesting an appointment, confidentiality, first sessions, online sessions and fees at Equilinks.",
-  alternates: { canonical: "/faq" }
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return {
+    title: "Questions & Answers",
+    description:
+      "Answers to common questions about requesting an appointment, confidentiality, first sessions, online sessions and fees at Equilinks.",
+    alternates: localeAlternates("/faq", locale)
+  };
+}
 
 const faqGroups = [
   {

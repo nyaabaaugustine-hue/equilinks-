@@ -7,13 +7,17 @@ import { CtaBand } from "@/components/CtaBand";
 import { ConversationButton } from "@/components/ConversationButton";
 import { SectionTitle } from "@/components/SectionTitle";
 import { StoriesGrid } from "@/components/NewsStories";
+import { localeAlternates } from "@/lib/localeMetadata";
 
-export const metadata: Metadata = {
-  title: "News and stories",
-  description:
-    "News, stories and moments from Equilinks Counselling and Psychological Services in Accra.",
-  alternates: { canonical: "/news-and-stories" }
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return {
+    title: "News and stories",
+    description:
+      "News, stories and moments from Equilinks Counselling and Psychological Services in Accra.",
+    alternates: localeAlternates("/news-and-stories", locale)
+  };
+}
 
 export default function NewsAndStoriesPage() {
   return (

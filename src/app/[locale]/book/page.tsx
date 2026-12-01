@@ -6,14 +6,18 @@ import { ConversationButton } from "@/components/ConversationButton";
 import { CrisisNotice } from "@/components/CrisisNotice";
 import { NextSteps } from "@/components/NextSteps";
 import { bookingServices } from "@/content/services";
+import { localeAlternates } from "@/lib/localeMetadata";
 import { site, telHref } from "@/content/site";
 
-export const metadata: Metadata = {
-  title: "Request an Appointment",
-  description:
-    "Request a counselling or assessment appointment with Equilinks. Submitting a request does not confirm an appointment; the team will follow up.",
-  alternates: { canonical: "/book" }
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return {
+    title: "Request an Appointment",
+    description:
+      "Request a counselling or assessment appointment with Equilinks. Submitting a request does not confirm an appointment; the team will follow up.",
+    alternates: localeAlternates("/book", locale)
+  };
+}
 
 export default async function BookPage({
   searchParams

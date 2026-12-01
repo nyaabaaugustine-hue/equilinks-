@@ -5,13 +5,17 @@ import { Building2, Users, HeartPulse } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ConversationButton } from "@/components/ConversationButton";
 import { SectionTitle } from "@/components/SectionTitle";
+import { localeAlternates } from "@/lib/localeMetadata";
 
-export const metadata: Metadata = {
-  title: "Corporate EAP & Workplace Wellbeing",
-  description:
-    "Employee assistance programmes, counselling and workplace psychological services for organisations in Ghana, delivered on-site and clinic-based since 2011.",
-  alternates: { canonical: "/corporate-eap" }
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return {
+    title: "Corporate EAP & Workplace Wellbeing",
+    description:
+      "Employee assistance programmes, counselling and workplace psychological services for organisations in Ghana, delivered on-site and clinic-based since 2011.",
+    alternates: localeAlternates("/corporate-eap", locale)
+  };
+}
 
 export default function CorporatePage() {
   return (

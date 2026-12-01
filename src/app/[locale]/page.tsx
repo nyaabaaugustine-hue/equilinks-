@@ -17,13 +17,17 @@ import { ConversationButton } from "@/components/ConversationButton";
 import { SectionTitle } from "@/components/SectionTitle";
 import { homepageServices, concerns, pathwayCountLabel, services } from "@/content/services";
 import { directionsUrl, site, telHref } from "@/content/site";
+import { localeAlternates } from "@/lib/localeMetadata";
 
-export const metadata: Metadata = {
-  title: "Counselling & Psychological Services in Accra",
-  description:
-    "Confidential counselling, psychological assessment and workplace wellbeing support in Sakumono, Accra. Request an appointment with Equilinks.",
-  alternates: { canonical: "/" }
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return {
+    title: "Counselling & Psychological Services in Accra",
+    description:
+      "Confidential counselling, psychological assessment and workplace wellbeing support in Sakumono, Accra. Request an appointment with Equilinks.",
+    alternates: localeAlternates("/", locale)
+  };
+}
 
 export default function HomePage() {
   return (

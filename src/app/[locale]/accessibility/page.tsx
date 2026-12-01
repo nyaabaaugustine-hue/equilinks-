@@ -2,13 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { site } from "@/content/site";
+import { localeAlternates } from "@/lib/localeMetadata";
 
-export const metadata: Metadata = {
-  title: "Accessibility",
-  description:
-    "How the Equilinks website aims to meet accessibility standards, known limitations, and how to tell us about a barrier.",
-  alternates: { canonical: "/accessibility" }
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return {
+    title: "Accessibility",
+    description:
+      "How the Equilinks website aims to meet accessibility standards, known limitations, and how to tell us about a barrier.",
+    alternates: localeAlternates("/accessibility", locale)
+  };
+}
 
 export default function AccessibilityPage() {
   return (
