@@ -269,7 +269,16 @@ export default function HomePage() {
             </p>
             <p>Nothing published here replaces individual assessment or care.</p>
           </div>
-          <div>
+          <div className="resource-aside">
+            <figure className="resource-figure">
+              <Image
+                src="/images/editorial-writing.png"
+                alt="An illustration of a woman writing an article beside a large newspaper page"
+                width={740}
+                height={740}
+                sizes="(max-width: 1024px) 80vw, 340px"
+              />
+            </figure>
             <Link href="/contact" className="button button-outline">Suggest a topic</Link>
           </div>
         </div>
@@ -311,6 +320,7 @@ export default function HomePage() {
         eyebrow="Whenever you feel ready"
         title={<>You do not have to figure <em>everything out</em> alone.</>}
         text="Start with a conversation. We can help you understand the options available, without any obligation to book."
+        artwork="/images/cta-wellbeing-poster.jpg"
       >
         <ConversationButton ariaLabel="Start a conversation about an appointment" />
         <Link href="/book" className="button button-ghost">
