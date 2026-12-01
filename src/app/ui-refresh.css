@@ -354,6 +354,7 @@
   border-radius: 220px 12px 12px 12px;
   overflow: hidden;
   background: var(--forest-mid);
+  border: 2px solid var(--gold);
   box-shadow: var(--shadow-float);
 }
 
