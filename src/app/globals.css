@@ -4579,22 +4579,22 @@ body:has(.contact-layout) .whatsapp-float {
 }
 
 .pathway-video-shell {
-  max-width: 1200px;
+  max-width: 1440px;
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
-  gap: 48px;
-  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  align-items: stretch;
 }
 
 .pathway-video-frame {
   position: relative;
-  border-radius: 28px;
+  border-radius: 32px;
   overflow: hidden;
   background: #0b1220;
   box-shadow:
-    0 24px 60px rgba(17, 24, 39, 0.18),
-    0 4px 16px rgba(17, 24, 39, 0.08);
+    0 32px 80px rgba(17, 24, 39, 0.22),
+    0 6px 20px rgba(17, 24, 39, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -4609,7 +4609,8 @@ body:has(.contact-layout) .whatsapp-float {
 .pathway-video-copy {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
+  max-width: 760px;
 }
 
 .pathway-video-copy h2 {
