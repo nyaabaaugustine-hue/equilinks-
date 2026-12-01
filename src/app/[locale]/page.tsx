@@ -336,6 +336,7 @@ export default function HomePage() {
         eyebrow="Whenever you feel ready"
         title={<>You do not have to figure <em>everything out</em> alone.</>}
         text="Start with a conversation. We can help you understand the options available, without any obligation to book."
+        photo="/images/cta-section-bg.jpg"
         artwork="/images/cta-wellbeing-poster.jpg"
       >
         <ConversationButton ariaLabel="Start a conversation about an appointment" />
