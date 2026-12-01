@@ -60,8 +60,15 @@ export function StoriesGrid() {
   return (
     <div className="news-marquee" aria-label="News and stories">
       <div className="news-marquee-track">
-        {loop.map((story, index) => (
-          <article key={`${story.id}-${index}`} className="news-card">
+        {loop.map((story, index) => {
+          const isDuplicate = index >= stories.length;
+          return (
+          <article
+            key={`${story.id}-${index}`}
+            className="news-card"
+            aria-hidden={isDuplicate || undefined}
+            tabIndex={isDuplicate ? -1 : undefined}
+          >
             <div className="news-card-media">
               <Image
                 src={story.image}
@@ -72,11 +79,12 @@ export function StoriesGrid() {
             </div>
             <h3 className="news-card-title">{story.title}</h3>
             <p className="news-card-text">{story.text}</p>
-            <Link href="/news-and-stories" className="news-card-link">
+            <Link href="/news-and-stories" className="news-card-link" tabIndex={isDuplicate ? -1 : undefined}>
               View story <ArrowRight size={14} aria-hidden="true" />
             </Link>
           </article>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
