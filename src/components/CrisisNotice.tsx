@@ -1,26 +1,27 @@
-import { site } from "@/content/site";
+import { getTranslations } from "next-intl/server";
 
 /**
  * The numbers and disclaimer come from one place (site.crisis). `context` only adds
  * a service-specific lead sentence; it never replaces the verified emergency line.
  */
-export function CrisisNotice({
+export async function CrisisNotice({
   className = "",
   context
 }: {
   className?: string;
   context?: string;
 }) {
+  const t = await getTranslations("CrisisNotice");
   return (
-    <aside className={`crisis-notice ${className}`.trim()} aria-label="Urgent help">
+    <aside className={`crisis-notice ${className}`.trim()} aria-label={t("urgentHelp")}>
       <div>
-        <strong>{site.crisis.heading}</strong>
+        <strong>{t("heading")}</strong>
         {context && <p className="crisis-context">{context}</p>}
         <p>
-          {site.crisis.line}{" "}
-          <a href="tel:112">Call 112</a>
+          {t("line")}{" "}
+          <a href="tel:112">{t("call112")}</a>
         </p>
-        <p>{site.crisis.note}</p>
+        <p>{t("note")}</p>
       </div>
     </aside>
   );

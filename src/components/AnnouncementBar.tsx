@@ -1,18 +1,20 @@
 import Link from "next/link";
 import { Clock, MapPin, Phone } from "lucide-react";
 import { site, telHref } from "@/content/site";
+import { getTranslations } from "next-intl/server";
 
 /**
  * Slim utility bar above the header. Carries the three facts a caller looks for
  * first (where, when, how to reach) without competing with the primary navigation.
  */
-export function AnnouncementBar() {
+export async function AnnouncementBar() {
+  const t = await getTranslations("AnnouncementBar");
   return (
     <div className="topbar">
       <div className="topbar-shell">
         <p className="topbar-item">
           <MapPin size={13} aria-hidden="true" />
-          <span>Sakumono, Greater Accra</span>
+          <span>{t("location")}</span>
         </p>
         <p className="topbar-item topbar-hours">
           <Clock size={13} aria-hidden="true" />
@@ -24,7 +26,7 @@ export function AnnouncementBar() {
             <span>{site.phones[0]}</span>
           </a>
           <Link href="/book" className="topbar-link">
-            Appointment requests
+            {t("appointmentRequests")}
           </Link>
         </div>
       </div>

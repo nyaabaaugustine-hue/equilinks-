@@ -15,5 +15,43 @@
   },
   "LanguageSwitcher": {
     "label": "Idioma"
+  },
+  "AnnouncementBar": {
+    "location": "Sakumono, Gran Accra",
+    "appointmentRequests": "Solicitudes de cita"
+  },
+  "CrisisNotice": {
+    "urgentHelp": "Ayuda urgente",
+    "heading": "Si necesita ayuda urgente",
+    "line": "Si usted o alguien más está en peligro inmediato, llame al 112 (servicios de emergencia de Ghana) o acuda al servicio de urgencias más cercano.",
+    "call112": "Llamar al 112",
+    "note": "Equilinks no es un servicio de emergencia ni de crisis."
+  },
+  "NextSteps": {
+    "step1Title": "Enviar una solicitud",
+    "step1Text": "Comparta los datos de contacto necesarios para organizar una cita.",
+    "step2Title": "El equipo se pone en contacto",
+    "step2Text": "Nos ponemos en contacto con usted en horario de atención para hablar de la disponibilidad y responder preguntas.",
+    "step3Title": "Conozca a su profesional",
+    "step3Text": "Su cita solo se confirma una vez que el centro la ha acordado con usted."
+  },
+  "ServiceRouter": {
+    "ariaLabel": "¿No sabe por dónde empezar?",
+    "eyebrow": "¿No sabe por dónde empezar?",
+    "body": "Cuéntele al equipo lo que ocurre, con sus propias palabras. Puede sugerir un punto de partida, sin obligación de reservar.",
+    "buttonAria": "Preguntar al equipo qué servicio encaja",
+    "button": "Preguntar al equipo"
+  },
+  "StatsBand": {
+    "ariaLabel": "El centro de un vistazo",
+    "eyebrow": "De un vistazo",
+    "fact1Label": "Centro establecido",
+    "fact1Note": "Al servicio de Accra desde",
+    "fact2Label": "Vías de apoyo",
+    "fact2Note": "De lo individual a lo organizacional",
+    "fact3Label": "Formas de encontrarse",
+    "fact3Note": "En persona o en línea",
+    "fact4Label": "Consejo de Psicología de Ghana",
+    "fact4Note": "Autorizado para ejercer"
   }
 }

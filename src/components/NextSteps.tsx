@@ -1,22 +1,13 @@
-const steps = [
-  {
-    n: "01",
-    title: "Send a request",
-    text: "Share the contact details needed to arrange an appointment."
-  },
-  {
-    n: "02",
-    title: "The team gets in touch",
-    text: "We contact you during opening hours to discuss availability and answer questions."
-  },
-  {
-    n: "03",
-    title: "Meet your practitioner",
-    text: "Your appointment is confirmed only once the practice has agreed it with you."
-  }
-];
+import { getTranslations } from "next-intl/server";
 
-export function NextSteps() {
+export async function NextSteps() {
+  const t = await getTranslations("NextSteps");
+  const steps = [
+    { n: "01", title: t("step1Title"), text: t("step1Text") },
+    { n: "02", title: t("step2Title"), text: t("step2Text") },
+    { n: "03", title: t("step3Title"), text: t("step3Text") }
+  ];
+
   return (
     <ol className="next-steps">
       {steps.map((step) => (
