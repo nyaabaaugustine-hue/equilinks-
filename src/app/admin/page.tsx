@@ -90,7 +90,7 @@ export default async function AdminPreview() {
         <h2>Next implementation steps</h2>
         <ul>
           <li>Choose a database and replace the local file store with it, keeping the same route contract.</li>
-          <li>Add transactional email so the practice is notified of each request.</li>
+          <li>Set <code>RESEND_API_KEY</code> and a notification recipient so staff are emailed about each request.</li>
           <li>Implement authenticated staff access and server-side role-based control.</li>
           <li>Add reviewed content publishing and CSV export with PII safeguards.</li>
         </ul>

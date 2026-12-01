@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
+import { site } from "@/content/site";
 import { appendRecord } from "@/lib/enquiry-store";
+import { notifyStaff } from "@/lib/notify";
 import {
   clientKey,
   isHoneypotFilled,
@@ -56,9 +58,19 @@ export async function POST(request: Request) {
   }
 
   // result.value holds only normalised, length-limited fields.
-  // Notification and audit logging still need a provider decision.
   const reference = newReference("EQ");
-  await appendRecord("appointment", reference, result.value);
+  const stored = await appendRecord("appointment", reference, result.value);
+  const notified = await notifyStaff("appointment", reference, result.value);
+
+  // Never answer "received" when the request reached neither a record nor an
+  // inbox: tell the person to call instead of letting the enquiry evaporate.
+  if (!stored && !notified) {
+    console.error("[appointments] request was neither stored nor delivered", { reference });
+    return NextResponse.json(
+      { error: `We could not deliver your request. Please call the practice on ${site.phones[0]}.` },
+      { status: 503 }
+    );
+  }
 
   return NextResponse.json(
     {

@@ -113,6 +113,11 @@ export function validateEnquiry(input: Record<string, unknown>): {
   };
 }
 
+/**
+ * A best-effort limiter. The map lives in one process, so a serverless or
+ * multi-instance host gives every instance its own budget; a durable limit
+ * belongs at the edge. This raises the cost of casual abuse and nothing more.
+ */
 const hits = new Map<string, number[]>();
 
 export function rateLimit(key: string, limit = 6, windowMs = 10 * 60 * 1000): boolean {
@@ -133,12 +138,24 @@ export function clientKey(request: Request): string {
 }
 
 export function isSameOrigin(request: Request): boolean {
-  const origin = request.headers.get("origin");
-  if (!origin) return true;
-  const host = request.headers.get("host");
+  // Browsers label the request themselves; trust that label first, because a
+  // forged Origin is exactly what a cross-site attempt would send.
+  const fetchSite = request.headers.get("sec-fetch-site");
+  if (fetchSite && fetchSite !== "same-origin" && fetchSite !== "same-site" && fetchSite !== "none") {
+    return false;
+  }
+
+  const host = request.headers.get("host") ?? new URL(request.url).host;
   if (!host) return false;
+
+  const source = request.headers.get("origin") ?? request.headers.get("referer");
+
+  // No Origin and no Referer: a non-browser client. The forms are JSON-only and
+  // carry no cookies, so there is no session for a cross-site request to ride.
+  if (!source) return true;
+
   try {
-    return new URL(origin).host === host;
+    return new URL(source).host === host;
   } catch {
     return false;
   }

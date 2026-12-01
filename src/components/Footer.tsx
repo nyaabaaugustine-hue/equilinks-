@@ -40,7 +40,6 @@ export function Footer() {
             <li><Link href="/services">Our Services</Link></li>
             <li><Link href="/corporate-eap">Corporate EAP</Link></li>
             <li><Link href="/faq">Questions &amp; answers</Link></li>
-            <li><Link href="/resources">Resources</Link></li>
           </ul>
         </nav>
 

@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
+import { site } from "@/content/site";
 import { appendRecord } from "@/lib/enquiry-store";
+import { notifyStaff } from "@/lib/notify";
 import {
   clientKey,
   isHoneypotFilled,
@@ -55,7 +57,16 @@ export async function POST(request: Request) {
   }
 
   const reference = newReference("EN");
-  await appendRecord("enquiry", reference, result.value);
+  const stored = await appendRecord("enquiry", reference, result.value);
+  const notified = await notifyStaff("enquiry", reference, result.value);
+
+  if (!stored && !notified) {
+    console.error("[enquiries] request was neither stored nor delivered", { reference });
+    return NextResponse.json(
+      { error: `We could not send your message. Please call the practice on ${site.phones[0]}.` },
+      { status: 503 }
+    );
+  }
 
   return NextResponse.json(
     { ok: true, status: "RECEIVED", reference, message: "Enquiry received." },

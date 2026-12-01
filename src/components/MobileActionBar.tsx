@@ -1,11 +1,7 @@
 import Link from "next/link";
 import { CalendarCheck, Phone } from "lucide-react";
 import { site, telHref } from "@/content/site";
-
-const digits = site.whatsapp.replace(/\D/g, "");
-const whatsappUrl = `https://wa.me/${digits}?text=${encodeURIComponent(
-  `Hello ${site.name}, I'd like to start a conversation.`
-)}`;
+import { whatsappHref } from "@/lib/whatsapp";
 
 /**
  * Persistent thumb-reach actions on small screens. The floating WhatsApp pill is
@@ -19,7 +15,7 @@ export function MobileActionBar() {
         <span>Call</span>
       </a>
       <a
-        href={whatsappUrl}
+        href={whatsappHref()}
         className="mobile-actionbar-item"
         target="_blank"
         rel="noopener noreferrer"

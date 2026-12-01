@@ -11,9 +11,9 @@ import path from "node:path";
  * - Writes go to `ENQUIRY_DATA_DIR` (default `.data/`), which is gitignored.
  * - Records contain personal data. They stay on the host that received them.
  * - Read-only or ephemeral filesystems (serverless, most container deploys)
- *   cannot keep them; `appendRecord` then reports failure and the request still
- *   succeeds, because the person filling the form must never see an error for
- *   an infrastructure limitation.
+ *   cannot keep them; `appendRecord` then reports failure. The route must not
+ *   read that as success on its own: it also needs the notification email and,
+ *   failing both, asks the visitor to call the practice.
  * - A real database and a transactional email provider replace this module;
  *   nothing else in the app needs to change.
  */

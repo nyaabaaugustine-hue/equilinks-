@@ -7,7 +7,10 @@ export const metadata: Metadata = {
   title: "Wellbeing Resources",
   description:
     "Accessible information about mental health, relationships, parenting and workplace wellbeing from Equilinks.",
-  alternates: { canonical: "/resources" }
+  alternates: { canonical: "/resources" },
+  // Nothing is published here yet. Keep it out of the index and out of the
+  // sitemap until reviewed articles exist.
+  robots: { index: false, follow: true }
 };
 
 const topics = [
