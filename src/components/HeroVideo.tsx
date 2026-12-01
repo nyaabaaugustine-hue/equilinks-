@@ -11,7 +11,7 @@ type ConnectionInfo = { saveData?: boolean; effectiveType?: string };
  * allowed in the media-src directive of the content security policy.
  */
 const CLIP_SRC =
-  "https://res.cloudinary.com/dx1nrew3h/video/upload/v1796062512/Two_women_sitting_on_couch_starting_finance_chat_while_data_char_d563hj.mp4";
+  "https://res.cloudinary.com/dx1nrew3h/video/upload/q_auto:low,w_1440/v1796062512/Two_women_sitting_on_couch_starting_finance_chat_while_data_char_d563hj.mp4";
 
 /**
  * Decorative hero backdrop.
