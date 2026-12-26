@@ -28,6 +28,13 @@ export const site = {
   }
 } as const;
 
+export const socialImage = {
+  url: "/icon.png",
+  width: 512,
+  height: 512,
+  alt: `${site.name} logo`
+} as const;
+
 export const address = site.address;
 
 export const fullAddress = `${address.line1}, ${address.locality}, ${address.postalCode}, ${address.region}, ${address.country}`;

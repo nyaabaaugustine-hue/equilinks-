@@ -16,7 +16,7 @@ import { ReferralBlock } from "@/components/ReferralBlock";
 import { ServiceFaq, serviceFaqEntries, type ServiceFaqCopy } from "@/components/ServiceFaq";
 import { ServiceRouter } from "@/components/ServiceRouter";
 import { getService, services } from "@/content/services";
-import { site, telHref } from "@/content/site";
+import { site, socialImage, telHref } from "@/content/site";
 import { localeAlternates } from "@/lib/localeMetadata";
 import { localizeService } from "@/content/serviceTranslations";
 import { getTranslations } from "next-intl/server";
@@ -52,7 +52,8 @@ export async function generateMetadata({ params }: { params: Promise<Params & { 
     openGraph: {
       title: `${service.metaTitle} | ${site.name}`,
       description: service.metaDescription,
-      url: `/services/${service.id}`
+      url: `/services/${service.id}`,
+      images: [socialImage]
     }
   };
 }

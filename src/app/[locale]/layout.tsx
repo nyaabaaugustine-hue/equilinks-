@@ -15,7 +15,7 @@ import { Navbar } from "@/components/Navbar";
 import { JsonLd } from "@/components/JsonLd";
 import { ConversationDialogProvider } from "@/components/ConversationDialogProvider";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
-import { directionsUrl, site } from "@/content/site";
+import { directionsUrl, site, socialImage } from "@/content/site";
 
 // Variable fonts are self-hosted from src/app/fonts (SIL Open Font License, licences alongside the files),
 // so the build has no network dependency and the browser never contacts Google.
@@ -52,10 +52,12 @@ export const metadata: Metadata = {
     type: "website",
     siteName: site.name,
     locale: "en_GH",
-    url: "/"
+    url: "/",
+    images: [socialImage]
   },
   twitter: {
-    card: "summary_large_image"
+    card: "summary_large_image",
+    images: [socialImage.url]
   },
   robots: { index: true, follow: true }
 };
