@@ -33,10 +33,15 @@ const SUPPRESSED_PREFIXES = ["/book", "/contact", "/privacy", "/terms", "/admin"
 /** Enough scrolling to show intent, and enough time to have read something. */
 const TRIGGER_DEPTH = 0.45;
 const MIN_DWELL_MS = 6000;
+const COMPACT_VIEWPORT = "(max-width: 860px)";
 
 /** A second page in the same session is intent enough for a shorter wait. */
 const PAGE_VIEWS_KEY = "equilinks:pages-viewed";
 const RETURNING_DWELL_MS = 5000;
+
+function isCompactViewport(): boolean {
+  return window.matchMedia(COMPACT_VIEWPORT).matches;
+}
 
 function readDismissed(): boolean {
   try {
@@ -112,17 +117,20 @@ export function ServiceRequestSlide() {
   // page; a visitor who has already read another page in this session has shown
   // intent, and is offered the panel after a pause instead.
   useEffect(() => {
-    if (!mounted || dismissed || open) return;
+    if (!mounted || dismissed || open || isCompactViewport()) return;
     if (pathname && SUPPRESSED_PREFIXES.some((prefix) => pathname.startsWith(prefix))) return;
 
     if (secondPage) {
-      const timer = window.setTimeout(() => setOpen(true), RETURNING_DWELL_MS);
+      const timer = window.setTimeout(() => {
+        if (!isCompactViewport()) setOpen(true);
+      }, RETURNING_DWELL_MS);
       return () => window.clearTimeout(timer);
     }
 
     const startedAt = Date.now();
 
     const onScroll = () => {
+      if (isCompactViewport()) return;
       const scrollable = document.documentElement.scrollHeight - window.innerHeight;
       if (scrollable <= 0) return;
       const depth = window.scrollY / scrollable;
@@ -134,6 +142,18 @@ export function ServiceRequestSlide() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, [mounted, dismissed, open, pathname, secondPage]);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const media = window.matchMedia(COMPACT_VIEWPORT);
+    const closeOnCompactViewport = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false);
+    };
+
+    media.addEventListener("change", closeOnCompactViewport);
+    return () => media.removeEventListener("change", closeOnCompactViewport);
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;

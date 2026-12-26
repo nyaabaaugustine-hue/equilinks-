@@ -2,12 +2,13 @@
 
 import { useLocale } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
+import { ChevronDown, Languages } from "lucide-react";
 
 const locales = [
-  { code: "en", flag: "🇬🇧", label: "English" },
-  { code: "fr", flag: "🇫🇷", label: "Français" },
-  { code: "es", flag: "🇪🇸", label: "Español" },
-  { code: "ar", flag: "🇸🇦", label: "العربية" }
+  { code: "en", label: "English" },
+  { code: "fr", label: "Français" },
+  { code: "es", label: "Español" },
+  { code: "ar", label: "العربية" }
 ];
 
 export function LanguageSwitcher() {
@@ -17,18 +18,20 @@ export function LanguageSwitcher() {
 
   return (
     <label className="language-switcher">
-      <span className="sr-only">Language</span>
+      <Languages size={16} aria-hidden="true" />
+      <span className="sr-only">Choose language</span>
       <select
         value={locale}
+        dir={locale === "ar" ? "rtl" : "ltr"}
         onChange={(event) => router.replace(pathname, { locale: event.target.value })}
-        aria-label="Language"
       >
         {locales.map((item) => (
           <option key={item.code} value={item.code}>
-            {item.flag} {item.label}
+            {item.label}
           </option>
         ))}
       </select>
+      <ChevronDown size={14} aria-hidden="true" />
     </label>
   );
 }

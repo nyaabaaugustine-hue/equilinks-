@@ -190,6 +190,75 @@
   color: var(--sage-ink);
 }
 
+.language-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid rgba(60, 95, 125, 0.2);
+  border-radius: var(--radius-pill);
+  background: rgba(231, 237, 245, 0.72);
+  color: var(--forest);
+  direction: ltr;
+  white-space: nowrap;
+  transition:
+    background var(--dur-1) linear,
+    border-color var(--dur-1) linear,
+    box-shadow var(--dur-1) linear;
+}
+
+.language-switcher > svg {
+  flex: none;
+  color: var(--sage-ink);
+}
+
+.language-switcher select {
+  min-height: 40px;
+  max-width: 132px;
+  padding: 0 2px;
+  border: 0;
+  appearance: none;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-body-stack);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.language-switcher option {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.language-switcher:hover {
+  border-color: rgba(60, 95, 125, 0.38);
+  background: var(--paper);
+  box-shadow: var(--shadow-sm);
+}
+
+.language-switcher:focus-within {
+  outline: 3px solid rgba(47, 95, 134, 0.32);
+  outline-offset: 2px;
+}
+
+.footer .language-switcher {
+  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--on-dark);
+}
+
+.footer .language-switcher > svg {
+  color: var(--gold-bright);
+}
+
+.footer .language-switcher:hover {
+  border-color: rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.12);
+}
+
 /* ==========================================================================
    3. Hero
    ========================================================================== */
@@ -581,6 +650,13 @@
 
 .statement {
   background: var(--paper);
+}
+
+.approach {
+  isolation: isolate;
+  background:
+    linear-gradient(108deg, rgba(252, 252, 250, 0.95), rgba(252, 252, 250, 0.86)),
+    var(--photo-interior) center 52% / cover;
 }
 
 .statement-head {
@@ -1655,7 +1731,9 @@
    ========================================================================== */
 
 .home-assurance {
-  background: var(--ivory);
+  background:
+    linear-gradient(105deg, rgba(252, 252, 250, 0.94), rgba(252, 252, 250, 0.88)),
+    url("/images/individual.jpg?v=20261226") center 46% / cover;
 }
 
 .home-assurance-grid {
@@ -1678,6 +1756,34 @@
   margin-top: 40px;
   padding-top: 24px;
   border-top: 1px solid var(--line);
+}
+
+@media (max-width: 560px) {
+  .language-switcher {
+    min-height: 40px;
+    gap: 6px;
+    padding-inline: 9px;
+  }
+
+  .language-switcher select {
+    max-width: 104px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 360px) {
+  .language-switcher {
+    gap: 5px;
+    padding-inline: 8px;
+  }
+
+  .language-switcher > svg:first-child {
+    display: none;
+  }
+
+  .language-switcher select {
+    max-width: 84px;
+  }
 }
 
 /* ==========================================================================

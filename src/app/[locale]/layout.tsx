@@ -4,6 +4,7 @@ import "../globals.css";
 import "../ui-refresh.css";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
+import { routing } from "@/i18n/routing";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { Footer } from "@/components/Footer";
 import { MobileActionBar } from "@/components/MobileActionBar";
@@ -62,6 +63,10 @@ export const viewport: Viewport = {
   themeColor: "#ffffff",
   colorScheme: "light"
 };
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
 
 const practiceJsonLd = {
   "@context": "https://schema.org",
