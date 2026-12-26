@@ -33,7 +33,7 @@ export default function HomePage() {
     <>
       <section className="hero-v2">
         <div className="hero-v2-backdrop" aria-hidden="true">
-          <Image src="/images/therapy-poster.jpg" alt="" fill priority sizes="100vw" />
+          <Image src="/images/psychometric-feature.jpg" alt="" fill priority sizes="100vw" />
         </div>
         <div className="hero-v2-scrim" aria-hidden="true" />
         <div className="hero-v2-glow" aria-hidden="true" />
@@ -93,25 +93,28 @@ export default function HomePage() {
 
       <PathwayTheatre services={services} />
 
-      <section className="practice-feature section-pad" aria-labelledby="practice-feature-title">
-        <div className="practice-feature-shell">
-          <div className="practice-feature-frame">
-            <Image
-              className="practice-feature-image"
-              src="/images/psychometric-feature.jpg"
-              alt="A clinician recording responses on a psychometric assessment form during a consultation"
-              fill
-              sizes="(max-width: 1024px) 100vw, 1440px"
+      <section className="pathway-video section-pad" aria-labelledby="pathway-video-title">
+        <div className="pathway-video-shell">
+          <div className="pathway-video-frame">
+            <video
+              className="pathway-video-player"
+              src="/videos/pathways-intro.mp4"
+              autoPlay
+              muted
+              loop
+              playsInline
+              controls
+              preload="auto"
             />
           </div>
-          <div className="practice-feature-copy">
-            <span className="eyebrow">Psychometric assessment</span>
-            <h2 id="practice-feature-title">
-              Assessment starts with <em>understanding.</em>
+          <div className="pathway-video-copy">
+            <span className="eyebrow">Inside the practice</span>
+            <h2 id="pathway-video-title">
+              A closer look at <em>our care.</em>
             </h2>
             <p>
-              The right assessment depends on the question being asked, so every enquiry begins
-              with a professional consultation.
+              A short introduction to the practice, the team and the kinds of support available,
+              for individuals, families and organisations.
             </p>
           </div>
         </div>

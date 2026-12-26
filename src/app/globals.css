@@ -4564,14 +4564,14 @@ body:has(.contact-layout) .whatsapp-float {
 }
 
 /* ==========================================================================
-   Practice feature image
+   Premium pathway video
    ========================================================================== */
 
-.practice-feature {
+.pathway-video {
   background: linear-gradient(180deg, rgba(17, 24, 39, 0.02), rgba(17, 24, 39, 0.06));
 }
 
-.practice-feature-shell {
+.pathway-video-shell {
   max-width: 1440px;
   margin: 0 auto;
   display: flex;
@@ -4580,9 +4580,8 @@ body:has(.contact-layout) .whatsapp-float {
   align-items: stretch;
 }
 
-.practice-feature-frame {
+.pathway-video-frame {
   position: relative;
-  aspect-ratio: 16 / 9;
   border-radius: 32px;
   overflow: hidden;
   background: #0b1220;
@@ -4592,25 +4591,29 @@ body:has(.contact-layout) .whatsapp-float {
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.practice-feature-image {
+.pathway-video-player {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
 }
 
-.practice-feature-copy {
+.pathway-video-copy {
   display: flex;
   flex-direction: column;
   gap: 12px;
   max-width: 760px;
 }
 
-.practice-feature-copy h2 {
+.pathway-video-copy h2 {
   font-family: var(--font-display);
   font-size: clamp(2rem, 3vw, 2.75rem);
   line-height: 1.1;
   margin: 0;
 }
 
-.practice-feature-copy p {
+.pathway-video-copy p {
   color: rgba(17, 24, 39, 0.72);
   line-height: 1.6;
   margin: 0;
