@@ -1,11 +1,13 @@
 import { Link } from "@/i18n/navigation";
 import { site } from "@/content/site";
 import { JsonLd } from "@/components/JsonLd";
+import { getTranslations } from "next-intl/server";
 
 export type Crumb = { label: string; href?: string };
 
-export function Breadcrumbs({ items }: { items: Crumb[] }) {
-  const trail: Crumb[] = [{ label: "Home", href: "/" }, ...items];
+export async function Breadcrumbs({ items }: { items: Crumb[] }) {
+  const t = await getTranslations("Navigation");
+  const trail: Crumb[] = [{ label: t("home"), href: "/" }, ...items];
 
   const data = {
     "@context": "https://schema.org",

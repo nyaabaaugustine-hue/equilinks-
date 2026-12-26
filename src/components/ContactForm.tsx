@@ -2,6 +2,7 @@
 
 import { Link } from "@/i18n/navigation";
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { CheckCircle2 } from "lucide-react";
 import { validateEnquiry, type FieldErrors } from "@/lib/validation";
 import { site, telHref } from "@/content/site";
@@ -20,17 +21,6 @@ type ContactFormProps = {
   defaultInterest?: string;
   showOrganisationFields?: boolean;
   onAppointmentRequest?: () => void;
-};
-
-const FIELD_LABELS: Record<string, string> = {
-  name: "Your name",
-  email: "Email address",
-  interest: "Enquiry topic",
-  organisation: "Organisation name",
-  organisationSize: "Organisation size",
-  sector: "Sector",
-  message: "Message",
-  consent: "Permission to contact you"
 };
 
 const interests = [
@@ -69,6 +59,44 @@ export function ContactForm({
   showOrganisationFields = false,
   onAppointmentRequest
 }: ContactFormProps = {}) {
+  const t = useTranslations("Forms");
+  const fieldLabels: Record<string, string> = {
+    name: t("yourName"),
+    email: t("emailAddress"),
+    interest: t("subject"),
+    organisation: t("organisation"),
+    organisationSize: t("organisationSize"),
+    sector: t("sector"),
+    message: t("message"),
+    consent: t("permission")
+  };
+  const interestOptions = [
+    { value: interests[0], label: t("generalEnquiryOption") },
+    { value: interests[1], label: t("individualOption") },
+    { value: interests[2], label: t("familyOption") },
+    { value: interests[3], label: t("childOption") },
+    { value: interests[4], label: t("assessmentOption") },
+    { value: interests[5], label: t("groupOption") },
+    { value: interests[6], label: t("corporateOption") }
+  ] as const;
+  const sizes = [
+    { value: organisationSizes[0], label: t("sizeOneToTwenty") },
+    { value: organisationSizes[1], label: t("sizeTwentyOneToFifty") },
+    { value: organisationSizes[2], label: t("sizeFiftyOneToTwoHundred") },
+    { value: organisationSizes[3], label: t("sizeTwoHundredOneToFiveHundred") },
+    { value: organisationSizes[4], label: t("sizeOverFiveHundred") }
+  ] as const;
+  const localizeErrors = (fieldErrors: FieldErrors): FieldErrors => {
+    const errorMessages: Record<string, string> = {
+      name: t("enterName"),
+      email: t("invalidEmail"),
+      message: t("addMessage"),
+      consent: t("confirmEnquiryContact")
+    };
+    return Object.fromEntries(
+      Object.entries(fieldErrors).map(([field, message]) => [field, errorMessages[field] ?? message])
+    );
+  };
   const initialInterest = defaultInterest && interests.includes(defaultInterest) ? defaultInterest : "General enquiry";
   const formRef = useRef<HTMLFormElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
@@ -155,7 +183,7 @@ export function ContactForm({
 
     const check = validateEnquiry(payload);
     if (!check.ok) {
-      setErrors(check.errors);
+      setErrors(localizeErrors(check.errors));
       setStatus({ kind: "error", message: "" });
       const first = Object.keys(check.errors)[0];
       if (first) formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
@@ -188,17 +216,17 @@ export function ContactForm({
 
       if (!response.ok) {
         if (result.errors) {
-          setErrors(result.errors);
-          setStatus({ kind: "error", message: result.error || "Please check the highlighted fields." });
+          setErrors(localizeErrors(result.errors));
+          setStatus({ kind: "error", message: result.error || t("checkHighlighted") });
         } else {
-          throw new Error(result.error || "We could not send your message. Please call the practice instead.");
+          throw new Error(result.error || t("sendEnquiryError"));
         }
         return;
       }
 
       setStatus({
         kind: "success",
-        message: "Thank you — your enquiry has been received. The team will be in touch during opening hours.",
+        message: t("enquiryReceived"),
         reference: result.reference
       });
       submissionKey.current = newSubmissionKey();
@@ -215,10 +243,10 @@ export function ContactForm({
       setStatus({
         kind: "error",
         message: timedOut
-          ? `The request took too long to send. Please check your connection and try again, or call the practice on ${site.phones[0]}.`
+          ? t("requestTimeout", { phone: site.phones[0] })
           : error instanceof Error
             ? error.message
-            : "Something went wrong. Please try again."
+            : t("genericError")
       });
     } finally {
       window.clearTimeout(timeout);
@@ -237,53 +265,51 @@ export function ContactForm({
     >
       <div className="hp-field" aria-hidden="true">
         <label>
-          Company website
+          {t("companyWebsite")}
           <input name="companyWebsite" type="text" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
 
-      <span className="eyebrow">Send a message</span>
-      <h2>How can we help?</h2>
+      <span className="eyebrow">{t("sendMessage")}</span>
+      <h2>{t("howCanWeHelp")}</h2>
 
       {restored && (
         <p className="field-hint" role="status">
-          We restored the contact details you entered earlier. Please check they are still correct.
+          {t("restoredDraft")}
         </p>
       )}
 
       <RequiredLegend />
 
-      <ErrorSummary errors={errors} labels={FIELD_LABELS} anchorPrefix="contact-" />
+      <ErrorSummary errors={errors} labels={fieldLabels} anchorPrefix="contact-" />
 
       {showOrganisationFields && (
         <fieldset className="org-fields">
-          <legend>About your organisation</legend>
-          <p className="corporate-form-intro">
-            Aggregate information only — please do not include individual employee details.
-          </p>
+          <legend>{t("aboutOrganisation")}</legend>
+          <p className="corporate-form-intro">{t("organisationIntro")}</p>
 
           <TextField
             id="contact-organisation"
             name="organisation"
-            label="Organisation name"
+            label={t("organisation")}
             autoComplete="organization"
-            placeholder="Organisation name"
+            placeholder={t("organisation")}
             maxLength={120}
           />
 
           <SelectField
             id="contact-organisationSize"
             name="organisationSize"
-            label="Organisation size"
-            placeholder="Select a size"
-            options={organisationSizes}
+            label={t("organisationSize")}
+            placeholder={t("selectSize")}
+            options={sizes}
           />
 
           <TextField
             id="contact-sector"
             name="sector"
-            label="Sector"
-            placeholder="e.g. banking, education, health"
+            label={t("sector")}
+            placeholder={t("sectorPlaceholder")}
             maxLength={80}
           />
         </fieldset>
@@ -292,43 +318,43 @@ export function ContactForm({
       <TextField
         id="contact-name"
         name="name"
-        label="Your name"
+        label={t("yourName")}
         required
         autoComplete="name"
-        placeholder="Full name"
+        placeholder={t("fullNamePlaceholder")}
         error={errors.name}
       />
 
       <TextField
         id="contact-email"
         name="email"
-        label="Email address"
+        label={t("emailAddress")}
         type="email"
         required
         autoComplete="email"
         inputMode="email"
-        placeholder="you@example.com"
+        placeholder={t("emailPlaceholder")}
         error={errors.email}
       />
 
       <SelectField
         id="contact-interest"
         name="interest"
-        label="What is your enquiry about?"
-        options={interests}
+        label={t("enquiryAbout")}
+        options={interestOptions}
         defaultValue={initialInterest}
       />
 
       <TextareaField
         id="contact-message"
         name="message"
-        label="Message"
+        label={t("message")}
         rows={4}
         maxLength={1000}
         required
         showCount
-        placeholder="Please keep this general and do not include sensitive clinical information."
-        hint="General questions only — please do not send clinical details through this form."
+        placeholder={t("keepGeneralPlaceholder")}
+        hint={t("generalQuestionsHint")}
         error={errors.message}
       />
 
@@ -343,8 +369,8 @@ export function ContactForm({
           aria-describedby={errors.consent ? "contact-consent-error" : undefined}
         />
         <span>
-          I agree that Equilinks may use these details to respond. I have read the{" "}
-          <Link href="/privacy">privacy notice</Link>.
+          {t("consentEnquiry")}{" "}
+          <Link href="/privacy">{t("privacyNotice")}</Link>.
         </span>
       </label>
       {errors.consent && <FieldError id="contact-consent-error">{errors.consent}</FieldError>}
@@ -352,10 +378,10 @@ export function ContactForm({
       <div className="form-actions">
         <button className="button button-primary" type="submit" aria-disabled={busy} aria-busy={busy}>
           {busy ? <span className="spinner" aria-hidden="true" /> : null}
-          {busy ? "Sending…" : "Send message"}
+          {busy ? t("sending") : t("sendMessage")}
         </button>
         <p className="dialog-call">
-          Prefer to talk? <a href={telHref(site.phones[0])}>Call {site.phones[0]}</a> during opening hours.
+          {t("preferToTalk")} <a href={telHref(site.phones[0])}>{t("callNumber", { phone: site.phones[0] })}</a> {t("openingHoursShort")}
         </p>
       </div>
 
@@ -374,7 +400,7 @@ export function ContactForm({
             <>
               <span className="reference">{status.reference}</span>
               <button type="button" className="inline-button" onClick={copyReference}>
-                {copied ? "Reference copied" : "Copy reference"}
+                {copied ? t("referenceCopied") : t("copyReference")}
               </button>
             </>
           )}
@@ -382,15 +408,15 @@ export function ContactForm({
       </div>
 
       <small>
-        For an appointment, use the{" "}
+        {t("enquiryDisclaimerStart")}{" "}
         {onAppointmentRequest ? (
           <button type="button" className="inline-button" onClick={onAppointmentRequest}>
-            appointment request form
+            {t("appointmentForm")}
           </button>
         ) : (
           <Link href="/book">appointment request form</Link>
         )}
-        . If you need urgent help, call 112 or go to the nearest emergency department.
+        . {t("urgentHelp")}
       </small>
     </form>
   );

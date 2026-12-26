@@ -13,6 +13,7 @@ import { useScrollLock } from "@/hooks/useScrollLock";
 export function Navbar() {
   const pathname = usePathname();
   const t = useTranslations("Navigation");
+  const common = useTranslations("Common");
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -86,7 +87,7 @@ export function Navbar() {
   return (
     <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
       <div className="nav-shell">
-        <Link href="/" className="brand" aria-label="Equilinks home">
+        <Link href="/" className="brand" aria-label={common("homeAria")}>
           <span className="brand-mark" aria-hidden="true" />
           <span className="brand-copy">
             <strong>equilinks</strong>
@@ -94,7 +95,7 @@ export function Navbar() {
           </span>
         </Link>
 
-        <nav className="desktop-nav" aria-label="Main navigation">
+        <nav className="desktop-nav" aria-label={common("mainNavigation")}>
           <ul>
             {navLinks.map((link) =>
               link.href === "/services" ? (
@@ -108,16 +109,16 @@ export function Navbar() {
                     <ChevronDown size={13} aria-hidden="true" />
                   </Link>
                   <div className="nav-menu">
-                    <span className="nav-menu-label">Support pathways</span>
+                    <span className="nav-menu-label">{common("supportPathways")}</span>
                     <ul>
                       {serviceMenu.map((service) => (
                         <li key={service.href}>
-                          <Link href={service.href}>{service.label}</Link>
+                          <Link href={service.href}>{common(service.translationKey)}</Link>
                         </li>
                       ))}
                     </ul>
                     <Link href="/services" className="nav-menu-all">
-                      Compare every pathway <ArrowRight size={14} aria-hidden="true" />
+                      {common("comparePathways")} <ArrowRight size={14} aria-hidden="true" />
                     </Link>
                   </div>
                 </li>
@@ -146,14 +147,14 @@ export function Navbar() {
           onClick={() => setOpen((current) => !current)}
           aria-expanded={open}
           aria-controls="mobile-nav"
-          aria-label={open ? "Close menu" : "Open menu"}
+          aria-label={open ? common("closeMenu") : common("openMenu")}
         >
           {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </button>
       </div>
 
       {open && (
-        <nav id="mobile-nav" ref={panelRef} className="mobile-nav" aria-label="Mobile navigation">
+        <nav id="mobile-nav" ref={panelRef} className="mobile-nav" aria-label={common("mobileNavigation")}>
           {navGroups.map((group) => (
             <div className="mobile-nav-group" key={group.label}>
               <span className="mobile-nav-label">{t(group.label)}</span>
@@ -177,7 +178,7 @@ export function Navbar() {
           <ul>
             <li className="mobile-nav-call">
               <a href={telHref(site.phones[0])} onClick={() => setOpen(false)}>
-                <Phone size={16} aria-hidden="true" /> Call {site.phones[0]}
+                <Phone size={16} aria-hidden="true" /> {common("call")} {site.phones[0]}
               </a>
             </li>
             <li>

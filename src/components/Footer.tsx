@@ -9,13 +9,14 @@ import { legalLinks } from "@/content/navigation";
 
 export async function Footer() {
   const t = await getTranslations("Navigation");
+  const common = await getTranslations("Common");
   return (
     <footer className="footer">
       <div className="footer-invite">
         <div>
-          <span className="eyebrow eyebrow--light">Start somewhere</span>
+          <span className="eyebrow eyebrow--light">{common("footerInviteEyebrow")}</span>
           <p className="footer-invite-line">
-            Thoughtful psychological care, <em>a more supported way forward.</em>
+            {common("footerInviteCopy")}
           </p>
         </div>
         <ConversationButton className="button button-light" />
@@ -23,21 +24,18 @@ export async function Footer() {
 
       <div className="footer-top">
         <div>
-          <Link href="/" className="brand footer-brand" aria-label="Equilinks home">
+          <Link href="/" className="brand footer-brand" aria-label={common("homeAria")}>
             <span className="brand-mark" aria-hidden="true" />
             <span className="brand-copy">
               <strong>equilinks</strong>
             </span>
           </Link>
-          <p className="footer-note">
-            Counselling and psychological services in Sakumono, Greater Accra, with
-            organisational support across Ghana.
-          </p>
-          <p className="footer-est">Practising since {site.established}</p>
+          <p className="footer-note">{common("footerNote")}</p>
+          <p className="footer-est">{common("practisingSince", { year: site.established })}</p>
         </div>
 
         <nav aria-label="Footer">
-          <h4>Explore</h4>
+          <h4>{common("explore")}</h4>
           <ul className="footer-links">
             <li><LanguageSwitcher /></li>
             <li><Link href="/about">About Equilinks</Link></li>
@@ -49,7 +47,7 @@ export async function Footer() {
         </nav>
 
         <div>
-          <h4>Get in touch</h4>
+          <h4>{common("getInTouch")}</h4>
           <ul className="footer-contact">
             <li>
               <MapPin size={15} aria-hidden="true" />
@@ -58,22 +56,22 @@ export async function Footer() {
             {site.phones.map((phone) => (
               <li key={phone}>
                 <Phone size={15} aria-hidden="true" />
-                <a href={telHref(phone)}>Call {phone}</a>
+                <a href={telHref(phone)}>{common("callNumber", { phone })}</a>
               </li>
             ))}
             <li>
               <Mail size={15} aria-hidden="true" />
-              <a href={`mailto:${site.email}`}>Email {site.email}</a>
+              <a href={`mailto:${site.email}`}>{common("emailAddress", { email: site.email })}</a>
             </li>
             <li>
               <Clock size={15} aria-hidden="true" />
-              <span>Monday–Friday 9 AM–5 PM</span>
+              <span>{common("openingHours")}</span>
             </li>
           </ul>
         </div>
 
         <div className="footer-cta">
-          <h4>Urgent help</h4>
+          <h4>{common("urgentHelp")}</h4>
           <CrisisNotice className="is-dark" />
         </div>
       </div>
@@ -87,7 +85,7 @@ export async function Footer() {
               <Link key={link.href} href={link.href}>{t(link.label)}</Link>
             ))}
           <a href="#main-content" className="footer-top-link">
-            Back to top <ArrowUp size={13} aria-hidden="true" />
+            {common("backToTop")} <ArrowUp size={13} aria-hidden="true" />
           </a>
         </div>
       </div>

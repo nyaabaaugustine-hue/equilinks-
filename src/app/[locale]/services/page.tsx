@@ -7,31 +7,38 @@ import { ConversationButton } from "@/components/ConversationButton";
 import { CtaBand } from "@/components/CtaBand";
 import { services, concerns } from "@/content/services";
 import { localeAlternates } from "@/lib/localeMetadata";
+import { getLocale, getTranslations } from "next-intl/server";
+import { localizeConcerns, localizeServices } from "@/content/serviceTranslations";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
+  const t = await getTranslations("ServicesPage");
   return {
-    title: "Our Services",
-    description:
-      "Counselling, couples and family support, child and adolescent services, psychological assessment and workplace wellbeing, delivered in Accra and online.",
+    title: t("metaTitle"),
+    description: t("metaDescription"),
     alternates: localeAlternates("/services", locale)
   };
 }
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const locale = await getLocale();
+  const navigation = await getTranslations("Navigation");
+  const t = await getTranslations("ServicesPage");
+  const localizedServices = localizeServices(services, locale);
+  const localizedConcerns = localizeConcerns(concerns, locale);
   return (
     <>
-      <Breadcrumbs items={[{ label: "Services" }]} />
+      <Breadcrumbs items={[{ label: navigation("services") }]} />
 
       <section className="page-hero page-hero--mark">
         <div className="page-hero-mark" aria-hidden="true">
           <Image src="/images/services-art.jpg" alt="" fill sizes="(max-width: 860px) 170px, 320px" />
         </div>
-        <span className="eyebrow">Our services</span>
-        <h1>Support for the <em>whole person.</em></h1>
-        <p>Different people need different kinds of support. Every pathway begins with listening: explore the six areas below, or get in touch and we will help you find the right starting point.</p>
-        <ul className="jump-list" aria-label="Jump to a service">
-          {services.map((service) => (
+        <span className="eyebrow">{t("eyebrow")}</span>
+        <h1>{t.rich("title", { em: (chunks) => <em>{chunks}</em> })}</h1>
+        <p>{t("intro")}</p>
+        <ul className="jump-list" aria-label={t("jumpLabel")}>
+          {localizedServices.map((service) => (
             <li key={service.id}>
               <a href={`#${service.id}`}>{service.cardTitle}</a>
             </li>
@@ -41,16 +48,16 @@ export default function ServicesPage() {
 
       <section className="service-stories section-pad">
         <div className="stories-list">
-          {services.map((service) => (
+          {localizedServices.map((service) => (
             <article className="service-story" id={service.id} key={service.id}>
               <div className="story-body">
-                <span className="eyebrow">Support pathway {service.n}</span>
+                <span className="eyebrow">{t("pathway", { number: service.n })}</span>
                 <h2>
                   <Link href={`/services/${service.id}`}>{service.title}</Link>
                 </h2>
                 <p>{service.desc}</p>
-                <p className="story-who"><strong>Who it may support:</strong> {service.who}</p>
-                <Link href={`/services/${service.id}`} className="text-link">Explore this service <ArrowRight size={15} aria-hidden="true"/></Link>
+                <p className="story-who"><strong>{t("whoMaySupport")}</strong> {service.who}</p>
+                <Link href={`/services/${service.id}`} className="text-link">{t("exploreService")} <ArrowRight size={15} aria-hidden="true"/></Link>
               </div>
               <div className="story-media">
                 <Image
@@ -68,27 +75,27 @@ export default function ServicesPage() {
 
       <section className="help-section section-pad" id="concerns">
         <div className="help-intro">
-          <span className="eyebrow">Areas we can help with</span>
-          <h2>Some of the concerns people bring</h2>
-          <p>If you are unsure where to start, these are some of the concerns people bring to Equilinks. You do not need to have the words yet to reach out.</p>
-          <ConversationButton className="text-link" mode="enquiry" ariaLabel="Start a conversation with the Equilinks team" />
+          <span className="eyebrow">{t("concernsEyebrow")}</span>
+          <h2>{t("concernsTitle")}</h2>
+          <p>{t("concernsText")}</p>
+          <ConversationButton className="text-link" mode="enquiry" ariaLabel={t("startConversationAria")} />
         </div>
         <ul className="topic-list">
-          {concerns.map((concern) => (
+          {localizedConcerns.map((concern) => (
             <li className="topic-item" key={concern}>{concern}</li>
           ))}
         </ul>
       </section>
 
       <CtaBand
-        eyebrow="Not sure where to begin?"
-        title={<>Tell us what kind of support you are <em>looking for.</em></>}
-        text="The team can guide your enquiry and explain what happens next, without any obligation to book."
+        eyebrow={t("ctaEyebrow")}
+        title={t.rich("ctaTitle", { em: (chunks) => <em>{chunks}</em> })}
+        text={t("ctaText")}
         photo="/images/practice-building.jpg?v=20261226"
       >
-        <ConversationButton mode="enquiry" ariaLabel="Start a conversation with Equilinks" />
+        <ConversationButton mode="enquiry" ariaLabel={t("startConversationAria")} />
         <Link href="/book" className="button button-ghost">
-          How requests work <ArrowRight size={16} aria-hidden="true" />
+          {t("howRequests")} <ArrowRight size={16} aria-hidden="true" />
         </Link>
       </CtaBand>
     </>

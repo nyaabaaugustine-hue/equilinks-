@@ -1,6 +1,7 @@
 "use client";
 
 import { MessageCircle } from "lucide-react";
+import { useTranslations } from "next-intl";
 import {
   useConversation,
   type OpenConversationOptions
@@ -24,6 +25,7 @@ export function ConversationButton({
   onBeforeOpen
 }: ConversationButtonProps) {
   const { openForm } = useConversation();
+  const t = useTranslations("Common");
 
   return (
     <button
@@ -37,7 +39,7 @@ export function ConversationButton({
     >
       {children ?? (
         <>
-          Start a conversation <MessageCircle size={17} aria-hidden="true" />
+          {t("startConversation")} <MessageCircle size={17} aria-hidden="true" />
         </>
       )}
     </button>

@@ -17,6 +17,8 @@ import { SectionTitle } from "@/components/SectionTitle";
 import { homepageServices, concerns, pathwayCountLabel, services } from "@/content/services";
 import { directionsUrl, site, telHref } from "@/content/site";
 import { localeAlternates } from "@/lib/localeMetadata";
+import { getLocale } from "next-intl/server";
+import { localizeConcerns, localizeServices } from "@/content/serviceTranslations";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -28,7 +30,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-export default function HomePage() {
+export default async function HomePage() {
+  const locale = await getLocale();
+  const localizedServices = localizeServices(services, locale);
+  const localizedHomepageServices = localizeServices(homepageServices, locale);
+  const localizedConcerns = localizeConcerns(concerns, locale);
   return (
     <>
       <section className="hero-v2">
@@ -89,9 +95,9 @@ export default function HomePage() {
         </ul>
       </section>
 
-      <ConcernRibbon items={concerns} />
+      <ConcernRibbon items={localizedConcerns} />
 
-      <PathwayTheatre services={services} />
+      <PathwayTheatre services={localizedServices} />
 
       <section className="pathway-video section-pad" aria-labelledby="pathway-video-title">
         <div className="pathway-video-shell">
@@ -142,7 +148,7 @@ export default function HomePage() {
               discuss with you:
             </p>
             <ul className="concern-list concern-list--chips">
-              {concerns.map((concern) => (
+              {localizedConcerns.map((concern) => (
                 <li key={concern}>{concern}</li>
               ))}
             </ul>
@@ -175,7 +181,7 @@ export default function HomePage() {
             </Link>
           }
         />
-        <ServiceIndex services={homepageServices} />
+        <ServiceIndex services={localizedHomepageServices} />
         <p className="index-note">
           Also offered: <Link href="/services/groups">group support</Link> and{" "}
           <Link href="/services/workplace">workplace wellbeing</Link> for organisations.

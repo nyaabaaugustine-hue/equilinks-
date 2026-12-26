@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { BookingForm } from "@/components/BookingForm";
 import { ContactForm } from "@/components/ContactForm";
 import { useScrollLock } from "@/hooks/useScrollLock";
@@ -45,6 +46,7 @@ export function ConversationDialogProvider({ children }: { children: React.React
   const pointerStartedOutside = useRef(false);
   const triggerRef = useRef<HTMLElement | null>(null);
   const pathname = usePathname();
+  const t = useTranslations("Common");
   const [state, setState] = useState<ConversationState | null>(null);
 
   useScrollLock(state !== null);
@@ -105,10 +107,10 @@ export function ConversationDialogProvider({ children }: { children: React.React
 
   const value = useMemo(() => ({ openForm, closeForm }), [openForm, closeForm]);
   const isEnquiry = state?.mode === "enquiry";
-  const title = isEnquiry ? "Start a conversation" : "Request an appointment";
+  const title = isEnquiry ? t("enquiryDialogTitle") : t("appointmentDialogTitle");
   const description = isEnquiry
-    ? "Tell us what you would like to ask. The team will reply during opening hours."
-    : "Share the details needed to arrange a conversation. Submission does not confirm an appointment.";
+    ? t("enquiryDialogDescription")
+    : t("appointmentDialogDescription");
 
   return (
     <ConversationContext.Provider value={value}>
@@ -135,13 +137,13 @@ export function ConversationDialogProvider({ children }: { children: React.React
         {state && (
           <>
             {/* Outside the scrolling shell so it stays reachable on a long form. */}
-            <button type="button" className="dialog-close" onClick={closeForm} aria-label="Close form">
+            <button type="button" className="dialog-close" onClick={closeForm} aria-label={t("closeForm")}>
               <X size={20} aria-hidden="true" />
             </button>
 
             <div className="dialog-shell" ref={shellRef}>
               <div className="dialog-header">
-                <span className="eyebrow">{isEnquiry ? "General enquiry" : "Appointments"}</span>
+                <span className="eyebrow">{isEnquiry ? t("generalEnquiry") : t("appointments")}</span>
                 <h2 id="conversation-dialog-title" ref={headingRef} tabIndex={-1}>{title}</h2>
                 <p id="conversation-dialog-description">{description}</p>
               </div>

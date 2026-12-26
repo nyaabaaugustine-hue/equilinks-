@@ -6,95 +6,55 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { CrisisNotice } from "@/components/CrisisNotice";
 import { localeAlternates } from "@/lib/localeMetadata";
+import { getTranslations } from "next-intl/server";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
+  const t = await getTranslations("FaqPage");
   return {
-    title: "Questions & Answers",
-    description:
-      "Answers to common questions about requesting an appointment, confidentiality, first sessions, online sessions and fees at Equilinks.",
+    title: t("metaTitle"),
+    description: t("metaDescription"),
     alternates: localeAlternates("/faq", locale)
   };
 }
 
-const faqGroups = [
-  {
-    label: "Appointments",
-    items: [
-      {
-        q: "How do I request an appointment?",
-        a: "Use the appointment request form or call the practice during opening hours. The team will contact you to discuss availability and answer your questions. Submitting a request does not confirm an appointment."
-      },
-      {
-        q: "Do I need a referral?",
-        a: "No referral is needed to make an enquiry. Some assessments and organisational services involve additional information, which the team will explain before anything is arranged."
-      },
-      {
-        q: "How long will I wait to hear back?",
-        a: "The team responds during opening hours. If you need help urgently, please use the emergency information on this page rather than waiting for a reply."
-      }
-    ]
-  },
-  {
-    label: "Sessions and confidentiality",
-    items: [
-      {
-        q: "Is what I share confidential?",
-        a: "Conversations with a practitioner are confidential, within the professional limits that apply to counselling and psychology. The practice will explain those limits clearly before your first appointment."
-      },
-      {
-        q: "What happens in a first session?",
-        a: "A first session is usually a conversation about what brings you in, what you would like to be different, and how the practitioner can help. It is also a chance to ask questions and decide whether the fit feels right."
-      },
-      {
-        q: "Do you offer online sessions?",
-        a: "Online sessions can be discussed when you make your request. Tell the team your preference and they will explain what is currently available."
-      }
-    ]
-  },
-  {
-    label: "Fees and practicalities",
-    items: [
-      {
-        q: "What does a session cost?",
-        a: "Fees are confirmed by the practice before an appointment is booked. Contact the team for current fees and payment options."
-      }
-    ]
-  },
-  {
-    label: "Asking for someone else",
-    items: [
-      {
-        q: "Can I ask about support for someone else?",
-        a: "You can contact the practice to ask about options. The team will explain what is possible and what consent is needed, particularly for children and young people."
-      }
-    ]
-  }
-];
+export default async function FaqPage() {
+  const t = await getTranslations("FaqPage");
+  const navigation = await getTranslations("Navigation");
+  const faqGroups = [
+    {
+      label: t("appointments"),
+      items: [1, 2, 3].map((number) => ({ q: t(`q${number}`), a: t(`a${number}`) }))
+    },
+    {
+      label: t("sessions"),
+      items: [4, 5, 6].map((number) => ({ q: t(`q${number}`), a: t(`a${number}`) }))
+    },
+    { label: t("fees"), items: [{ q: t("q7"), a: t("a7") }] },
+    { label: t("askingForSomeone"), items: [{ q: t("q8"), a: t("a8") }] }
+  ];
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqGroups.flatMap((group) =>
+      group.items.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a }
+      }))
+    )
+  };
 
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqGroups.flatMap((group) =>
-    group.items.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: { "@type": "Answer", text: item.a }
-    }))
-  )
-};
-
-export default function FaqPage() {
   return (
     <div className="faq-page">
-      <Breadcrumbs items={[{ label: "FAQ" }]} />
+      <Breadcrumbs items={[{ label: navigation("faq") }]} />
       <section className="page-hero page-hero--art page-hero--faq">
         <div className="page-hero-art" aria-hidden="true">
           <Image src="/images/faq-hero.jpg" alt="" fill sizes="(max-width: 860px) 100vw, (max-width: 1666px) 54vw, 900px" />
         </div>
-        <span className="eyebrow">Questions &amp; answers</span>
-        <h1>Clear answers, <em>before you begin.</em></h1>
-        <p>Common questions about appointments, confidentiality, sessions and fees. If yours is not here, the team is glad to help.</p>
+        <span className="eyebrow">{t("eyebrow")}</span>
+        <h1>{t.rich("title", { em: (chunks) => <em>{chunks}</em> })}</h1>
+        <p>{t("intro")}</p>
       </section>
 
       <section className="section-pad">
@@ -119,7 +79,7 @@ export default function FaqPage() {
 
         <div className="center-action">
           <Link href="/contact" className="button button-primary">
-            Ask the team <ArrowRight size={16} aria-hidden="true" />
+            {t("askTeam")} <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>
       </section>

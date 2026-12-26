@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import "flag-icons/css/flag-icons.min.css";
+import "../language-flags.css";
 import "../globals.css";
 import "../ui-refresh.css";
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { Footer } from "@/components/Footer";
@@ -117,6 +117,7 @@ export default async function RootLayout({ children, params }: { children: React
   const { locale } = await params;
   setRequestLocale(locale);
   const messages = await getMessages();
+  const common = await getTranslations("Common");
   return (
     <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={`${display.variable} ${body.variable}`}>
       {/* Browser extensions (ClickUp, ColorZilla) add attributes to <body> before hydration;
@@ -124,7 +125,7 @@ export default async function RootLayout({ children, params }: { children: React
       <body suppressHydrationWarning>
         <NextIntlClientProvider messages={messages}>
         <ConversationDialogProvider>
-          <a className="skip-link" href="#main-content">Skip to main content</a>
+          <a className="skip-link" href="#main-content">{common("skipToMain")}</a>
           <AnnouncementBar />
           <Navbar />
           <main id="main-content" tabIndex={-1}>

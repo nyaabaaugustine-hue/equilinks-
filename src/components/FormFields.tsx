@@ -1,6 +1,9 @@
 "use client";
 
+"use client";
+
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useTranslations } from "next-intl";
 import type { FieldErrors } from "@/lib/validation";
 
 const cx = (...values: Array<string | false | undefined>) => values.filter(Boolean).join(" ");
@@ -250,12 +253,13 @@ export function FieldError({ id, children }: { id?: string; children: ReactNode 
 }
 
 export function RequiredLegend({ className }: { className?: string }) {
+  const t = useTranslations("Forms");
   return (
     <p className={cx("required-legend", className)}>
       <span className="req-mark" aria-hidden="true">
         *
       </span>{" "}
-      Required field
+      {t("requiredField")}
     </p>
   );
 }
@@ -269,12 +273,13 @@ export function ErrorSummary({
   labels: Record<string, string>;
   anchorPrefix?: string;
 }) {
+  const t = useTranslations("Forms");
   const entries = Object.entries(errors);
   if (entries.length === 0) return null;
 
   return (
     <div className="error-summary" role="alert">
-      <strong>Some details need attention</strong>
+      <strong>{t("errorHeading")}</strong>
       <ul>
         {entries.map(([field, message]) => (
           <li key={field}>

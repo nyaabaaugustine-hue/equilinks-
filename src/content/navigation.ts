@@ -1,4 +1,5 @@
 export type NavLink = { label: string; href: string };
+export type ServiceMenuLink = NavLink & { translationKey: string };
 export type NavGroup = { label: string; links: NavLink[] };
 
 /**
@@ -13,13 +14,13 @@ export const navLinks: NavLink[] = [
 ];
 
 /** Short labels for the desktop services panel; full titles live on the pages. */
-export const serviceMenu: NavLink[] = [
-  { label: "Individual counselling", href: "/services/individual" },
-  { label: "Couples & family support", href: "/services/family" },
-  { label: "Child & adolescent services", href: "/services/children" },
-  { label: "Psychological assessments", href: "/services/assessments" },
-  { label: "Group support", href: "/services/groups" },
-  { label: "Workplace wellbeing & EAP", href: "/services/workplace" }
+export const serviceMenu: ServiceMenuLink[] = [
+  { label: "Individual counselling", translationKey: "serviceIndividual", href: "/services/individual" },
+  { label: "Couples & family support", translationKey: "serviceFamily", href: "/services/family" },
+  { label: "Child & adolescent services", translationKey: "serviceChildren", href: "/services/children" },
+  { label: "Psychological assessments", translationKey: "serviceAssessment", href: "/services/assessments" },
+  { label: "Group support", translationKey: "serviceGroups", href: "/services/groups" },
+  { label: "Workplace wellbeing & EAP", translationKey: "serviceWorkplace", href: "/services/workplace" }
 ];
 
 /** Mobile navigation is grouped so six destinations can be scanned in one pass. */

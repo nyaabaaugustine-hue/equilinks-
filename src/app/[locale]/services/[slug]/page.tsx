@@ -13,11 +13,13 @@ import { FirstSession } from "@/components/FirstSession";
 import { FormatCompare } from "@/components/FormatCompare";
 import { JsonLd } from "@/components/JsonLd";
 import { ReferralBlock } from "@/components/ReferralBlock";
-import { ServiceFaq, serviceFaqEntries } from "@/components/ServiceFaq";
+import { ServiceFaq, serviceFaqEntries, type ServiceFaqCopy } from "@/components/ServiceFaq";
 import { ServiceRouter } from "@/components/ServiceRouter";
 import { getService, services } from "@/content/services";
 import { site, telHref } from "@/content/site";
 import { localeAlternates } from "@/lib/localeMetadata";
+import { localizeService } from "@/content/serviceTranslations";
+import { getTranslations } from "next-intl/server";
 
 type Params = { slug: string };
 
@@ -39,7 +41,8 @@ function accentTitle(title: string) {
 
 export async function generateMetadata({ params }: { params: Promise<Params & { locale: string }> }): Promise<Metadata> {
   const { locale, slug } = await params;
-  const service = getService(slug);
+  const source = getService(slug);
+  const service = source ? localizeService(source, locale) : undefined;
   if (!service) return {};
 
   return {
@@ -54,13 +57,45 @@ export async function generateMetadata({ params }: { params: Promise<Params & { 
   };
 }
 
-export default async function ServiceDetailPage({ params }: { params: Promise<Params> }) {
-  const { slug } = await params;
-  const service = getService(slug);
-  if (!service) notFound();
+export default async function ServiceDetailPage({ params }: { params: Promise<Params & { locale: string }> }) {
+  const { locale, slug } = await params;
+  const source = getService(slug);
+  if (!source) notFound();
+  const service = localizeService(source, locale);
+  const navigation = await getTranslations("Navigation");
+  const details = await getTranslations("ServiceDetails");
+  const servicesCopy = await getTranslations("ServicesPage");
+  const common = await getTranslations("Common");
+  const localizedServices = services.map((item) => localizeService(item, locale));
+  const localizedFormats = service.formats.map((format) => {
+    switch (format) {
+      case "In-person at Sakumono":
+        return details("inPerson");
+      case "Online, discussed at enquiry":
+        return details("onlineAtEnquiry");
+      case "On-site at your organisation":
+        return details("onSite");
+      case "Clinic-based at Sakumono":
+        return details("clinic");
+      default:
+        return format;
+    }
+  });
+  const serviceFaqCopy: ServiceFaqCopy = {
+    formatQuestion: details("faqFormatQ"),
+    formatSingle: details("faqFormatSingle"),
+    formatMultiple: details("faqFormatMultiple"),
+    shared: [
+      { q: details("faqStartQ"), a: details("faqStartA") },
+      { q: details("faqFeesQ"), a: details("faqFeesA") },
+      { q: details("faqOtherQ"), a: details("faqOtherA") }
+    ],
+    faqTitle: details("faqTitle"),
+    heading: details.rich("faqHeading", { em: (chunks) => <em>{chunks}</em> })
+  };
 
   const related = service.related
-    .map((id) => getService(id))
+    .map((id) => localizedServices.find((item) => item.id === id))
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
   const serviceJsonLd = {
@@ -86,7 +121,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "@id": `${site.url}/services/${service.id}#faq`,
-    mainEntity: serviceFaqEntries(service.faq, service.formats).map((item) => ({
+    mainEntity: serviceFaqEntries(service.faq, localizedFormats, serviceFaqCopy).map((item) => ({
       "@type": "Question",
       name: item.q,
       acceptedAnswer: { "@type": "Answer", text: item.a }
@@ -95,14 +130,14 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
 
   return (
     <>
-      <Breadcrumbs items={[{ label: "Services", href: "/services" }, { label: service.title }]} />
+      <Breadcrumbs items={[{ label: navigation("services"), href: "/services" }, { label: service.title }]} />
 
       <ServiceRouter />
 
-      <nav className="sibling-switcher" aria-label="All services">
-        <span className="eyebrow">All support pathways</span>
+      <nav className="sibling-switcher" aria-label={details("allServices")}>
+        <span className="eyebrow">{details("allPathways")}</span>
         <ul>
-          {services.map((item) => (
+          {localizedServices.map((item) => (
             <li key={item.id}>
               <Link href={`/services/${item.id}`} aria-current={item.id === service.id ? "page" : undefined}>
                 {item.cardTitle}
@@ -114,20 +149,20 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
 
       <section className="service-detail-hero">
         <div className="service-detail-copy">
-          <span className="eyebrow">Support pathway {service.n}</span>
+          <span className="eyebrow">{servicesCopy("pathway", { number: service.n })}</span>
           <h1>{accentTitle(service.title)}</h1>
           <p className="service-detail-lede">{service.intro}</p>
           <div className="hero-actions">
             <ConversationButton
-              service={service.bookingOption}
-              ariaLabel={`Start a conversation about ${service.title}`}
+              service={source.bookingOption}
+              ariaLabel={details("startConversationAbout", { service: service.title })}
             />
             <a href={telHref(site.phones[0])} className="button button-outline">
-              <Phone size={15} aria-hidden="true" /> Call {site.phones[0]}
+              <Phone size={15} aria-hidden="true" /> {details("call")} {site.phones[0]}
             </a>
           </div>
           <p className="service-detail-note">
-            Submitting a request does not confirm an appointment; the team will follow up to discuss availability.
+            {details("requestNote")}
           </p>
         </div>
         <div className="service-detail-media">
@@ -143,8 +178,8 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
 
       <section className="service-detail-body section-pad">
         <div>
-          <span className="eyebrow">What this can include</span>
-          <h2>Support shaped around <em>your situation.</em></h2>
+          <span className="eyebrow">{details("whatIncludes")}</span>
+          <h2>{details.rich("supportTitle", { em: (chunks) => <em>{chunks}</em> })}</h2>
           <ul className="detail-list">
             {service.includes.map((item) => (
               <li key={item}>{item}</li>
@@ -152,40 +187,40 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
           </ul>
         </div>
 
-        <aside className="detail-facts" aria-label="Service details">
-          <span className="eyebrow">At a glance</span>
+        <aside className="detail-facts" aria-label={details("atGlance")}>
+          <span className="eyebrow">{details("atGlance")}</span>
           <dl>
             <div className="fact-row">
-              <dt>Format</dt>
-              <dd>{service.formats.join(" · ")}</dd>
+              <dt>{details("format")}</dt>
+              <dd>{localizedFormats.join(" · ")}</dd>
             </div>
             <div className="fact-row">
-              <dt>Who it may support</dt>
+              <dt>{details("whoMaySupport")}</dt>
               <dd>{service.who}</dd>
             </div>
             <div className="fact-row">
-              <dt>Session length</dt>
-              <dd>Confirmed with the practice before booking</dd>
+              <dt>{details("sessionLength")}</dt>
+              <dd>{details("confirmedBeforeBooking")}</dd>
             </div>
             <div className="fact-row">
-              <dt>Fees</dt>
+              <dt>{details("fees")}</dt>
               <dd>
-                Confirmed by the practice before an appointment is booked.{" "}
+                {details("feesText")}{" "}
                 <ConversationButton
                   className="inline-button"
                   mode="enquiry"
-                  ariaLabel="Ask the team about fees and payment options"
+                  ariaLabel={details("askFeesAria")}
                 >
-                  Ask the team
+                  {details("askTeam")}
                 </ConversationButton>{" "}
-                for current fees and payment options.
+                {details("feesOptions")}
               </dd>
             </div>
           </dl>
 
           {service.secondaryLink && (
             <Link href={service.secondaryLink.href} className="text-link">
-              {service.secondaryLink.label} <ArrowRight size={15} aria-hidden="true" />
+              {details("secondaryCorporate")} <ArrowRight size={15} aria-hidden="true" />
             </Link>
           )}
           <CrisisNotice context={service.crisisLead} />
@@ -202,23 +237,23 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
         <ConcernLinks concerns={service.concerns} />
       )}
 
-      <ServiceFaq items={service.faq} formats={service.formats} />
+      <ServiceFaq items={service.faq} formats={localizedFormats} copy={serviceFaqCopy} />
 
       <ReferralBlock />
 
       {related.length > 0 && (
         <section className="related-services section-pad">
-          <span className="eyebrow">Related support</span>
-          <h2>Other ways we can help</h2>
+          <span className="eyebrow">{details("related")}</span>
+          <h2>{details("otherWays")}</h2>
           <div className="related-grid">
             {related.map((item) => (
               <Link key={item.id} href={`/services/${item.id}`} className="related-card">
                 <span aria-hidden="true">{item.n}</span>
                 <h3>{item.cardTitle}</h3>
                 <p>{item.cardDescription}</p>
-                <p className="related-who"><strong>Who it may support:</strong> {item.who}</p>
+                <p className="related-who"><strong>{details("whoMaySupportColon")}</strong> {item.who}</p>
                 <span className="text-link">
-                  Read more <ArrowRight size={14} aria-hidden="true" />
+                  {details("readMore")} <ArrowRight size={14} aria-hidden="true" />
                 </span>
               </Link>
             ))}
@@ -227,13 +262,13 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
       )}
 
       <CtaBand
-        eyebrow="Not sure which service fits?"
-        title={<>Tell us what is happening, in <em>your own words.</em></>}
-        text="The team can guide your enquiry and suggest a starting point, with no obligation to book."
+        eyebrow={details("ctaEyebrow")}
+        title={details.rich("ctaTitle", { em: (chunks) => <em>{chunks}</em> })}
+        text={details("ctaText")}
       >
-        <ConversationButton mode="enquiry" ariaLabel="Start a conversation with Equilinks" />
+        <ConversationButton mode="enquiry" ariaLabel={common("startConversation")} />
         <Link href="/book" className="button button-ghost">
-          How requests work <ArrowRight size={16} aria-hidden="true" />
+          {details("howRequests")} <ArrowRight size={16} aria-hidden="true" />
         </Link>
       </CtaBand>
 

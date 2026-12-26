@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { ContactPageClient } from "@/components/ContactPageClient";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { localeAlternates } from "@/lib/localeMetadata";
+import { getTranslations } from "next-intl/server";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
+  const t = await getTranslations("ContactPage");
   return {
-    title: "Contact Equilinks",
-    description:
-      "Contact Equilinks in Sakumono, Accra: phone, email, opening hours, directions and a private enquiry form.",
+    title: t("metaTitle"),
+    description: t("metaDescription"),
     alternates: localeAlternates("/contact", locale)
   };
 }
@@ -19,5 +21,11 @@ export default async function ContactPage({
 }) {
   const params = await searchParams;
   const corporate = params.type === "corporate";
-  return <ContactPageClient initialCorporate={corporate} />;
+  const t = await getTranslations("Navigation");
+  return (
+    <>
+      <Breadcrumbs items={[{ label: t("contact") }]} />
+      <ContactPageClient initialCorporate={corporate} />
+    </>
+  );
 }

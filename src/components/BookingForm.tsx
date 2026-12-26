@@ -2,6 +2,7 @@
 
 import { Link } from "@/i18n/navigation";
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { CheckCircle2 } from "lucide-react";
 import { validateAppointment, type FieldErrors } from "@/lib/validation";
 import { bookingServices } from "@/content/services";
@@ -18,15 +19,6 @@ import {
 type Status = { kind: "idle" | "error" | "success"; message: string; reference?: string };
 
 const FIELD_ORDER = ["fullName", "email", "phone", "service", "preferredDate", "consent"] as const;
-
-const FIELD_LABELS: Record<string, string> = {
-  fullName: "Full name",
-  email: "Email address",
-  phone: "Phone number",
-  service: "Service",
-  preferredDate: "Preferred date",
-  consent: "Permission to contact you"
-};
 
 const DRAFT_KEY = "equilinks.appointment.draft";
 const SUBMISSION_TIMEOUT_MS = 15_000;
@@ -49,6 +41,53 @@ const MIN_DATE = now.toISOString().slice(0, 10);
 const MAX_DATE = windowEnd.toISOString().slice(0, 10);
 
 export function BookingForm({ defaultService }: { defaultService?: string } = {}) {
+  const t = useTranslations("Forms");
+  const fieldLabels: Record<string, string> = {
+    fullName: t("fullName"),
+    email: t("emailAddress"),
+    phone: t("phoneNumber"),
+    service: t("service"),
+    preferredDate: t("preferredDate"),
+    consent: t("permission")
+  };
+  const serviceOptions = [
+    { value: "Individual counselling", label: t("bookingIndividual") },
+    { value: "Couples or family support", label: t("bookingFamily") },
+    { value: "Child or adolescent services", label: t("bookingChild") },
+    { value: "Psychological assessment", label: t("bookingAssessment") },
+    { value: "Group support", label: t("bookingGroup") },
+    { value: "Corporate or institutional enquiry", label: t("bookingCorporate") },
+    { value: "Not sure yet", label: t("notSure") }
+  ] as const;
+  const formatOptions = [
+    { value: "In-person", label: t("inPerson") },
+    { value: "Online", label: t("online") },
+    { value: "Discuss with the team", label: t("discussWithTeam") }
+  ] as const;
+  const timeOptions = [
+    { value: "No preference", label: t("noPreference") },
+    { value: "Morning (9 AM – 12 PM)", label: t("morning") },
+    { value: "Afternoon (12 PM – 5 PM)", label: t("afternoon") }
+  ] as const;
+  const contactOptions = [
+    { value: "Phone call", label: t("phoneCall") },
+    { value: "WhatsApp", label: t("whatsapp") },
+    { value: "Email", label: t("email") }
+  ] as const;
+  const localizeErrors = (fieldErrors: FieldErrors): FieldErrors =>
+    Object.fromEntries(
+      Object.entries(fieldErrors).map(([field, message]) => {
+        const errorMessages: Record<string, string> = {
+          fullName: t("enterName"),
+          email: t("invalidEmail"),
+          phone: t("invalidPhone"),
+          service: t("chooseService"),
+          preferredDate: t("chooseDate", { days: 90 }),
+          consent: t("confirmContact")
+        };
+        return [field, errorMessages[field] ?? message];
+      })
+    );
   const initialService =
     defaultService && (bookingServices as readonly string[]).includes(defaultService) ? defaultService : "";
   const formRef = useRef<HTMLFormElement>(null);
@@ -143,7 +182,7 @@ export function BookingForm({ defaultService }: { defaultService?: string } = {}
 
     const check = validateAppointment(payload);
     if (!check.ok) {
-      setErrors(check.errors);
+      setErrors(localizeErrors(check.errors));
       setStatus({ kind: "error", message: "" });
       focusFirstError(check.errors);
       return;
@@ -175,18 +214,18 @@ export function BookingForm({ defaultService }: { defaultService?: string } = {}
 
       if (!response.ok) {
         if (result.errors) {
-          setErrors(result.errors);
+          setErrors(localizeErrors(result.errors));
           focusFirstError(result.errors);
-          setStatus({ kind: "error", message: result.error || "Please check the highlighted fields." });
+          setStatus({ kind: "error", message: result.error || t("checkHighlighted") });
         } else {
-          throw new Error(result.error || "We could not send your request. Please try again or call the practice.");
+          throw new Error(result.error || t("sendAppointmentError"));
         }
         return;
       }
 
       setStatus({
         kind: "success",
-        message: "Your request has been received. The team will contact you to confirm availability.",
+        message: t("requestReceived"),
         reference: result.reference
       });
       submissionKey.current = newSubmissionKey();
@@ -204,10 +243,10 @@ export function BookingForm({ defaultService }: { defaultService?: string } = {}
       setStatus({
         kind: "error",
         message: timedOut
-          ? `The request took too long to send. Please check your connection and try again, or call the practice on ${site.phones[0]}.`
+          ? t("requestTimeout", { phone: site.phones[0] })
           : error instanceof Error
             ? error.message
-            : "Something went wrong. Please try again or call the practice."
+            : t("genericError")
       });
     } finally {
       window.clearTimeout(timeout);
@@ -226,117 +265,117 @@ export function BookingForm({ defaultService }: { defaultService?: string } = {}
     >
       <div className="hp-field" aria-hidden="true">
         <label>
-          Company website
+          {t("companyWebsite")}
           <input name="companyWebsite" type="text" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
 
       {restored && (
         <p className="field-hint" role="status">
-          We restored the contact details you entered earlier. Please check they are still correct.
+          {t("restoredDraft")}
         </p>
       )}
 
       <RequiredLegend />
 
-      <ErrorSummary errors={errors} labels={FIELD_LABELS} />
+      <ErrorSummary errors={errors} labels={fieldLabels} />
 
       <div className="form-grid">
         <TextField
           id="fullName"
           name="fullName"
-          label="Full name"
+          label={t("fullName")}
           required
           autoComplete="name"
-          placeholder="Your name"
+          placeholder={t("yourNamePlaceholder")}
           error={errors.fullName}
         />
 
         <TextField
           id="email"
           name="email"
-          label="Email address"
+          label={t("emailAddress")}
           type="email"
           required
           autoComplete="email"
           inputMode="email"
-          placeholder="you@example.com"
+          placeholder={t("emailPlaceholder")}
           error={errors.email}
         />
 
         <TextField
           id="phone"
           name="phone"
-          label="Phone number"
+          label={t("phoneNumber")}
           type="tel"
           required
           autoComplete="tel"
           inputMode="tel"
-          placeholder="Enter your phone number"
-          hint="Include your country code if calling from outside Ghana."
+          placeholder={t("phonePlaceholder")}
+          hint={t("phoneHint")}
           error={errors.phone}
         />
 
         <SelectField
           id="service"
           name="service"
-          label="Service"
+          label={t("service")}
           required
-          placeholder="Select a service"
-          options={bookingServices}
+          placeholder={t("selectService")}
+          options={serviceOptions}
           defaultValue={initialService}
-          hint="Not sure? Choose “Not sure yet” and the team will guide you."
+          hint={t("serviceHint")}
           error={errors.service}
         />
 
         <SelectField
           id="format"
           name="format"
-          label="Preferred appointment format"
-          options={["In-person", "Online", "Discuss with the team"]}
+          label={t("preferredFormat")}
+          options={formatOptions}
           defaultValue="In-person"
-          hint="A preference only — the team confirms what is available."
+          hint={t("formatHint")}
         />
 
         <TextField
           id="preferredDate"
           name="preferredDate"
-          label="Preferred date"
+          label={t("preferredDate")}
           type="date"
           required
           min={MIN_DATE}
           max={MAX_DATE}
-          hint="Dates are requests only; availability is confirmed by the practice."
+          hint={t("dateHint")}
           error={errors.preferredDate}
         />
 
         <SelectField
           id="preferredTime"
           name="preferredTime"
-          label="Preferred time"
-          options={["No preference", "Morning (9 AM – 12 PM)", "Afternoon (12 PM – 5 PM)"]}
+          label={t("preferredTime")}
+          options={timeOptions}
           defaultValue="No preference"
-          hint="Also a preference, not a booking."
+          hint={t("timeHint")}
         />
 
         <SelectField
           id="contactMethod"
           name="contactMethod"
-          label="Best way to reach you"
-          options={["Phone call", "WhatsApp", "Email"]}
+          label={t("contactPreference")}
+          options={contactOptions}
           defaultValue="Phone call"
         />
 
         <TextareaField
           id="message"
           name="message"
-          label="Anything else we should know?"
+          label={t("anythingElse")}
           full
           rows={3}
           maxLength={1000}
           showCount
-          placeholder="Optional. Please do not include sensitive clinical information."
-          hint="Please share only what is needed to arrange an appointment. Do not include diagnoses, trauma histories or other sensitive clinical details."
+          placeholder={t("optionalSensitive")}
+          hint={t("appointmentMessageHint")}
         />
       </div>
 
@@ -351,8 +390,8 @@ export function BookingForm({ defaultService }: { defaultService?: string } = {}
           aria-describedby={errors.consent ? "consent-error" : undefined}
         />
         <span>
-          I agree that Equilinks may use these details to respond to my request. I have read the{" "}
-          <Link href="/privacy">privacy notice</Link>.
+          {t("consentAppointment")}{" "}
+          <Link href="/privacy">{t("privacyNotice")}</Link>.
         </span>
       </label>
       {errors.consent && <FieldError id="consent-error">{errors.consent}</FieldError>}
@@ -360,10 +399,10 @@ export function BookingForm({ defaultService }: { defaultService?: string } = {}
       <div className="form-actions">
         <button className="button button-primary" type="submit" aria-disabled={busy} aria-busy={busy}>
           {busy ? <span className="spinner" aria-hidden="true" /> : null}
-          {busy ? "Sending request…" : "Submit appointment request"}
+          {busy ? t("sendingRequest") : t("submitAppointment")}
         </button>
         <p className="dialog-call">
-          Prefer to talk? <a href={telHref(site.phones[0])}>Call {site.phones[0]}</a> during opening hours.
+          {t("preferToTalk")} <a href={telHref(site.phones[0])}>{t("callNumber", { phone: site.phones[0] })}</a> {t("openingHoursShort")}
         </p>
       </div>
 
@@ -382,7 +421,7 @@ export function BookingForm({ defaultService }: { defaultService?: string } = {}
             <>
               <span className="reference">{status.reference}</span>
               <button type="button" className="inline-button" onClick={copyReference}>
-                {copied ? "Reference copied" : "Copy reference"}
+                {copied ? t("referenceCopied") : t("copyReference")}
               </button>
             </>
           )}
@@ -390,8 +429,7 @@ export function BookingForm({ defaultService }: { defaultService?: string } = {}
       </div>
 
       <small>
-        Submitting a request does not confirm an appointment. If you need urgent help, call 112 or go to the nearest
-        emergency department.
+        {t("requestDisclaimer")}
       </small>
     </form>
   );

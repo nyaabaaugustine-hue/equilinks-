@@ -1,0 +1,32 @@
+.fi {
+  display: inline-block;
+  width: 1.333333em;
+  line-height: 1em;
+  background-position: 50%;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.fi::before {
+  content: "\00a0";
+}
+
+.fi-gb {
+  background-image: url("../../node_modules/flag-icons/flags/4x3/gb.svg");
+}
+
+.fi-fr {
+  background-image: url("../../node_modules/flag-icons/flags/4x3/fr.svg");
+}
+
+.fi-es {
+  background-image: url("../../node_modules/flag-icons/flags/4x3/es.svg");
+}
+
+.fi-de {
+  background-image: url("../../node_modules/flag-icons/flags/4x3/de.svg");
+}
+
+.fi-sa {
+  background-image: url("../../node_modules/flag-icons/flags/4x3/sa.svg");
+}

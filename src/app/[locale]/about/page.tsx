@@ -5,29 +5,32 @@ import { ArrowRight, ShieldCheck, HeartHandshake, Stethoscope } from "lucide-rea
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ConversationButton } from "@/components/ConversationButton";
 import { localeAlternates } from "@/lib/localeMetadata";
+import { getTranslations } from "next-intl/server";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
+  const t = await getTranslations("AboutPage");
   return {
-    title: "About Equilinks",
-    description:
-      "Equilinks is a registered counselling and psychological practice in Ghana, supporting individuals, couples, families and organisations since 2011.",
+    title: t("metaTitle"),
+    description: t("metaDescription"),
     alternates: localeAlternates("/about", locale)
   };
 }
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const t = await getTranslations("AboutPage");
+  const navigation = await getTranslations("Navigation");
   return (
     <>
-      <Breadcrumbs items={[{ label: "About" }]} />
+      <Breadcrumbs items={[{ label: navigation("about") }]} />
 
       <section className="page-hero page-hero--art page-hero--about">
         <div className="page-hero-art" aria-hidden="true">
           <Image src="/images/about-hero.jpg?v=20261226" alt="" fill sizes="(max-width: 860px) 100vw, (max-width: 1666px) 54vw, 900px" />
         </div>
-        <span className="eyebrow">About Equilinks</span>
-        <h1>A place for understanding, <em>growth and change.</em></h1>
-        <p>EQUILINKS Counselling and Psychological Services is duly registered in Ghana and supports emotional wellbeing, mental health and healthy relationships for individuals, couples and organisations.</p>
+        <span className="eyebrow">{t("heroEyebrow")}</span>
+        <h1>{t.rich("heroTitle", { em: (chunks) => <em>{chunks}</em> })}</h1>
+        <p>{t("heroText")}</p>
       </section>
 
       <section className="about-split section-pad">
@@ -40,34 +43,34 @@ export default function AboutPage() {
           />
         </div>
         <div>
-          <span className="eyebrow">Our purpose</span>
-          <h2>Care that begins with <em>listening.</em></h2>
-          <p>We provide accessible, confidential and culturally responsive care in the Ghanaian context.</p>
-          <p>We support people through life crises including bereavement, divorce, separation, childhood sexual abuse, relationship issues, anger management, domestic violence and major trauma such as armed robbery or motor accident.</p>
-          <Link href="/services" className="text-link">Explore our services <ArrowRight size={16} aria-hidden="true" /></Link>
+          <span className="eyebrow">{t("purposeEyebrow")}</span>
+          <h2>{t.rich("purposeTitle", { em: (chunks) => <em>{chunks}</em> })}</h2>
+          <p>{t("purposeText1")}</p>
+          <p>{t("purposeText2")}</p>
+          <Link href="/services" className="text-link">{t("exploreServices")} <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
       </section>
 
       <section className="values-section section-pad">
         <div>
-          <span className="eyebrow">Our values</span>
-          <h2>Professional in practice. <em>Human at heart.</em></h2>
+          <span className="eyebrow">{t("valuesEyebrow")}</span>
+          <h2>{t.rich("valuesTitle", { em: (chunks) => <em>{chunks}</em> })}</h2>
         </div>
         <div className="values-grid">
           <article>
             <HeartHandshake aria-hidden="true" />
-            <h3>Empathy</h3>
-            <p>Meeting people with care, dignity and an open mind.</p>
+            <h3>{t("empathy")}</h3>
+            <p>{t("empathyText")}</p>
           </article>
           <article>
             <Stethoscope aria-hidden="true" />
-            <h3>Professionalism</h3>
-            <p>Clear information, responsible practice and respect for boundaries.</p>
+            <h3>{t("professionalism")}</h3>
+            <p>{t("professionalismText")}</p>
           </article>
           <article>
             <ShieldCheck aria-hidden="true" />
-            <h3>Confidentiality</h3>
-            <p>Taking privacy seriously and explaining how personal information is handled.</p>
+            <h3>{t("confidentiality")}</h3>
+            <p>{t("confidentialityText")}</p>
           </article>
         </div>
       </section>
@@ -91,28 +94,28 @@ export default function AboutPage() {
           />
         </div>
         <div className="expert-content">
-          <span className="eyebrow">Meet the expert</span>
-          <h2>Guidance grounded in <em>care and understanding.</em></h2>
-          <p className="expert-intro">Dr. May holds a PhD in Clinical Psychology.</p>
+          <span className="eyebrow">{t("meetExpert")}</span>
+          <h2>{t.rich("expertTitle", { em: (chunks) => <em>{chunks}</em> })}</h2>
+          <p className="expert-intro">{t("degree")}</p>
 
           <dl className="credential-list">
-            <div><dt>Registration</dt><dd>Member, Ghana Psychological Association (GPA)</dd></div>
-            <div><dt>Licence</dt><dd>Licensed to practise by the Ghana Psychology Council (GPC)</dd></div>
-            <div><dt>Public service</dt><dd>Board member, Review Tribunal of the Ghana Mental Health Authority (MHA)</dd></div>
-            <div><dt>Association role</dt><dd>Greater Accra regional representative, Ghana Psychological Association</dd></div>
-            <div><dt>Experience</dt><dd>Private practice for over a decade, with clinical, organisational, teaching and consulting work</dd></div>
+            <div><dt>{t("registration")}</dt><dd>{t("registrationText")}</dd></div>
+            <div><dt>{t("licence")}</dt><dd>{t("licenceText")}</dd></div>
+            <div><dt>{t("publicService")}</dt><dd>{t("publicServiceText")}</dd></div>
+            <div><dt>{t("associationRole")}</dt><dd>{t("associationRoleText")}</dd></div>
+            <div><dt>{t("experience")}</dt><dd>{t("experienceText")}</dd></div>
           </dl>
 
-          <p className="expert-note">An EAP provider since 2011 across corporate, banking, academic and institutional sectors. <Link href="/corporate-eap">Read about corporate EAP</Link>.</p>
-          <ConversationButton ariaLabel="Start a conversation about a consultation" />
+          <p className="expert-note">{t("expertNote")} <Link href="/corporate-eap">{t("readCorporate")}</Link>.</p>
+          <ConversationButton ariaLabel={t("startConversationAria")} />
         </div>
       </section>
 
       <section className="closing-cta">
-        <span className="eyebrow">A welcoming first step</span>
-        <h2>Let’s begin with a <em>conversation.</em></h2>
-        <p>Contact Equilinks to ask about services or discuss the next step.</p>
-        <ConversationButton mode="enquiry" ariaLabel="Start a conversation with Equilinks" />
+        <span className="eyebrow">{t("startEnquiry")}</span>
+        <h2>{t.rich("closingTitle", { em: (chunks) => <em>{chunks}</em> })}</h2>
+        <p>{t("closingText")}</p>
+        <ConversationButton mode="enquiry" ariaLabel={t("startConversationAria")} />
       </section>
     </>
   );
