@@ -1,12 +1,18 @@
 import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { site } from "@/content/site";
 
 // A generated share card, so links to any page preview with the brand rather
 // than a bare URL. It is graphic artwork, not practice photography: palette
 // tokens only, no rooms and no faces.
-export const alt = `${site.name} — counselling and psychological services in Accra`;
+export const alt = `${site.name} counselling and psychological services in Accra`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+export const runtime = "nodejs";
+
+const logo = await readFile(join(process.cwd(), "public", "images", "logo-wordmark.png"));
+const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -24,24 +30,21 @@ export default function OpengraphImage() {
           fontFamily: "sans-serif"
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
-          <div
-            style={{
-              display: "flex",
-              width: 64,
-              height: 64,
-              borderRadius: 32,
-              border: "2px solid #e8a37c"
-            }}
-          />
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ display: "flex", fontSize: 30, letterSpacing: 6, color: "#e8a37c" }}>
-              EQUILINKS
-            </div>
-            <div style={{ display: "flex", fontSize: 17, letterSpacing: 4, color: "rgba(242,239,228,0.62)" }}>
-              COUNSELLING &amp; PSYCHOLOGICAL SERVICES
-            </div>
-          </div>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            width: 350,
+            height: 128,
+            padding: "14px 24px",
+            borderRadius: 12,
+            backgroundColor: "#ffffff"
+          }}
+        >
+          {/* Satori embeds source images with <img>; Next/Image is not supported here. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={logoSrc} width={300} height={110} alt={site.name} />
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
