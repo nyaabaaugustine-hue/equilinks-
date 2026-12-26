@@ -6,7 +6,7 @@ export const site = {
   url: "https://equilinks.org",
   established: 2011,
   email: "info@equilinks.org",
-  phones: ["+233 24 444 4594", "+233 27 329 7405"],
+  phones: ["055 997 6323"],
   whatsapp: "+233 54 198 8383",
   address: {
     line1: "No. 3 4th Link (Chapel Square)",

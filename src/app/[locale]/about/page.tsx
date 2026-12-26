@@ -93,7 +93,7 @@ export default function AboutPage() {
         <div className="expert-content">
           <span className="eyebrow">Meet the expert</span>
           <h2>Guidance grounded in <em>care and understanding.</em></h2>
-          <p className="expert-intro">Dr. May is a Doctor of Psychology with a PhD in Clinical Psychology and the Founder and CEO of <span className="brand-name">EQUILINKS</span> Counselling and Psychological Services.</p>
+          <p className="expert-intro">Dr. May holds a PhD in Clinical Psychology.</p>
 
           <dl className="credential-list">
             <div><dt>Registration</dt><dd>Member, Ghana Psychological Association (GPA)</dd></div>

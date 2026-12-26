@@ -272,8 +272,8 @@ export function BookingForm({ defaultService }: { defaultService?: string } = {}
           required
           autoComplete="tel"
           inputMode="tel"
-          placeholder="+233 24 444 4594"
-          hint="Include the country code, for example +233 24 444 4594."
+          placeholder="Enter your phone number"
+          hint="Include your country code if calling from outside Ghana."
           error={errors.phone}
         />
 

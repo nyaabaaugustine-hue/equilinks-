@@ -93,28 +93,25 @@ export default function HomePage() {
 
       <PathwayTheatre services={services} />
 
-      <section className="pathway-video section-pad" aria-labelledby="pathway-video-title">
-        <div className="pathway-video-shell">
-          <div className="pathway-video-frame">
-            <video
-              className="pathway-video-player"
-              src="/videos/pathways-intro.mp4"
-              autoPlay
-              muted
-              loop
-              playsInline
-              controls
-              preload="auto"
+      <section className="practice-feature section-pad" aria-labelledby="practice-feature-title">
+        <div className="practice-feature-shell">
+          <div className="practice-feature-frame">
+            <Image
+              className="practice-feature-image"
+              src="/images/practice-building.jpg"
+              alt="The Equilinks practice building in Sakumono, Accra"
+              fill
+              sizes="(max-width: 1024px) 100vw, 1440px"
             />
           </div>
-          <div className="pathway-video-copy">
+          <div className="practice-feature-copy">
             <span className="eyebrow">Inside the practice</span>
-            <h2 id="pathway-video-title">
-              A closer look at <em>our care.</em>
+            <h2 id="practice-feature-title">
+              A welcoming space for <em>care and connection.</em>
             </h2>
             <p>
-              A short introduction to the practice, the team and the kinds of support available,
-              for individuals, families and organisations.
+              Visit the Equilinks practice in Sakumono, Accra, for confidential counselling and
+              psychological support.
             </p>
           </div>
         </div>
@@ -265,11 +262,7 @@ export default function HomePage() {
           <h2>
             Professional guidance, <em>human understanding.</em>
           </h2>
-          <p className="expert-intro">
-            Dr. May is a Doctor of Psychology with a PhD in Clinical Psychology and the Founder
-            and CEO of <span className="brand-name">EQUILINKS</span> Counselling and
-            Psychological Services.
-          </p>
+          <p className="expert-intro">Dr. May holds a PhD in Clinical Psychology.</p>
           <dl className="credential-list">
             <div><dt>Registration</dt><dd>Ghana Psychological Association (GPA) member</dd></div>
             <div><dt>Licence</dt><dd>Licensed to practise by the Ghana Psychology Council (GPC)</dd></div>
