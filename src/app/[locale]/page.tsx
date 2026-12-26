@@ -39,7 +39,7 @@ export default async function HomePage() {
     <>
       <section className="hero-v2">
         <div className="hero-v2-backdrop" aria-hidden="true">
-          <Image src="/images/psychometric-feature.jpg?v=20261226" alt="" fill priority sizes="100vw" />
+          <Image src="/images/psychometric-feature.jpg?v=20261226" alt="" fill sizes="100vw" />
         </div>
         <div className="hero-v2-scrim" aria-hidden="true" />
         <div className="hero-v2-glow" aria-hidden="true" />
@@ -105,12 +105,10 @@ export default async function HomePage() {
             <video
               className="pathway-video-player"
               src="/videos/pathways-intro.mp4"
-              autoPlay
-              muted
-              loop
               playsInline
               controls
-              preload="auto"
+              preload="none"
+              poster="/images/hero-room.jpg"
             />
           </div>
           <div className="pathway-video-copy">

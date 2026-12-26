@@ -116,7 +116,14 @@ const practiceJsonLd = {
 export default async function RootLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const messages = await getMessages();
+  const allMessages = await getMessages();
+  const messages = {
+    Common: allMessages.Common,
+    Navigation: allMessages.Navigation,
+    LanguageSwitcher: allMessages.LanguageSwitcher,
+    ContactPage: allMessages.ContactPage,
+    Forms: allMessages.Forms
+  };
   const common = await getTranslations("Common");
   return (
     <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={`${display.variable} ${body.variable}`}>
