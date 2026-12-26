@@ -98,20 +98,20 @@ export default function HomePage() {
           <div className="practice-feature-frame">
             <Image
               className="practice-feature-image"
-              src="/images/practice-building.jpg"
-              alt="The Equilinks practice building in Sakumono, Accra"
+              src="/images/psychometric-feature.jpg"
+              alt="A clinician recording responses on a psychometric assessment form during a consultation"
               fill
               sizes="(max-width: 1024px) 100vw, 1440px"
             />
           </div>
           <div className="practice-feature-copy">
-            <span className="eyebrow">Inside the practice</span>
+            <span className="eyebrow">Psychometric assessment</span>
             <h2 id="practice-feature-title">
-              A welcoming space for <em>care and connection.</em>
+              Assessment starts with <em>understanding.</em>
             </h2>
             <p>
-              Visit the Equilinks practice in Sakumono, Accra, for confidential counselling and
-              psychological support.
+              The right assessment depends on the question being asked, so every enquiry begins
+              with a professional consultation.
             </p>
           </div>
         </div>
