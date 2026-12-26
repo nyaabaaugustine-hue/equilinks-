@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { ArrowRight, ShieldCheck, HeartHandshake, Stethoscope } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ConversationButton } from "@/components/ConversationButton";

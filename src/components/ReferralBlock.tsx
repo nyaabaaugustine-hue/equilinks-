@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { ArrowRight, Phone } from "lucide-react";
 import { ConversationButton } from "@/components/ConversationButton";
 import { site, telHref } from "@/content/site";

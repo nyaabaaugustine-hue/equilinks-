@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { ArrowRight, ArrowUpRight, Brain, HeartHandshake, MapPin, Users } from "lucide-react";
 import { ConcernRibbon } from "@/components/ConcernRibbon";
 import { CrisisNotice } from "@/components/CrisisNotice";

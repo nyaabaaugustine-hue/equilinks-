@@ -1,0 +1,57 @@
+{
+  "Navigation": {
+    "home": "Startseite",
+    "about": "Über uns",
+    "services": "Leistungen",
+    "corporate": "Betriebliches EAP",
+    "faq": "Fragen & Antworten",
+    "contact": "Kontakt",
+    "news": "Neuigkeiten & Geschichten",
+    "accessibility": "Barrierefreiheit",
+    "privacy": "Datenschutz",
+    "terms": "Nutzungsbedingungen",
+    "practice": "Die Praxis",
+    "getInTouch": "Kontakt aufnehmen"
+  },
+  "LanguageSwitcher": {
+    "label": "Sprache"
+  },
+  "AnnouncementBar": {
+    "location": "Sakumono, Großraum Accra",
+    "appointmentRequests": "Terminanfragen"
+  },
+  "CrisisNotice": {
+    "urgentHelp": "Dringende Hilfe",
+    "heading": "Wenn Sie dringend Hilfe benötigen",
+    "line": "Wenn Sie oder eine andere Person in unmittelbarer Gefahr sind, rufen Sie 112 (Notruf in Ghana) an oder begeben Sie sich zur nächstgelegenen Notaufnahme.",
+    "call112": "112 anrufen",
+    "note": "Equilinks ist kein Notfall- oder Krisendienst."
+  },
+  "NextSteps": {
+    "step1Title": "Anfrage senden",
+    "step1Text": "Teilen Sie die Kontaktdaten mit, die zur Vereinbarung eines Termins benötigt werden.",
+    "step2Title": "Das Team meldet sich",
+    "step2Text": "Wir kontaktieren Sie während der Öffnungszeiten, um die Verfügbarkeit zu besprechen und Ihre Fragen zu beantworten.",
+    "step3Title": "Ihre Fachkraft kennenlernen",
+    "step3Text": "Ihr Termin ist erst bestätigt, wenn die Praxis ihn mit Ihnen vereinbart hat."
+  },
+  "ServiceRouter": {
+    "ariaLabel": "Sie wissen nicht, wo Sie anfangen sollen?",
+    "eyebrow": "Sie wissen nicht, wo Sie anfangen sollen?",
+    "body": "Erzählen Sie dem Team in Ihren eigenen Worten, was Sie beschäftigt. Es kann einen ersten Schritt vorschlagen, ganz ohne Buchungsverpflichtung.",
+    "buttonAria": "Das Team fragen, welcher Service passt",
+    "button": "Team fragen"
+  },
+  "StatsBand": {
+    "ariaLabel": "Die Praxis auf einen Blick",
+    "eyebrow": "Auf einen Blick",
+    "fact1Label": "Praxis gegründet",
+    "fact1Note": "Für Accra tätig seit",
+    "fact2Label": "Unterstützungsangebote",
+    "fact2Note": "Von Einzelpersonen bis zu Organisationen",
+    "fact3Label": "Möglichkeiten für Gespräche",
+    "fact3Note": "Vor Ort oder online",
+    "fact4Label": "Psychologischer Rat von Ghana",
+    "fact4Note": "Zur Berufsausübung zugelassen"
+  }
+}

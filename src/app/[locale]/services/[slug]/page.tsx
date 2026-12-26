@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import { ArrowRight, Phone } from "lucide-react";
 import { AssessmentTimeline } from "@/components/AssessmentTimeline";
@@ -15,7 +15,6 @@ import { JsonLd } from "@/components/JsonLd";
 import { ReferralBlock } from "@/components/ReferralBlock";
 import { ServiceFaq, serviceFaqEntries } from "@/components/ServiceFaq";
 import { ServiceRouter } from "@/components/ServiceRouter";
-import { ServiceStickyBar } from "@/components/ServiceStickyBar";
 import { getService, services } from "@/content/services";
 import { site, telHref } from "@/content/site";
 import { localeAlternates } from "@/lib/localeMetadata";
@@ -237,9 +236,6 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
           How requests work <ArrowRight size={16} aria-hidden="true" />
         </Link>
       </CtaBand>
-
-      <ServiceStickyBar service={service} />
-      <div className="service-sticky-spacer" aria-hidden="true" />
 
       <JsonLd data={serviceJsonLd} />
       <JsonLd data={faqJsonLd} />

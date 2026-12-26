@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { Clock, MapPin, Phone } from "lucide-react";
 import { site, telHref } from "@/content/site";
 import { getTranslations } from "next-intl/server";

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import "flag-icons/css/flag-icons.min.css";
 import "../globals.css";
 import "../ui-refresh.css";
 import { NextIntlClientProvider } from "next-intl";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { CalendarCheck, Phone } from "lucide-react";
 import { site, telHref } from "@/content/site";
 import { whatsappHref } from "@/lib/whatsapp";
