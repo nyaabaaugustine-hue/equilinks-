@@ -33,7 +33,7 @@ export default function HomePage() {
     <>
       <section className="hero-v2">
         <div className="hero-v2-backdrop" aria-hidden="true">
-          <Image src="/images/psychometric-feature.jpg" alt="" fill priority sizes="100vw" />
+          <Image src="/images/psychometric-feature.jpg?v=20261226" alt="" fill priority sizes="100vw" />
         </div>
         <div className="hero-v2-scrim" aria-hidden="true" />
         <div className="hero-v2-glow" aria-hidden="true" />
@@ -63,7 +63,7 @@ export default function HomePage() {
 
           <figure className="hero-v2-media">
             <Image
-              src="/images/practice-building.jpg"
+              src="/images/practice-building.jpg?v=20261226"
               alt=""
               fill
               priority
@@ -253,7 +253,7 @@ export default function HomePage() {
         </div>
         <div className="expert-portrait">
           <Image
-            src="/images/portrait.jpg"
+            src="/images/portrait.jpg?v=20261226"
             alt="Dr. May, Founder and CEO of Equilinks"
             fill
             sizes="(max-width: 1024px) 100vw, 440px"

@@ -136,10 +136,10 @@
 
   /* Photography: self-hosted in /public/images. Swap these values when the practice supplies its own images. */
   --photo-room: url("/images/hero-room.jpg");
-  --photo-interior: url("/images/groups.jpg");
+  --photo-interior: url("/images/groups.jpg?v=20261226");
   --photo-workspace: url("/images/workspace.jpg");
-  --photo-portrait: url("/images/portrait.jpg");
-  --photo-building: url("/images/practice-building.jpg");
+  --photo-portrait: url("/images/portrait.jpg?v=20261226");
+  --photo-building: url("/images/practice-building.jpg?v=20261226");
   --photo-lights: url("/images/abstract-lights.jpg");
 }
 
